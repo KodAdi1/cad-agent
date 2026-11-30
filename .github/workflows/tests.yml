@@ -13,8 +13,8 @@ jobs:
       PYTHONUTF8: "1"          # Turkish text in specs, logs and reports
       PYTHONIOENCODING: utf-8
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5      # Node 24 (v4 ran on the deprecated Node 20)
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - name: Install dependencies
