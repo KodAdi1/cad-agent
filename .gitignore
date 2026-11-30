@@ -3,31 +3,32 @@
 __pycache__/
 *.pyc
 
-# Claude Code kişisel ayarları
+# Personal Claude Code settings
 .claude/settings.local.json
 
-# SolidWorks geçici / kilit dosyaları
+# SolidWorks temporary / lock files
 ~$*
 
-# Girdi ve çıktılar (kaynak gerçek: spec + build scriptleri)
+# Inputs and outputs (the source of truth is the spec + the build scripts)
 inputs/*
 !inputs/.gitkeep
 outputs/*
 !outputs/.gitkeep
 
-# Faz 6: PyInstaller ile üretilen CadAgent.exe ve ara dosyaları
+# CadAgent.exe built with PyInstaller and its intermediate files
 dist/
 build/
 *.spec
 
-# Editör ayarları
+# Editor settings
 .vscode/
 
-# Yerel doğrulama çıktıları (takip edilen *.result.json'lar test verisidir; yalnızca bunlar dışarıda)
+# Local verification outputs (the tracked *.result.json files are test data; only these stay out)
 tests/verify_cases/kanat_naca.result.json
 tests/verify_cases/montaj_hizali.result.json
 tests/verify_cases/montaj_kaydirilmis.result.json
 
-# Kullanıcının eğitim materyali (videolar, f3d; 4.4 GB) ve arayüzden yüklenen skill'ler (Faz E)
+# The user's training material (videos, f3d), skills uploaded from the UI, and the historical working notes
 Egitim/
 skills_local/
+tasks/archive/
