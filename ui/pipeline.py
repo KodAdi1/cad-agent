@@ -40,6 +40,106 @@ TEXT_EXT = {".md", ".txt"}   # measurements, or (11-30) the whole description of
 UPLOAD_MAX_BYTES = 25_000_000
 ANALYST_DOCS = {"docs/spec-hizli.md", "docs/part-spec.md", "specs/part_spec.schema.json", "tests/spec_cases/kutu_valid.json",
                 "tests/spec_cases/govde_valid.json"}
+# 11-30 (user): the agent can run in Turkish or English. The JSON keys and the spec source values stay the same in both
+# (they are identifiers); the agent definitions (.claude/agents/*-en.md), the docs it reads, the skills and every text the
+# pipeline writes to the agent have an English twin. The Turkish texts below are the original ones, unchanged.
+LANGS = ("tr", "en")
+AGENTS = {"tr": {"image-analyst": "image-analyst", "verifier": "verifier"},
+          "en": {"image-analyst": "image-analyst-en", "verifier": "verifier-en"}}
+ANALYST_DOCS_BY_LANG = {"tr": ANALYST_DOCS,
+                        "en": {"docs/en/spec-quick.md", "docs/en/part-spec.md", "specs/part_spec.schema.json",
+                               "tests/spec_cases/kutu_valid.json", "tests/spec_cases/govde_valid.json"}}
+PROMPTS = {
+    "tr": {
+        "analysis": "Parça klasör adı: {parca}\nGirdi klasörü (proje köküne göre): {girdi}\nGirdi dosyaları:\n{files}\n",
+        "analysis_end": "Tanımındaki çıktı biçimine uy; kısa özeti `ozet` alanına yaz.",
+        "skills": ("Kullanıcının bu koşuya eklediği skill'ler (önce oku; bir adımı nasıl kuracağını bunlardaki "
+                   "tariflere göre seç, tarifte olmayan yol uydurma):\n{lines}\n"),
+        "no_text": ("Ölçü metni YOK: ölçüleri görsellerde yazan ölçülerden al (kaynak `gorselden`). Yazmayan ölçü için "
+                    "bilinen bir ölçüyle görünüşten ölçüm iste (olcum_istekleri) ya da makul bir değer yaz ve VARSAYIM "
+                    "işaretle (onay kapısında kullanıcıya sorulur).\n"),
+        "no_image": ("Görsel YOK: parça yalnızca metinle tarif edildi. Biçimi ve ölçüleri metinden çıkar; metindeki ölçüler "
+                     "`verildi`. `olcum_istekleri` verme (ölçülecek görsel yok). Metinde olmayan ölçüye makul bir değer yaz "
+                     "ve VARSAYIM işaretle; metinde açık olmayan biçim kararlarını (yön, konum, hangi yüz, simetri) "
+                     "`uncertainties`'e yaz (onay kapısında kullanıcıya sorulur). `gorsel_bulgular` yerine metinden "
+                     "anladığın biçimi madde madde yaz.\n"),
+        "measured": ("Ölçüm sonuçları (scripts/measure_views.py):\n{text}\nBindirme resimlerine Read ile bak: siluet "
+                     "parçayı doğru sarıyorsa spec'i yaz (ölçülen değerler `gorselden`, not'ta sonuç dosyası ve mm/px); "
+                     "yanlışsa düzeltilmiş olcum_istekleri ver."),
+        "invalid": "Spec geçersiz. Hatalar:\n{errors}\nDüzeltilmiş tam JSON'u aynı biçimde ver.",
+        "gate_given": "onay kapısında kullanıcı verdi",
+        "gate_changed": "onay kapısında kullanıcı değiştirdi (eski: {old})",
+        "gate_correction": "Kullanıcı onay kapısında düzeltme istedi.\n",
+        "gate_answers": "Belirsizliklere cevaplar:\n",
+        "gate_note": "Kullanıcının notu: {note}\n",
+        "unclear_note": "Kullanıcının notu (görsel kontrol belirsizdi): {note}",
+        "gate_end": ("Güncel spec:\n{spec}\nKullanıcının verdiği değerler `verildi` kalır. Düzeltilmiş tam JSON'u aynı "
+                     "biçimde ver."),
+        "build_error": "Build hatası {code} @ {feature}: {message} (son başarılı adım {last_ok})",
+        "verify_errors": "Ölçüm doğrulaması hataları: {codes}",
+        "structural": "{findings}\nGüncel spec:\n{spec}\nDüzeltilmiş tam JSON'u aynı biçimde ver.",
+        "values": ("Düzeltme turu (yalnızca değer düzeltmesi; değişiklik listesi biçimini kullan).\n{findings}\n"
+                   "Önceki turun görsel bulguları:\n{prior}\nGüncel spec: {path} içeriği:\n{spec}\n"
+                   "Yalnızca bulgularla ilgili girdi görsellerini aç."),
+        "changes_again": ("Cevabın istenen biçimde değil: yalnızca `degisiklikler` nesnesi olan değişiklik listesini ver "
+                          "(tanımındaki 'Düzeltme turu' biçimi)."),
+        "verifier": "Rapor: {report}\nGirdi klasörü: {girdi}\n",
+        "verifier_no_image": ("Girdi görseli YOK; parça yalnızca metinle tarif edildi: {texts}. CAD görünüşlerini bu metne "
+                              "göre değerlendir; metinde bilgisi olmayan madde `görünmüyor`.\n"),
+        "verifier_round": "Bu {round}. tur. Önceki turun bulguları:\n{findings}\n",
+        "verifier_round_images": "Girdi görsellerinden yalnızca bulgularla ilgili olanları aç; ",
+        "verifier_round_views": "CAD görünüşlerinin hepsine bak.\n",
+        "verifier_end": "Kısa özeti `ozet` alanına yaz.",
+        "visual_different": "Görsel doğrulama 'farklı':\n",
+        "item": "- madde {no}: {note}",
+        "suggestion": "- öneri: {text}",
+    },
+    "en": {
+        "analysis": "Part folder name: {parca}\nInput folder (relative to the project root): {girdi}\nInput files:\n{files}\n",
+        "analysis_end": "Follow the output format of your definition; put a short summary into `ozet`.",
+        "skills": ("Skills the user attached to this run (read them first; choose how to build each step from their "
+                   "recipes, do not invent a route that is not in a recipe):\n{lines}\n"),
+        "no_text": ("No dimension text: take the dimensions written on the images (source `gorselden`). For a dimension "
+                    "that is not written, ask for a measurement from a view with a known dimension (olcum_istekleri) or "
+                    "write a reasonable value and mark it VARSAYIM (the user is asked at the approval gate).\n"),
+        "no_image": ("No image: the part is described only in words. Take the shape and the dimensions from the text; "
+                     "the dimensions in the text are `verildi`. Give no `olcum_istekleri` (there is no image to measure). "
+                     "Write a reasonable value for any dimension the text does not give and mark it VARSAYIM; put shape "
+                     "decisions the text leaves open (orientation, position, which face, symmetry) into `uncertainties` "
+                     "(the user is asked at the approval gate). Instead of `gorsel_bulgular`, list the shape you understood "
+                     "from the text.\n"),
+        "measured": ("Measurement results (scripts/measure_views.py):\n{text}\nLook at the overlay images with Read: if "
+                     "the silhouette wraps the part correctly, write the spec (measured values `gorselden`, the result file "
+                     "and mm/px in the note); if not, give corrected olcum_istekleri."),
+        "invalid": "The spec is invalid. Errors:\n{errors}\nGive the corrected full JSON in the same format.",
+        "gate_given": "given by the user at the approval gate",
+        "gate_changed": "changed by the user at the approval gate (was: {old})",
+        "gate_correction": "The user asked for a correction at the approval gate.\n",
+        "gate_answers": "Answers to the uncertainties:\n",
+        "gate_note": "The user's note: {note}\n",
+        "unclear_note": "The user's note (the visual check was unclear): {note}",
+        "gate_end": ("Current spec:\n{spec}\nValues the user gave stay `verildi`. Give the corrected full JSON in the same "
+                     "format."),
+        "build_error": "Build error {code} @ {feature}: {message} (last successful step {last_ok})",
+        "verify_errors": "Measurement verification errors: {codes}",
+        "structural": "{findings}\nCurrent spec:\n{spec}\nGive the corrected full JSON in the same format.",
+        "values": ("Correction round (value corrections only; use the change-list format).\n{findings}\n"
+                   "The previous round's visual findings:\n{prior}\nCurrent spec, the content of {path}:\n{spec}\n"
+                   "Open only the input images related to the findings."),
+        "changes_again": ("Your answer is not in the requested format: give only the change list with the `degisiklikler` "
+                          "object (the 'Correction round' format of your definition)."),
+        "verifier": "Report: {report}\nInput folder: {girdi}\n",
+        "verifier_no_image": ("No input image; the part is described only in words: {texts}. Judge the CAD views against "
+                              "this text; an item the text says nothing about is `görünmüyor`.\n"),
+        "verifier_round": "This is round {round}. The previous round's findings:\n{findings}\n",
+        "verifier_round_images": "Open only the input images related to the findings; ",
+        "verifier_round_views": "look at all CAD views.\n",
+        "verifier_end": "Put a short summary into `ozet`.",
+        "visual_different": "Visual check 'farklı' (different):\n",
+        "item": "- item {no}: {note}",
+        "suggestion": "- suggestion: {text}",
+    },
+}
 # build errors the image-analyst can fix in the spec (SKILL.md step 4); others stop the run
 SPEC_BUILD_CODES = re.compile(r"E_EDGE_SELECT|E_EDGE_COUNT|E_FACE_NOT_FOUND|E_SKETCH_\w+|E_PROFILE_COUNT|E_CAD_PARAM_NAME|E_BODY_COUNT")
 # verification errors caused by the builder rather than the spec (SKILL.md step 5): stop and explain
@@ -152,6 +252,12 @@ class Run:
         self.model = None       # agent model chosen at Start analysis (None: the server default)
         self.effort = None      # 11-28: claude --effort for every agent call of this run (None: CLI default)
         self.skills = []        # Faz E: skill ids (ui/skills.py) the user attached to this run at Start analysis
+        self.lang = "tr"        # 11-30: agent language (LANGS); chosen at Start analysis
+
+    def _t(self, key, **fields):
+        """The text written to the agent, in the run's agent language."""
+        text = PROMPTS[self.lang][key]
+        return text.format(**fields) if fields else text
 
     # -- state -----------------------------------------------------------------------------------------
     def _log(self, text, step=None):
@@ -186,7 +292,7 @@ class Run:
                 "parca": self.parca, "status": self.status, "step": self.step, "message": self.message,
                 "round": self.round, "max_rounds": self.max_rounds, "inputs": files, "removed": removed,
                 "model_dir": self.model_dir, "cad": self.cad, "model": self.model, "effort": self.effort, "skills": self.skills,
-                "spec": rel(self.spec_path) if self.spec_path else None, "gate": self.gate,
+                "lang": self.lang, "spec": rel(self.spec_path) if self.spec_path else None, "gate": self.gate,
                 "analysis": self.analysis, "visual": self.visual, "usage": self.usage,
                 "build": None if not self.build_info else {
                     "stage": self.build_info["stage"], "message": self.build_info.get("message"),
@@ -265,6 +371,8 @@ class Run:
             self._log(f"skills: {', '.join(self.skills)}", "analiz")
         if self.effort:
             self._log(f"effort: {self.effort}", "analiz")
+        if self.lang != "tr":
+            self._log(f"agent language: {self.lang}", "analiz")
         self._spawn(self._analysis)
 
     def _spawn(self, fn, *args):
@@ -280,6 +388,7 @@ class Run:
 
     # -- LLM steps -------------------------------------------------------------------------------------
     def _agent(self, agent, prompt, schema, resume=None, max_turns=60):
+        agent = AGENTS[self.lang][agent]   # 11-30: image-analyst / verifier, or their English twins
         self._log(f"{agent} running{' (continued session)' if resume else ''}…")
         def progress(text):   # 11-25: every tool use of the agent, as it happens (progress line + run log)
             self._set(message=f"{agent}: {text}")
@@ -295,7 +404,7 @@ class Run:
         self._log(f"{agent} done: {r.get('duration_s')} s, {r.get('turns')} turns, cost {r.get('cost_usd')} USD")
         self._append(KULLANIM, json.dumps({
             "time": time.strftime("%Y-%m-%dT%H:%M:%S"), "agent": agent, "model": self.model or getattr(self.runner, "model", None),
-            "effort": self.effort, "skills": self.skills, "resumed": bool(resume), "duration_s": r.get("duration_s"), "turns": r.get("turns"), "cost_usd": r.get("cost_usd"),
+            "effort": self.effort, "skills": self.skills, "lang": self.lang, "resumed": bool(resume), "duration_s": r.get("duration_s"), "turns": r.get("turns"), "cost_usd": r.get("cost_usd"),
             "input_tokens": int(u.get("input_tokens") or 0), "cache_read_tokens": int(u.get("cache_read_input_tokens") or 0),
             "cache_write_tokens": int(u.get("cache_creation_input_tokens") or 0), "output_tokens": int(u.get("output_tokens") or 0),
             "tools": r.get("tools")}, ensure_ascii=False) + "\n")
@@ -305,7 +414,7 @@ class Run:
         """image-analyst: only its input folder and the spec docs; verifier: only outputs/<parca>/ (report, views,
         spec, inputs). Anything else -> the answer is not used (SKILL.md step 1). Faz E: a skill attached to the run
         is readable too; a skill that was not attached is not."""
-        docs = set(ANALYST_DOCS) | set(self.skills) if docs is None else docs
+        docs = set(ANALYST_DOCS_BY_LANG[self.lang]) | set(self.skills) if docs is None else docs
         prefixes = [prefix] if prefix else [rel(self.girdi), rel(self.folder / "olcum")]   # + measurement results
         bad = [f for f in out.get("okunan_dosyalar", [])
                if not ((p := project_rel(f)) in prefixes or any(p.startswith(q + "/") for q in prefixes) or p in docs)]
@@ -316,9 +425,8 @@ class Run:
         return "\n".join(f"- {rel(p)}" for p in sorted(self.girdi.glob("*")))
 
     def _analysis(self):
-        prompt = (f"Parça klasör adı: {self.parca}\nGirdi klasörü (proje köküne göre): {rel(self.girdi)}\n"
-                  f"Girdi dosyaları:\n{self._inputs_text()}\n" + self._no_text_note() + self._no_image_note() +
-                  self._skills_note() + "Tanımındaki çıktı biçimine uy; kısa özeti `ozet` alanına yaz.")
+        prompt = (self._t("analysis", parca=self.parca, girdi=rel(self.girdi), files=self._inputs_text()) +
+                  self._no_text_note() + self._no_image_note() + self._skills_note() + self._t("analysis_end"))
         r = self._agent("image-analyst", prompt, llm.ANALYST_SCHEMA)
         self.analyst_session = r.get("session_id")
         for measured in range(MAX_MEASURE_ROUNDS + 1):
@@ -329,10 +437,8 @@ class Run:
             if measured == MAX_MEASURE_ROUNDS:
                 raise RunError(f"the agent still asks for measurements after {MAX_MEASURE_ROUNDS} rounds")
             text = self._measure(out["olcum_istekleri"])
-            r = self._agent("image-analyst", "Ölçüm sonuçları (scripts/measure_views.py):\n" + text +
-                            "\nBindirme resimlerine Read ile bak: siluet parçayı doğru sarıyorsa spec'i yaz (ölçülen "
-                            "değerler `gorselden`, not'ta sonuç dosyası ve mm/px); yanlışsa düzeltilmiş "
-                            "olcum_istekleri ver.", llm.ANALYST_SCHEMA, resume=self.analyst_session)
+            r = self._agent("image-analyst", self._t("measured", text=text), llm.ANALYST_SCHEMA,
+                            resume=self.analyst_session)
         for attempt in range(1, MAX_SPEC_TRIES + 1):
             out = r["output"]
             self._check_reads(out)
@@ -346,17 +452,14 @@ class Run:
             self._log(f"spec invalid (try {attempt}/{MAX_SPEC_TRIES}): {errors[:5]}")
             if attempt == MAX_SPEC_TRIES:
                 raise RunError(f"no valid spec after {MAX_SPEC_TRIES} tries: {errors[:5]}")
-            r = self._agent("image-analyst", "Spec geçersiz. Hatalar:\n" + "\n".join(errors) +
-                            "\nDüzeltilmiş tam JSON'u aynı biçimde ver.", llm.ANALYST_SCHEMA,
+            r = self._agent("image-analyst", self._t("invalid", errors="\n".join(errors)), llm.ANALYST_SCHEMA,
                             resume=self.analyst_session)
 
     def _skills_note(self):
         """Faz E: the skills the user attached (CAD-specific recipes): read first, follow their recipes."""
         if not self.skills:
             return ""
-        lines = "\n".join(f"- {s}" for s in self.skills)
-        return ("Kullanıcının bu koşuya eklediği skill'ler (önce oku; bir adımı nasıl kuracağını bunlardaki "
-                f"tariflere göre seç, tarifte olmayan yol uydurma):\n{lines}\n")
+        return self._t("skills", lines="\n".join(f"- {s}" for s in self.skills))
 
     def _has_drawing(self):
         return any(p.suffix.lower() in DRAWING_EXT for p in self.girdi.glob("*")) if self.girdi.is_dir() else False
@@ -373,21 +476,11 @@ class Run:
 
     def _no_image_note(self):
         """11-30 (user): a part described only in words: the shape comes from the text, nothing to measure."""
-        if self._has_drawing():
-            return ""
-        return ("Görsel YOK: parça yalnızca metinle tarif edildi. Biçimi ve ölçüleri metinden çıkar; metindeki ölçüler "
-                "`verildi`. `olcum_istekleri` verme (ölçülecek görsel yok). Metinde olmayan ölçüye makul bir değer yaz "
-                "ve VARSAYIM işaretle; metinde açık olmayan biçim kararlarını (yön, konum, hangi yüz, simetri) "
-                "`uncertainties`'e yaz (onay kapısında kullanıcıya sorulur). `gorsel_bulgular` yerine metinden "
-                "anladığın biçimi madde madde yaz.\n")
+        return "" if self._has_drawing() else self._t("no_image")
 
     def _no_text_note(self):
         """When the inputs hold no measurements text: where the dimensions come from instead."""
-        if self._has_text() or not self._has_drawing():
-            return ""
-        return ("Ölçü metni YOK: ölçüleri görsellerde yazan ölçülerden al (kaynak `gorselden`). Yazmayan ölçü için "
-                "bilinen bir ölçüyle görünüşten ölçüm iste (olcum_istekleri) ya da makul bir değer yaz ve VARSAYIM "
-                "işaretle (onay kapısında kullanıcıya sorulur).\n")
+        return "" if self._has_text() or not self._has_drawing() else self._t("no_text")
 
     def _measure(self, requests):
         """Run the image-analyst's measurement requests (images of this run's input folder only) and return the
@@ -469,7 +562,7 @@ class Run:
                     self._set("bitti", "bitti", "the user accepted the visual check")
                 elif action == "duzelt" and str(note).strip():
                     self._set("calisiyor")
-                    self._spawn(self._correction, f"Kullanıcının notu (görsel kontrol belirsizdi): {note}", False)
+                    self._spawn(self._correction, self._t("unclear_note", note=note), False)
                 else:
                     raise RunError("after the visual check: 'bitir' (accept) or 'duzelt' (fix) with a note")
                 return
@@ -524,9 +617,9 @@ class Run:
             number = int(number) if number.is_integer() else number
             note = (v.get("note") or "").rstrip(". ")
             if v["source"] == "VARSAYIM":
-                tag = "onay kapısında kullanıcı verdi"
+                tag = self._t("gate_given")
             elif abs(float(number) - float(v["value"])) > 1e-12:
-                tag = f"onay kapısında kullanıcı değiştirdi (eski: {v['value']})"
+                tag = self._t("gate_changed", old=v["value"])
             else:
                 continue
             items.append({"name": name, "value": number, "source": "verildi",
@@ -555,13 +648,12 @@ class Run:
     def _gate_correction(self, changes, answered, note):
         if changes:
             self._save_changes(changes, "gate values", by_user=True)
-        text = "Kullanıcı onay kapısında düzeltme istedi.\n"
+        text = self._t("gate_correction")
         if answered:
-            text += "Belirsizliklere cevaplar:\n" + "\n".join(f"- {a.get('soru')}: {a['cevap']}" for a in answered) + "\n"
+            text += self._t("gate_answers") + "\n".join(f"- {a.get('soru')}: {a['cevap']}" for a in answered) + "\n"
         if str(note).strip():
-            text += f"Kullanıcının notu: {note}\n"
-        text += (f"Güncel spec:\n{json.dumps(self.spec, ensure_ascii=False)}\n"
-                 "Kullanıcının verdiği değerler `verildi` kalır. Düzeltilmiş tam JSON'u aynı biçimde ver.")
+            text += self._t("gate_note", note=note)
+        text += self._t("gate_end", spec=json.dumps(self.spec, ensure_ascii=False))
         r = self._agent("image-analyst", text, llm.ANALYST_SCHEMA, resume=self.analyst_session)
         self._check_reads(r["output"])
         path, sfx, report, problems = save_spec.save(r["output"]["spec"], self.parca, self.out_root)
@@ -608,9 +700,9 @@ class Run:
         if not error and builder_side:
             self._export_anyway(f"verification errors look builder-side: {sorted(builder_side)}")
             return
-        findings = (f"Build hatası {error['code']} @ {error['feature']}: {error['message']} "
-                    f"(son başarılı adım {error.get('last_ok')})") if error else \
-            f"Ölçüm doğrulaması hataları: {sorted(c for c in codes if c.startswith('V_'))}"
+        findings = self._t("build_error", code=error["code"], feature=error["feature"], message=error["message"],
+                           last_ok=error.get("last_ok")) if error else \
+            self._t("verify_errors", codes=sorted(c for c in codes if c.startswith("V_")))
         self._correction(findings, structural=bool(error))
 
     def _export_anyway(self, reason):
@@ -640,16 +732,14 @@ class Run:
         export = self.build_info["record"]["export"]
         report = Path(export["report"])
         self._set("calisiyor", "gorsel", "visual check (verifier)")
-        prompt = f"Rapor: {rel(report)}\nGirdi klasörü: {rel(self.girdi)}\n"
+        prompt = self._t("verifier", report=rel(report), girdi=rel(self.girdi))
         if not self._has_drawing():   # 11-30: a part described in words only
-            prompt += ("Girdi görseli YOK; parça yalnızca metinle tarif edildi: "
-                       f"{', '.join(rel(p) for p in self._texts())}. CAD görünüşlerini bu metne göre değerlendir; "
-                       "metinde bilgisi olmayan madde `görünmüyor`.\n")
+            prompt += self._t("verifier_no_image", texts=", ".join(rel(p) for p in self._texts()))
         if self.last_findings:
-            prompt += (f"Bu {self.round}. tur. Önceki turun bulguları:\n{self.last_findings}\n"
-                       + ("Girdi görsellerinden yalnızca bulgularla ilgili olanları aç; " if self._has_drawing() else "")
-                       + "CAD görünüşlerinin hepsine bak.\n")
-        r = self._agent("verifier", prompt + "Kısa özeti `ozet` alanına yaz.", llm.VERIFIER_SCHEMA, max_turns=60)
+            prompt += (self._t("verifier_round", round=self.round, findings=self.last_findings)
+                       + (self._t("verifier_round_images") if self._has_drawing() else "")
+                       + self._t("verifier_round_views"))
+        r = self._agent("verifier", prompt + self._t("verifier_end"), llm.VERIFIER_SCHEMA, max_turns=60)
         out = r["output"]
         self._check_reads(out, prefix=rel(self.folder), docs=())
         with self.lock:
@@ -669,12 +759,12 @@ class Run:
         if out["verdict"] == "belirsiz":
             self._set("bekliyor", "gorsel", "the verifier could not decide: the input images are not enough (see the log)")
             return
-        findings = "\n".join([f"- madde {i.get('no')}: {i.get('not')}" for i in out.get("items", [])
+        findings = "\n".join([self._t("item", no=i.get("no"), note=i.get("not")) for i in out.get("items", [])
                               if i.get("sonuc") == "farklı"] +
                              [f"- ({b.get('onem')}) {b.get('not')}" for b in out.get("ek_bulgular") or []
                               if b.get("onem") != "küçük"] +
-                             [f"- öneri: {x}" for x in out.get("onerilen_spec_degisiklikleri") or []])
-        self._correction("Görsel doğrulama 'farklı':\n" + findings, structural=False)
+                             [self._t("suggestion", text=x) for x in out.get("onerilen_spec_degisiklikleri") or []])
+        self._correction(self._t("visual_different") + findings, structural=False)
 
     def _correction(self, findings, structural):
         with self.lock:
@@ -687,8 +777,9 @@ class Run:
         self._set("calisiyor", "analiz", "correction round: the agent is fixing the spec")
         prior = "\n".join((self.analysis or {}).get("gorsel_bulgular") or [])
         if structural:
-            r = self._agent("image-analyst", f"{findings}\nGüncel spec:\n{json.dumps(self.spec, ensure_ascii=False)}\n"
-                            "Düzeltilmiş tam JSON'u aynı biçimde ver.", llm.ANALYST_SCHEMA, resume=self.analyst_session)
+            r = self._agent("image-analyst", self._t("structural", findings=findings,
+                                                     spec=json.dumps(self.spec, ensure_ascii=False)),
+                            llm.ANALYST_SCHEMA, resume=self.analyst_session)
             self._check_reads(r["output"])
             if not isinstance(r["output"].get("spec"), dict):
                 raise RunError("the agent returned no corrected spec; see the log")
@@ -697,10 +788,8 @@ class Run:
                 raise RunError(f"the corrected spec is invalid: {[e.code for e in report.errors] + problems}")
             self._accept_spec(path, sfx, r["output"])
             return
-        prompt = (f"Düzeltme turu (yalnızca değer düzeltmesi; değişiklik listesi biçimini kullan).\n{findings}\n"
-                  f"Önceki turun görsel bulguları:\n{prior}\nGüncel spec: {rel(self.spec_path)} içeriği:\n"
-                  f"{json.dumps(self.spec, ensure_ascii=False)}\n"
-                  "Yalnızca bulgularla ilgili girdi görsellerini aç.")
+        prompt = self._t("values", findings=findings, prior=prior, path=rel(self.spec_path),
+                         spec=json.dumps(self.spec, ensure_ascii=False))
         r = self._agent("image-analyst", prompt, llm.CHANGES_SCHEMA, resume=self.analyst_session)
         self._check_reads(r["output"])
         if not isinstance(r["output"].get("degisiklikler"), dict):
@@ -712,9 +801,7 @@ class Run:
                     raise RunError(f"the corrected spec is invalid: {[e.code for e in report.errors] + problems}")
                 self._accept_spec(path, sfx, r["output"])
                 return
-            r = self._agent("image-analyst", "Cevabın istenen biçimde değil: yalnızca `degisiklikler` nesnesi olan "
-                            "değişiklik listesini ver (tanımındaki 'Düzeltme turu' biçimi).", llm.CHANGES_SCHEMA,
-                            resume=self.analyst_session)
+            r = self._agent("image-analyst", self._t("changes_again"), llm.CHANGES_SCHEMA, resume=self.analyst_session)
             self._check_reads(r["output"])
             if not isinstance(r["output"].get("degisiklikler"), dict):
                 raise RunError("the agent did not return a change list twice; see the log (try the run with Opus)")

@@ -160,6 +160,33 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("Girdi görseli YOK", verifier_prompt)
         self.assertIn("olculer.md", verifier_prompt)
 
+    def test_english_agents(self):
+        """11-30 (user): Agent language = English runs the English agent twins with English prompts; the English docs
+        are readable, the Turkish ones are not; the gate's note on a user value is English; JSON keys unchanged."""
+        run = pl.Run("taban_plaka", runner=None, out_root=ROOT / "outputs" / "_test" / "ui" / f"{STAMP}-english")
+        run.build, run.lang = FakeBuild(run.folder), "en"
+        run.add_input("olculer.md", "a 120 x 80 x 10 plate with four M8 holes in the corners".encode())
+        text = f"{rel(run.girdi)}/olculer.md"
+        run.runner = llm.FakeRunner({"image-analyst-en": [analyst(run, reads=[text, "docs/en/spec-quick.md"])],
+                                     "verifier-en": [verdict(run)]})
+        run.start()
+        self.wait(run, {"bekliyor"})
+        first = run.runner.calls[0]
+        self.assertEqual(first["agent"], "image-analyst-en")
+        self.assertIn("No image:", first["prompt"])
+        self.assertNotIn("Görsel YOK", first["prompt"])
+        run.answer_gate("onayla", values={"Kose_Radius": 5})
+        self.wait(run, {"bitti"})
+        verifier = [c for c in run.runner.calls if c["agent"] == "verifier-en"][0]
+        self.assertIn("No input image", verifier["prompt"])
+        v = {x["name"]: x for x in json.loads((run.folder / "spec_v2.json").read_text(encoding="utf-8"))["variables"]}
+        self.assertIn("given by the user at the approval gate", v["Kose_Radius"]["note"])
+        self.assertEqual(v["Kose_Radius"]["source"], "verildi")   # the identifier stays the same in both languages
+        turkish_doc = pl.Run("taban_plaka", runner=None, out_root=ROOT / "outputs" / "_test" / "ui" / f"{STAMP}-en-reads")
+        turkish_doc.lang = "en"
+        with self.assertRaises(pl.RunError):
+            turkish_doc._check_reads({"okunan_dosyalar": ["docs/spec-hizli.md"]})
+
     def test_invalid_spec_is_retried_in_the_same_session(self):
         run = self.new_run("retry")
         bad = copy.deepcopy(SPEC)

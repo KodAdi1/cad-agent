@@ -1,6 +1,7 @@
 ---
 name: SolidWorks modelling
 cad: solidworks
+lang: tr
 description: Recipes for parts built in SolidWorks - loft and shell notes, Hole Wizard, material names, manual fixes
 ---
 # SolidWorks modelleme tarifleri (image-analyst için; kaynak: SolidWorks probe_06–25 ve `docs/environment.md`, 11-28)

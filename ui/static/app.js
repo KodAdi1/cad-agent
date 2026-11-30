@@ -63,10 +63,12 @@ async function check() {
     if (!startChoiceTouched) {   // the per-run choice starts from the defaults until the user changes it
       $("run-cad").value = c.cad;
       $("run-model").value = c.model;
+      $("run-lang").value = c.lang || "tr";
     }
     if ($("settings").classList.contains("hidden")) {
       $("model").value = c.model;
       $("cad").value = c.cad;
+      $("lang").value = c.lang || "tr";
       for (const r of document.querySelectorAll('input[name="mode"]')) r.checked = r.value === c.mode;
       show("key-row", c.mode === "api_key");
     }
@@ -76,7 +78,7 @@ $("btn-settings").onclick = () => $("settings").classList.toggle("hidden");
 for (const r of document.querySelectorAll('input[name="mode"]')) r.onchange = () => show("key-row", r.value === "api_key" && r.checked);
 $("btn-save-settings").onclick = act(async () => {
   const mode = document.querySelector('input[name="mode"]:checked')?.value || "subscription";
-  await api("POST", "/api/settings", { mode, model: $("model").value, cad: $("cad").value,
+  await api("POST", "/api/settings", { mode, model: $("model").value, cad: $("cad").value, lang: $("lang").value,
                                         api_key: mode === "api_key" ? $("api-key").value : "" });
   $("api-key").value = ""; $("settings").classList.add("hidden"); await check();
 });
@@ -113,10 +115,10 @@ $("btn-pick").onclick = act(async () => {
   const r = await api("POST", "/api/pick-folder", { initial: $("model-dir").value.trim() });
   if (r.path) { $("model-dir").value = r.path; localStorage.setItem("cad-model-dir", r.path); }
 });
-for (const id of ["run-cad", "run-model"]) $(id).onchange = () => { startChoiceTouched = true; renderSkills(); };
+for (const id of ["run-cad", "run-model", "run-lang"]) $(id).onchange = () => { startChoiceTouched = true; renderSkills(); };
 $("btn-start").onclick = act(async () => {
   await saveText();   // text typed but not saved yet goes in with the run
-  return api("POST", "/api/start", { cad: $("run-cad").value, model: $("run-model").value,
+  return api("POST", "/api/start", { cad: $("run-cad").value, model: $("run-model").value, lang: $("run-lang").value,
                                      effort: $("run-effort").value || null, skills: [...selectedSkills] });
 });
 
@@ -129,15 +131,19 @@ async function loadSkills() {
   renderSkills();
 }
 function renderSkills() {
-  const cad = $("run-cad").value;
+  const cad = $("run-cad").value, lang = $("run-lang").value;
+  const tag = (s) => `${CAD_NAME[s.cad] || s.cad}, ${(s.lang || "tr").toUpperCase()}`;   // 11-30: the skill's language
   $("skill-list").replaceChildren(...(skills.length ? skills.map((s) => {
     const box = el("input", { type: "checkbox" }); box.checked = selectedSkills.has(s.id);
     box.onchange = () => { if (box.checked) selectedSkills.add(s.id); else selectedSkills.delete(s.id); renderSkills(); };
-    return el("label", { class: "radio", title: s.description || s.id }, box, ` ${s.name} [${CAD_NAME[s.cad] || s.cad}]`);
+    return el("label", { class: "radio", title: s.description || s.id }, box, ` ${s.name} [${tag(s)}]`);
   }) : [el("span", { class: "hint", text: "no skills yet" })]));
   const off = skills.filter((s) => selectedSkills.has(s.id) && s.cad !== "genel" && s.cad !== cad);
-  $("skill-warn").textContent = off.length ? `Not for ${CAD_NAME[cad] || cad}: ${off.map((s) => s.name).join(", ")}` : "";
-  $("skill-manage").replaceChildren(...skills.map((s) => el("li", {}, `${s.name} [${CAD_NAME[s.cad] || s.cad}, ${s.source === "yerel" ? "yours" : "project"}] — ${s.description || s.id} `,
+  const otherLang = skills.filter((s) => selectedSkills.has(s.id) && (s.lang || "tr") !== lang);
+  $("skill-warn").textContent = [off.length ? `Not for ${CAD_NAME[cad] || cad}: ${off.map((s) => s.name).join(", ")}` : "",
+    otherLang.length ? `Written for the other agent language: ${otherLang.map((s) => `${s.name} [${(s.lang || "tr").toUpperCase()}]`).join(", ")}` : ""]
+    .filter(Boolean).join(" · ");
+  $("skill-manage").replaceChildren(...skills.map((s) => el("li", {}, `${s.name} [${tag(s)}, ${s.source === "yerel" ? "yours" : "project"}] — ${s.description || s.id} `,
     el("button", { class: "mini", type: "button", text: "View", onclick: act(async () => {
       const r = await fetch(`/api/skills/view?id=${encodeURIComponent(s.id)}`, { headers: { "X-Cad-Token": TOKEN } });
       $("skill-preview").textContent = await r.text(); show("skill-preview", true); }) }),

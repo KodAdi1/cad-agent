@@ -159,10 +159,13 @@ class ServerTest(unittest.TestCase):
     def test_settings_keep_the_key_in_memory(self):
         status, data = self.req("POST", "/api/settings", {"mode": "api_key", "api_key": "sk-test"})
         self.assertEqual(status, 200)
-        self.assertEqual(json.loads(data)["settings"], {"mode": "api_key", "model": "opus", "cad": "fusion"})
+        self.assertEqual(json.loads(data)["settings"], {"mode": "api_key", "model": "opus", "cad": "fusion", "lang": "tr"})
         self.assertEqual(self.app.api_key, "sk-test")
         self.assertEqual(self.req("POST", "/api/settings", {"mode": "baska"})[0], 400)
         self.assertEqual(self.req("POST", "/api/settings", {"model": "gpt"})[0], 400)
+        self.assertEqual(self.req("POST", "/api/settings", {"lang": "de"})[0], 400)   # 11-30: tr | en
+        self.assertEqual(json.loads(self.req("POST", "/api/settings", {"lang": "en"})[1])["settings"]["lang"], "en")
+        self.assertEqual(self.req("POST", "/api/settings", {"lang": "tr"})[0], 200)
         self.assertEqual(json.loads(self.req("POST", "/api/settings", {"model": "sonnet"})[1])["settings"]["model"], "sonnet")
         self.assertEqual(self.req("POST", "/api/settings", {"mode": "subscription", "api_key": ""})[0], 200)
         self.assertIsNone(self.app.api_key)

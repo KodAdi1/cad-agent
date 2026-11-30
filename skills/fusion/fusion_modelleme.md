@@ -1,6 +1,7 @@
 ---
 name: Fusion modelling
 cad: fusion
+lang: tr
 description: Recipes for parts built in Fusion - Fusion-specific recipes, material names, pitfalls, manual fixes in Fusion
 ---
 # Fusion modelleme tarifleri (image-analyst için; kaynak: eğitim videoları v1/v2 + probe_26–28, 11-27)

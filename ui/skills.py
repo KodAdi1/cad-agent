@@ -4,7 +4,7 @@ the UI (not read on every run), so the agent follows a known recipe instead of i
 - Project skills: skills/<cad>/*.md (committed; cannot be removed from the UI, only left unselected).
 - User skills: uploaded to skills_local/ (.gitignore); removing one moves it to skills_local/_kaldirilan/ (never deleted).
 - A skill is Markdown with an optional front matter between '---' lines: name, cad (fusion | solidworks | genel),
-  description. Files without ours (e.g. the user's training skills: skill_id, software) still work: the name falls
+  lang (tr | en, default tr; 11-30: the agent language it is written for), description. Files without ours (e.g. the user's training skills: skill_id, software) still work: the name falls
   back to skill_id / the file stem, the CAD is guessed from `software`.
 - id = project-relative POSIX path (what the agent reads and reports in okunan_dosyalar).
 Pure Python (no CAD, no LLM); root is replaceable for tests.
@@ -46,12 +46,20 @@ def _cad(meta):
     return "fusion" if "fusion" in soft else "solidworks" if "solidworks" in soft else "genel"
 
 
+LANGS = ("tr", "en")   # 11-30: a skill is written for the Turkish or the English agent (front matter `lang`)
+
+
+def _lang(meta):
+    lang = meta.get("lang", "").lower()
+    return lang if lang in LANGS else "tr"
+
+
 def _entry(path, root, source):
     text = path.read_text(encoding="utf-8", errors="replace")
     meta = front_matter(text)
     return {"id": path.relative_to(root).as_posix(), "name": meta.get("name") or meta.get("skill_id") or path.stem,
-            "cad": _cad(meta), "description": meta.get("description", "")[:300], "source": source,
-            "bytes": path.stat().st_size}
+            "cad": _cad(meta), "lang": _lang(meta), "description": meta.get("description", "")[:300],
+            "source": source, "bytes": path.stat().st_size}
 
 
 def catalog(root=ROOT):

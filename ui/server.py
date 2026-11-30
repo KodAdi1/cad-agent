@@ -67,7 +67,8 @@ class App:
         self.token = secrets.token_urlsafe(24)
         self.out_root = Path(out_root or ROOT / "outputs")
         self.run = None
-        self.settings = {"mode": "subscription", "model": llm.DEFAULT_MODEL, "cad": "fusion"}
+        # lang (11-30): the agent language (pl.LANGS); Turkish by default
+        self.settings = {"mode": "subscription", "model": llm.DEFAULT_MODEL, "cad": "fusion", "lang": "tr"}
         self.api_key = None
         self.runner_factory = runner_factory or (lambda model=None: llm.ClaudeCli(
             ROOT, self.settings["mode"], self.api_key, model=model or self.settings["model"]))
@@ -84,7 +85,8 @@ class App:
                            "age_s": None if age is None else round(age, 1)},
                 "solidworks": self.sw_status(), "cad": self.settings["cad"],
                 "claude": {"installed": bool(exe), "path": exe},
-                "mode": self.settings["mode"], "model": self.settings["model"], "api_key_set": bool(self.api_key or os.environ.get("ANTHROPIC_API_KEY")),
+                "mode": self.settings["mode"], "model": self.settings["model"], "lang": self.settings["lang"],
+                "api_key_set": bool(self.api_key or os.environ.get("ANTHROPIC_API_KEY")),
                 "python": sys.version.split()[0]}
 
 
@@ -223,7 +225,7 @@ class Handler(BaseHTTPRequestHandler):
                     raise pl.RunError("a run is in progress; wait until it finishes")
                 app.run = pl.Run(str(body.get("parca", "")).strip(), runner=app.runner_factory(),
                                  build=app.build, out_root=app.out_root)
-                app.run.cad = app.settings["cad"]
+                app.run.cad, app.run.lang = app.settings["cad"], app.settings["lang"]
                 return {"ok": True}
             if path in ("/api/input/remove", "/api/input/restore"):
                 run = self._require_run()
@@ -246,8 +248,11 @@ class Handler(BaseHTTPRequestHandler):
                 effort = body.get("effort") or None   # 11-28: thinking depth per run; None = the CLI default
                 if effort is not None and effort not in llm.EFFORTS:
                     raise ValueError(f"effort must be one of {llm.EFFORTS}")
+                lang = body.get("lang") or app.settings["lang"]   # 11-30: agent language per run
+                if lang not in pl.LANGS:
+                    raise ValueError(f"lang must be one of {pl.LANGS}")
                 if run.status == "girdi":
-                    run.cad, run.model, run.skills, run.effort = cad, model, chosen, effort
+                    run.cad, run.model, run.skills, run.effort, run.lang = cad, model, chosen, effort, lang
                     if body.get("model"):
                         run.runner = app.runner_factory(model)
                 run.start()
@@ -262,20 +267,25 @@ class Handler(BaseHTTPRequestHandler):
                 mode = body.get("mode", app.settings["mode"])
                 model = body.get("model", app.settings["model"])
                 cad = body.get("cad", app.settings["cad"])
+                lang = body.get("lang", app.settings["lang"])
                 if cad not in CADS:
                     raise ValueError(f"cad must be one of {CADS}")
+                if lang not in pl.LANGS:
+                    raise ValueError(f"lang must be one of {pl.LANGS}")
                 if mode not in llm.MODES:
                     raise ValueError(f"mode must be one of {llm.MODES}")
                 if model not in llm.MODELS:
                     raise ValueError(f"model must be one of {llm.MODELS}")
                 if app.run and app.run.status == "calisiyor":
                     raise pl.RunError("settings cannot change while a run is in progress")
-                app.settings.update(mode=mode, model=model, cad=cad)
+                app.settings.update(mode=mode, model=model, cad=cad, lang=lang)
                 if "api_key" in body:                      # memory only, never written to disk
                     app.api_key = str(body["api_key"]).strip() or None
                 if app.run:
                     app.run.runner = app.runner_factory()
                     app.run.cad = cad
+                    if app.run.status == "girdi":   # the agent language is fixed once the analysis has started
+                        app.run.lang = lang
                 return {"ok": True, "settings": app.settings}
         return None
 

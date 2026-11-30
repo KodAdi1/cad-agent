@@ -58,6 +58,11 @@
           <option value="solidworks">SolidWorks — all part types (must already be open)</option>
         </select>
         <p class="hint">SolidWorks must already be open; it is never started from here.</p>
+        <label for="lang">Default agent language (each run can choose at Start analysis)</label>
+        <select id="lang">
+          <option value="tr">Turkish — the original agent prompts and skills</option>
+          <option value="en">English — English agent prompts, docs and skills; notes and names in English</option>
+        </select>
       </div>
     </div>
     <div class="row"><button id="btn-save-settings" class="primary" type="button">Save</button></div>
@@ -118,6 +123,11 @@
         <option value="high">High — for complex drawings</option>
         <option value="">CLI default — slowest</option>
         <option value="low">Low — fastest, may miss details</option>
+      </select>
+      <label for="run-lang">Agent language</label>
+      <select id="run-lang">
+        <option value="tr">Turkish</option>
+        <option value="en">English</option>
       </select>
       <button id="btn-start" class="primary big" type="button">Start analysis →</button>
     </div>

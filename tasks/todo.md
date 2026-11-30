@@ -35,6 +35,13 @@ Ayrıntılı geçmiş (kanıtlar, Review'lar): `tasks/archive/todo_2026-11-16.md
 - [x] (11-30) Kullanıcı push etti: `KodAdi1/cad-agent` `main` = `b66d878`; Actions "tests" yeşil (57 s). Uzak adreste kullanıcı adı var (`https://KodAdi1@github.com/...`; makinedeki eski giriş KodAdi0). Node 20 uyarısı → `checkout@v5`, `setup-python@v6`.
 - [ ] Kullanıcı: Claude for Open Source başvurusu (`KodAdi1/cad-agent`, metinler konuşmada).
 
+### Ajanın İngilizce seçeneği (kullanıcı 11-30: "Türkçe kalsın, İngilizce opsiyon eklensin"; plan onaylı)
+- [x] `CLAUDE.md` ve `docs/solidworks-builder-rules.md` İngilizce; `tasks/archive/` yalnızca yerelde (`63a9714`).
+- [x] İngilizce eşler: `.claude/agents/image-analyst-en.md`, `verifier-en.md`; `docs/en/spec-quick.md`, `docs/en/part-spec.md`; `skills/*/…_en.md` (`lang: en`, Türkçe skill'lere `lang: tr`).
+- [x] Pipeline `Run.lang`, `AGENTS`, `ANALYST_DOCS_BY_LANG`, `PROMPTS` (Türkçe metinler birebir); sunucu `settings.lang`, `/api/start lang`; arayüz Ayarlar + koşu başına "Agent language", skill dil etiketi ve uyarısı.
+- [x] Testler: `test_agent_languages.py` (eşler, anahtarlar, yer tutucular), `test_english_agents`, sunucu `lang` doğrulaması.
+- [ ] Kullanıcı denemesi: arayüzde Agent language = English ile bir metin testi (ör. `test1_turbin_kanadi.md`); kapıdaki notlar ve özet İngilizce olmalı.
+
 ### ÖNCE BU (kullanıcı 11-30: "ilk test için gereken yetenekleri ekle, sonra yeniden denerim"; plan mode ile başla)
 Test 1 (türbin kanadı, SolidWorks, `outputs/turbin_kanadi/`): loft + blok kuruldu, `Kok_Gecis_Fillet` (R2, kanat–blok birleşimi) `E_FEATURE_FAILED`; koşu düzeltme turuna girmeden durdu. Gereken yetenekler (iki CAD'de):
 1. **Akış:** fillet/pah/kabuk/draft `E_FEATURE_FAILED` → ajana düzeltme turu (bugün `SPEC_BUILD_CODES` dışında, `ui/pipeline.py:44`, koşu duruyor).
@@ -98,7 +105,7 @@ Test 1 (türbin kanadı, SolidWorks, `outputs/turbin_kanadi/`): loft + blok kuru
   - [x] B5 Fusion probe_34 (11-29): A→B'de A kapandı; kullanıcı değiştirdiği B açık kaldı, bizden çıktı; değiştirilen aynı adlı belge `--keep-last`'siz build'de de korundu; parmak izi iki okumada aynı.
   - [x] Ek: Fusion `build_assembly` belgesini kapatmıyordu (her regresyonda 3 belge açık kalıyordu) → iş sonunda `close_owned`; 4 montaj + 2 parça regresyon vakası beklendiği gibi, sonra açık belge yalnızca kullanıcının `Untitled`'ı.
   - [x] B4 SolidWorks probe_27 (11-30): `GetOpenDocumentByName` kaydedilmemiş belgeyi bulmuyordu → `open_by_title`; Part1→Part2 kapandı, değiştirilen Part2 açık kaldı, export'lu `elips_kol.SLDPRT`→`_v2` kapandı; serbest bırakma hatası build'i durdurmaz. Deneme dosyaları: `outputs/elips_kol/elips_kol{,_v2}.*`.
-  - Not (11-29): tam test koşusunda bir kez 1 hata görüldü, iki tekrar temiz (329 OK); çıktı yakalanamadı. Tekrar ederse çıktı dosyaya alınıp incelenecek.
+  - Not (11-29, 11-30 tekrar): tam test koşusunda aralıklı 1 ERROR (FAIL değil, yani bir istisna): 12 koşuda 2 kez, ikisi de yük altında (46 s). Sonraki 7 koşu temiz (dosyaya ve `tee`'ye), çıktı yakalanamadı. Varsayım (doğrulanmadı): Windows'ta yeni dosyayı tarayan bir süreç `outputs/_test` altındaki eklemelerde kısa süreli PermissionError veriyor. Tam koşu bundan sonra hep `| tee <scratchpad>/ut.txt` ile; ERROR görülürse traceback incelenir.
 - [ ] **Yardım siteleri (11-29):** help.autodesk.com düz HTML (okunuyor; ham konu dosyaları `cloudhelp/ENU/Fusion-GetStarted/files/*.htm`, `cloudhelp/ENU/Fusion-360-API/files/*_UM.htm`); help.solidworks.com JS kabuğu.
   - [x] (11-30) Kullanıcı `WebFetch(domain:help.autodesk.com)` ekledi; CLAUDE.md istisnası genişledi.
   - [ ] Fusion skill'i (Design: Sketch/Solid/Surface/Sheet Metal, Assemblies) + API başvurusu (builder probe'larında imza kaynağı; `docs/environment.md`'ye yalnızca doğrulanmış not). Plan mode.
