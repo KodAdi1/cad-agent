@@ -31,7 +31,8 @@ Ayrıntılı geçmiş (kanıtlar, Review'lar): `tasks/archive/todo_2026-11-16.md
 
 ### Yayınlama (kullanıcı kararı 11-30: GitHub'da herkese açık, MIT, geçmişsiz tek commit; plan onaylı)
 - [x] `onizleme` → `master` (fast-forward); temiz klonda testler (1 test git dışı `mh45.dat`'a dayanıyordu → izlenen `naca2410.dat`); kişisel iz (arşiv notundaki yol); `LICENSE` (MIT), `README.md`, `.github/workflows/tests.yml` (windows, CAD'siz); `docs/kurulum.md` ve `feature_kapsami` eski satırları.
-- [ ] `public` yetim dalı (tek commit, GitHub no-reply e-postası) → temiz klon doğrulaması → kullanıcı push (`git push -u origin public:main`). Sonra geliştirme `public` dalında, `master` özel arşiv.
+- [x] `public` yetim dalı (11-30): tek commit `9243c9a`, yazar/committer `363106485+KodAdi1@users.noreply.github.com`; temiz klonda 330 test OK (1 atlandı: git dışı `mh45.dat`), kişisel iz taraması boş. Depo e-posta ayarı no-reply; CLAUDE.md'de dal akışı.
+- [ ] Kullanıcı: GitHub'da boş public `cad-agent` deposu → `git push -u origin public:main` → Actions yeşil mi?
 
 ### ÖNCE BU (kullanıcı 11-30: "ilk test için gereken yetenekleri ekle, sonra yeniden denerim"; plan mode ile başla)
 Test 1 (türbin kanadı, SolidWorks, `outputs/turbin_kanadi/`): loft + blok kuruldu, `Kok_Gecis_Fillet` (R2, kanat–blok birleşimi) `E_FEATURE_FAILED`; koşu düzeltme turuna girmeden durdu. Gereken yetenekler (iki CAD'de):

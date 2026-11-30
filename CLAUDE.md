@@ -44,6 +44,7 @@ Kullanıcıyla Türkçe konuş. Kod, değişken ve fonksiyon adları İngilizce;
 - inputs/ salt okunurdur; oradaki dosyaları değiştirme.
 
 ## Ortam
+Git (kullanıcı kararı 11-30): herkese açık dal `public` → GitHub `KodAdi1/cad-agent` `main` (MIT); geliştirme bu dalda, commit e-postası GitHub no-reply (depo ayarı). `master` yayından önceki tam geçmişin özel arşivi; ona commit atılmaz, push edilmez. Push'u kullanıcı yapar.
 Windows, native Claude Code, Git Bash sözdizimi. Python 3.13.5 venv, her zaman `.venv/Scripts/python.exe` (aktivasyon yok); bağımlılıklar requirements.txt (kurulumu kullanıcı yapar). SolidWorks arayüzü İngilizce (farklıysa uyar). Keşfedilen API davranışları: docs/environment.md. Dosya/klasör adlarında Türkçe karakter ve boşluk yok.
 
 ## Klasörler
