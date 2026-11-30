@@ -4,7 +4,7 @@ An AI agent that turns a drawing, a photo or a written description into a **para
 
 Most "AI for CAD" demos produce either dead geometry or a script nobody can verify. I wanted something an engineer can open and keep editing: named features, global variables, fully defined sketches, and a report that says what was measured and what was assumed.
 
-> **Status: early.** It builds real parts in both CADs and has a solid test suite, but plenty of features are still missing (see [Limits](#limits)). The internal docs and working notes are in Turkish; this README and the UI are in English.
+> **Status: early.** It builds real parts in both CADs and has a solid test suite, and a lot more CAD coverage is on the way (see [Coming soon](#coming-soon)). The internal docs and working notes are in Turkish; this README and the UI are in English.
 
 ## How it works
 
@@ -41,14 +41,24 @@ Both CADs build the same spec (part_spec 1.0–1.6):
 
 The full coverage table, feature by feature, is in [`docs/feature_kapsami.md`](docs/feature_kapsami.md).
 
-## Limits
+## Coming soon
 
-Being honest about what fails today:
+Planned CAD features, roughly in the order I expect to add them. Each one lands in both SolidWorks and Fusion, behind an API probe, a reference part and the regression suite:
 
-- No section twist parameter, no guide curves for lofts, no weldments or sheet metal, no modelled gear teeth.
-- Assemblies work from the command line, not yet from the UI.
-- A fillet that cannot be built on difficult geometry (e.g. a sharp airfoil trailing edge) currently stops the run instead of going back to the agent.
-- Windows only (SolidWorks COM, Fusion add-in).
+- **Lofts and sections:** twisted sections (a dimensioned rotation per section), guide curves, boundary features.
+- **Smarter repair:** a fillet, chamfer, shell or draft that fails on difficult geometry (e.g. a sharp airfoil trailing edge) goes back to the agent as evidence instead of stopping the run; edge selection by whole loops.
+- **Fillets and chamfers:** variable-radius and face fillets, angle-distance and two-distance chamfers.
+- **Bodies:** multi-body parts, combine (add / subtract / intersect), split, move and copy bodies, body patterns.
+- **Sketches:** sketch patterns and mirrors, offset curves, projected edges, text.
+- **Extrudes and references:** up to next face, offset start, different distances per side; reference axes, points, three-point and normal planes.
+- **Patterns:** along a curve and driven by sketch points.
+- **Threads and gears:** cosmetic threads with thread data, modelled threads, helices and springs, real involute gear teeth.
+- **Surfaces:** surface extrude, revolve and loft, fill, knit, trim and thicken.
+- **Sheet metal and weldments:** base and edge flanges, bends, flat patterns; structural members and cut lists.
+- **Assemblies in the UI:** sub-assemblies, angle / parallel / tangent mates, gear and rack mates, motion, and parts brought in as STEP, f3d or SLDPRT.
+- **Drawings and variants:** 2D drawing views with dimensions, BOM, configurations and design tables.
+
+It runs on Windows only for now (SolidWorks COM API, Fusion add-in).
 
 ## Requirements
 
