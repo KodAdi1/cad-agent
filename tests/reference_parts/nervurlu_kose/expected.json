@@ -1,0 +1,34 @@
+{
+  "part": "nervurlu_kose",
+  "volume_mm3": {
+    "formula": "Plaka_En * Plaka_Boy * Plaka_Kalinlik + Plaka_En * Duvar_Kalinlik * (Duvar_Yukseklik - Plaka_Kalinlik) + Nervur_Boy * Nervur_Boy / 2 * Nervur_Kalinlik",
+    "value": 111800.0,
+    "tol_rel": 0.0001
+  },
+  "bbox_mm": {
+    "min": [
+      -50,
+      0,
+      0
+    ],
+    "max": [
+      50,
+      60,
+      60
+    ],
+    "tol": 0.01
+  },
+  "edit_test": {
+    "variable": "Nervur_Boy",
+    "value": 40,
+    "why": "nervür boyu hacmi izler"
+  },
+  "features_in_order": [
+    "Plaka_Sketch",
+    "Plaka",
+    "Duvar_Sketch",
+    "Duvar",
+    "Nervur_Sketch",
+    "Nervur"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "spec_version": "1.0",
+  "part": {"name": "Cepli_Blok", "description": "100x60x30 blok, üst yüzde ortalı 60x30x10 cep, cep köşeleri R5"},
+  "inputs": [],
+  "variables": [
+    {"name": "Blok_En", "value": 100, "unit": "mm", "source": "verildi", "note": "X yönü"},
+    {"name": "Blok_Boy", "value": 60, "unit": "mm", "source": "verildi", "note": "Z yönü"},
+    {"name": "Blok_Yukseklik", "value": 30, "unit": "mm", "source": "verildi", "note": "Y yönü"},
+    {"name": "Cep_En", "value": 60, "unit": "mm", "source": "verildi"},
+    {"name": "Cep_Boy", "value": 30, "unit": "mm", "source": "verildi"},
+    {"name": "Cep_Derinlik", "value": 10, "unit": "mm", "source": "verildi"},
+    {"name": "Cep_Radius", "value": 5, "unit": "mm", "source": "gorselden", "note": "freze çapına göre"}
+  ],
+  "features": [
+    {
+      "id": "Blok_Sketch", "type": "sketch",
+      "plane": {"ref": "XZ"},
+      "entities": [{"type": "rectangle_center", "center": ["0", "0"], "width": "Blok_En", "height": "Blok_Boy"}]
+    },
+    {
+      "id": "Blok_Govde", "type": "extrude", "sketch": "Blok_Sketch", "operation": "new_body",
+      "extent": {"type": "distance", "distance": "Blok_Yukseklik", "direction": "normal"}
+    },
+    {
+      "id": "Cep_Sketch", "type": "sketch",
+      "plane": {"ref": "offset", "base": "XZ", "distance": "Blok_Yukseklik"},
+      "entities": [{"type": "rectangle_center", "center": ["0", "0"], "width": "Cep_En", "height": "Cep_Boy"}]
+    },
+    {
+      "id": "Cep", "type": "extrude", "sketch": "Cep_Sketch", "operation": "cut",
+      "extent": {"type": "distance", "distance": "Cep_Derinlik", "direction": "reverse"}
+    },
+    {
+      "id": "Cep_Kose_Yuvarlatma", "type": "fillet", "radius": "Cep_Radius",
+      "edges": {"by": "points", "expect_count": 4, "points": [
+        ["Cep_En / 2", "Blok_Yukseklik - Cep_Derinlik / 2", "Cep_Boy / 2"],
+        ["-Cep_En / 2", "Blok_Yukseklik - Cep_Derinlik / 2", "Cep_Boy / 2"],
+        ["Cep_En / 2", "Blok_Yukseklik - Cep_Derinlik / 2", "-Cep_Boy / 2"],
+        ["-Cep_En / 2", "Blok_Yukseklik - Cep_Derinlik / 2", "-Cep_Boy / 2"]
+      ]}
+    }
+  ],
+  "uncertainties": []
+}

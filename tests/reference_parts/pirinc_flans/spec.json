@@ -1,0 +1,169 @@
+{
+  "spec_version": "1.5",
+  "part": {
+    "name": "Pirinc_Flans",
+    "description": "Referans parça (Faz 10 C.2m): flans geometrisi, pirinç (Brass, 8500 kg/m³), parça no.",
+    "number": "PF-001"
+  },
+  "inputs": [],
+  "variables": [
+    {
+      "name": "Flans_Cap",
+      "value": 120,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Flans_Kalinlik",
+      "value": 15,
+      "unit": "mm",
+      "source": "verildi",
+      "note": "Y yönü"
+    },
+    {
+      "name": "Merkez_Delik_Cap",
+      "value": 40,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Civata_Delik_Cap",
+      "value": 11,
+      "unit": "mm",
+      "source": "verildi",
+      "note": "M10 normal açıklık (ISO 273)"
+    },
+    {
+      "name": "Delik_Cember_Cap",
+      "value": 90,
+      "unit": "mm",
+      "source": "verildi",
+      "note": "PCD"
+    },
+    {
+      "name": "Delik_Sayisi",
+      "value": 6,
+      "unit": "adet",
+      "source": "verildi"
+    },
+    {
+      "name": "Pah",
+      "value": 2,
+      "unit": "mm",
+      "source": "gorselden",
+      "note": "görselde oranla ölçüldü"
+    }
+  ],
+  "features": [
+    {
+      "id": "Flans_Sketch",
+      "type": "sketch",
+      "plane": {
+        "ref": "XZ"
+      },
+      "entities": [
+        {
+          "type": "circle",
+          "center": [
+            "0",
+            "0"
+          ],
+          "diameter": "Flans_Cap"
+        }
+      ]
+    },
+    {
+      "id": "Flans_Govde",
+      "type": "extrude",
+      "sketch": "Flans_Sketch",
+      "operation": "new_body",
+      "extent": {
+        "type": "distance",
+        "distance": "Flans_Kalinlik",
+        "direction": "normal"
+      }
+    },
+    {
+      "id": "Merkez_Delik",
+      "type": "hole",
+      "plane": {
+        "ref": "face",
+        "point": [
+          "0",
+          "Flans_Kalinlik",
+          "0"
+        ],
+        "normal": "+Y"
+      },
+      "positions": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "diameter": "Merkez_Delik_Cap",
+      "direction": "reverse",
+      "depth": {
+        "type": "through_all"
+      }
+    },
+    {
+      "id": "Civata_Delik",
+      "type": "hole",
+      "description": "desenin tohum deliği: x=45, z=0",
+      "plane": {
+        "ref": "face",
+        "point": [
+          "0",
+          "Flans_Kalinlik",
+          "0"
+        ],
+        "normal": "+Y"
+      },
+      "positions": [
+        [
+          "Delik_Cember_Cap / 2",
+          "0"
+        ]
+      ],
+      "diameter": "Civata_Delik_Cap",
+      "direction": "reverse",
+      "depth": {
+        "type": "through_all"
+      },
+      "standard": {
+        "designation": "M10",
+        "fit": "clearance_normal"
+      }
+    },
+    {
+      "id": "Civata_Delik_Desen",
+      "type": "pattern_circular",
+      "features": [
+        "Civata_Delik"
+      ],
+      "axis": "Y",
+      "count": "Delik_Sayisi"
+    },
+    {
+      "id": "Dis_Pah",
+      "type": "chamfer",
+      "distance": "Pah",
+      "edges": {
+        "by": "points",
+        "expect_count": 1,
+        "points": [
+          [
+            "Flans_Cap / 2",
+            "Flans_Kalinlik",
+            "0"
+          ]
+        ]
+      }
+    }
+  ],
+  "uncertainties": [],
+  "material": {
+    "name": "Brass"
+  }
+}

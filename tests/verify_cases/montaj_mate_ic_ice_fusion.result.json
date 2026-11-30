@@ -1,0 +1,951 @@
+{
+ "assembly_spec": "tests/assembly_cases/iki_plaka_mate_ic_ice.json",
+ "plan": {
+  "assembly_version": "1.1",
+  "name": "Iki_Plaka_Mate_Ic_Ice",
+  "cad": "fusion",
+  "parts": {
+   "Plaka": {
+    "build_log": "outputs/sabit_plaka/build_log.json",
+    "cad": "fusion",
+    "model": "outputs/sabit_plaka/sabit_plaka.f3d",
+    "part": "Sabit_Plaka",
+    "spec": "tests/spec_cases/sabit_plaka_valid.json",
+    "verified": true,
+    "snapshot": {
+     "bodies": 1,
+     "timeline_healthy": true,
+     "volume_mm3": 4396.191147,
+     "bbox": {
+      "min": [
+       -30.0,
+       0.0,
+       -20.0
+      ],
+      "max": [
+       30.0,
+       2.0,
+       20.0
+      ]
+     },
+     "cylinders": [
+      {
+       "axis": "Y",
+       "axis_vector": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "at": {
+        "x": 22.0,
+        "z": 12.0
+       },
+       "diameter": 3.2,
+       "concave": true,
+       "coverage": 1.0,
+       "length_mm": 2.0,
+       "faces": 1
+      },
+      {
+       "axis": "Y",
+       "axis_vector": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "at": {
+        "x": -22.0,
+        "z": 12.0
+       },
+       "diameter": 3.2,
+       "concave": true,
+       "coverage": 1.0,
+       "length_mm": 2.0,
+       "faces": 1
+      },
+      {
+       "axis": "Y",
+       "axis_vector": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "at": {
+        "x": -22.0,
+        "z": -12.0
+       },
+       "diameter": 3.2,
+       "concave": true,
+       "coverage": 1.0,
+       "length_mm": 2.0,
+       "faces": 1
+      },
+      {
+       "axis": "Y",
+       "axis_vector": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "at": {
+        "x": 22.0,
+        "z": -12.0
+       },
+       "diameter": 3.2,
+       "concave": true,
+       "coverage": 1.0,
+       "length_mm": 2.0,
+       "faces": 1
+      },
+      {
+       "axis": "Y",
+       "axis_vector": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "at": {
+        "x": -10.0,
+        "z": 0.0
+       },
+       "diameter": 6.0,
+       "concave": true,
+       "coverage": 0.5,
+       "length_mm": 2.0,
+       "faces": 1
+      },
+      {
+       "axis": "Y",
+       "axis_vector": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "at": {
+        "x": 10.0,
+        "z": 0.0
+       },
+       "diameter": 6.0,
+       "concave": true,
+       "coverage": 0.5,
+       "length_mm": 2.0,
+       "faces": 1
+      },
+      {
+       "axis": "Y",
+       "axis_vector": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "at": {
+        "x": -25.0,
+        "z": -15.0
+       },
+       "diameter": 10.0,
+       "concave": false,
+       "coverage": 0.25,
+       "length_mm": 2.0,
+       "faces": 1
+      },
+      {
+       "axis": "Y",
+       "axis_vector": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "at": {
+        "x": 25.0,
+        "z": -15.0
+       },
+       "diameter": 10.0,
+       "concave": false,
+       "coverage": 0.25,
+       "length_mm": 2.0,
+       "faces": 1
+      },
+      {
+       "axis": "Y",
+       "axis_vector": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "at": {
+        "x": 25.0,
+        "z": 15.0
+       },
+       "diameter": 10.0,
+       "concave": false,
+       "coverage": 0.25,
+       "length_mm": 2.0,
+       "faces": 1
+      },
+      {
+       "axis": "Y",
+       "axis_vector": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "at": {
+        "x": -25.0,
+        "z": 15.0
+       },
+       "diameter": 10.0,
+       "concave": false,
+       "coverage": 0.25,
+       "length_mm": 2.0,
+       "faces": 1
+      }
+     ],
+     "cones": []
+    },
+    "f3d": "outputs/sabit_plaka/sabit_plaka.f3d"
+   }
+  },
+  "placements": [
+   {
+    "id": "Alt_Plaka",
+    "part": "Plaka",
+    "model": "outputs/sabit_plaka/sabit_plaka.f3d",
+    "fixed": true,
+    "rotate": [],
+    "rotation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "translation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mates": [],
+    "partner": null
+   },
+   {
+    "id": "Ust_Plaka",
+    "part": "Plaka",
+    "model": "outputs/sabit_plaka/sabit_plaka.f3d",
+    "fixed": false,
+    "rotate": [],
+    "rotation": [
+     [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    ],
+    "translation": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "mates": [
+     0,
+     1,
+     2
+    ],
+    "partner": "Alt_Plaka"
+   }
+  ],
+  "mates": [
+   {
+    "type": "coincident",
+    "a": {
+     "component": "Alt_Plaka",
+     "kind": "face",
+     "point": [
+      0.0,
+      2.0,
+      12.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "b": {
+     "component": "Ust_Plaka",
+     "kind": "face",
+     "point": [
+      0.0,
+      0.0,
+      12.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    "align": "opposed",
+    "offset": -1.0
+   },
+   {
+    "type": "concentric",
+    "a": {
+     "component": "Alt_Plaka",
+     "kind": "cylinder",
+     "point": [
+      22.0,
+      0.0,
+      12.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "diameter": 3.2
+    },
+    "b": {
+     "component": "Ust_Plaka",
+     "kind": "cylinder",
+     "point": [
+      -22.0,
+      0.0,
+      -12.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "diameter": 3.2
+    },
+    "align": "aligned",
+    "offset": 0.0
+   },
+   {
+    "type": "concentric",
+    "a": {
+     "component": "Alt_Plaka",
+     "kind": "cylinder",
+     "point": [
+      -22.0,
+      0.0,
+      12.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "diameter": 3.2
+    },
+    "b": {
+     "component": "Ust_Plaka",
+     "kind": "cylinder",
+     "point": [
+      22.0,
+      0.0,
+      -12.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "diameter": 3.2
+    },
+    "align": "aligned",
+    "offset": 0.0
+   }
+  ],
+  "edit_test": null
+ },
+ "result": {
+  "cad": {
+   "name": "Fusion",
+   "version": "2706.1.17"
+  },
+  "assembly": "Iki_Plaka_Mate_Ic_Ice",
+  "assembly_version": "1.1",
+  "build": {
+   "ok": true,
+   "steps": [
+    {
+     "step": "Alt_Plaka",
+     "part": "Plaka",
+     "how": "import + grounded",
+     "occurrence": "Plaka:1",
+     "seconds": 0.79
+    },
+    {
+     "step": "Ust_Plaka",
+     "part": "Plaka",
+     "how": "instance",
+     "occurrence": "Plaka:2",
+     "seconds": 0.02
+    },
+    {
+     "step": "Ust_Plaka joint",
+     "part": "Plaka",
+     "how": "rigid joint → Alt_Plaka",
+     "occurrence": "Ust_Plaka_Alt_Plaka",
+     "seconds": 0.31
+    }
+   ]
+  },
+  "components": {
+   "Alt_Plaka": {
+    "occurrence": "Plaka:1",
+    "matrix": {
+     "rot": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "t_mm": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "defined": true
+   },
+   "Ust_Plaka": {
+    "occurrence": "Plaka:2",
+    "matrix": {
+     "rot": [
+      [
+       -1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     ],
+     "t_mm": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "defined": true
+   }
+  },
+  "relations": [
+   {
+    "kind": "joint",
+    "name": "Ust_Plaka_Alt_Plaka",
+    "component": "Ust_Plaka",
+    "partner": "Alt_Plaka",
+    "mates": [
+     0,
+     1,
+     2
+    ],
+    "via_mate": 1,
+    "flip": false,
+    "angle_deg": 180.0,
+    "offset_mm": -1.0,
+    "tries": [
+     {
+      "flip": false,
+      "angle_deg": 0.0,
+      "offset_mm": -1.0,
+      "rot_err": 2.0,
+      "pos_err_mm": 44.0
+     },
+     {
+      "flip": false,
+      "angle_deg": 180.0,
+      "offset_mm": -1.0,
+      "rot_err": 0.0,
+      "pos_err_mm": 0.0
+     }
+    ],
+    "ok": true
+   }
+  ],
+  "placements": {
+   "Alt_Plaka": {
+    "occurrence": "Plaka:1",
+    "component": "Plaka",
+    "bodies": 1,
+    "translation_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "volume_mm3": 4396.191147,
+    "bbox": {
+     "min": [
+      -30.0,
+      0.0,
+      -20.0
+     ],
+     "max": [
+      30.0,
+      2.0,
+      20.0
+     ]
+    },
+    "cylinders": [
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": 22.0,
+       "z": 12.0
+      },
+      "diameter": 3.2,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": -22.0,
+       "z": 12.0
+      },
+      "diameter": 3.2,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": -22.0,
+       "z": -12.0
+      },
+      "diameter": 3.2,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": 22.0,
+       "z": -12.0
+      },
+      "diameter": 3.2,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": -10.0,
+       "z": 0.0
+      },
+      "diameter": 6.0,
+      "concave": true,
+      "coverage": 0.5,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": 10.0,
+       "z": 0.0
+      },
+      "diameter": 6.0,
+      "concave": true,
+      "coverage": 0.5,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": -25.0,
+       "z": -15.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": 25.0,
+       "z": -15.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": 25.0,
+       "z": 15.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": -25.0,
+       "z": 15.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 2.0,
+      "faces": 1
+     }
+    ],
+    "cones": []
+   },
+   "Ust_Plaka": {
+    "occurrence": "Plaka:2",
+    "component": "Plaka",
+    "bodies": 1,
+    "translation_mm": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "volume_mm3": 4396.191147,
+    "bbox": {
+     "min": [
+      -30.0,
+      1.0,
+      -20.0
+     ],
+     "max": [
+      30.0,
+      3.0,
+      20.0
+     ]
+    },
+    "cylinders": [
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": -22.0,
+       "z": -12.0
+      },
+      "diameter": 3.2,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": 22.0,
+       "z": -12.0
+      },
+      "diameter": 3.2,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": 22.0,
+       "z": 12.0
+      },
+      "diameter": 3.2,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": -22.0,
+       "z": 12.0
+      },
+      "diameter": 3.2,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": 10.0,
+       "z": 0.0
+      },
+      "diameter": 6.0,
+      "concave": true,
+      "coverage": 0.5,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": -10.0,
+       "z": 0.0
+      },
+      "diameter": 6.0,
+      "concave": true,
+      "coverage": 0.5,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": 25.0,
+       "z": 15.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": -25.0,
+       "z": 15.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": -25.0,
+       "z": -15.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 2.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": 25.0,
+       "z": -15.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 2.0,
+      "faces": 1
+     }
+    ],
+    "cones": []
+   }
+  },
+  "interference": [
+   {
+    "a": "Alt_Plaka",
+    "b": "Ust_Plaka",
+    "results": 1,
+    "volume_mm3": 2198.095574
+   }
+  ],
+  "edit": null,
+  "timeline": [
+   {
+    "name": "Group1",
+    "is_group": true,
+    "health": "UnknownFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Pin1",
+    "is_group": false,
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "CopyPaste Plaka:2",
+    "is_group": false,
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Ust_Plaka_Alt_Plaka",
+    "is_group": false,
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   }
+  ],
+  "timeline_healthy": true,
+  "tree_ok": true,
+  "parameters": [
+   {
+    "name": "Plaka_Kalinlik",
+    "expression": "2 mm"
+   },
+   {
+    "name": "Delik_1_Cap",
+    "expression": "3.2 mm"
+   }
+  ],
+  "interference_seconds": 0.01
+ }
+}

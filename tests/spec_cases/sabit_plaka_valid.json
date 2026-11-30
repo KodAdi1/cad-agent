@@ -1,0 +1,223 @@
+{
+  "spec_version": "1.1",
+  "part": {
+    "name": "Sabit_Plaka",
+    "description": "Düz plaka; dış hat ve boşaltmalar tests/dxf_cases/plaka_yuvarlak.dxf dosyasından alınan sabit geometri. Değişkenler: plaka kalınlığı ve delik grubu çapları."
+  },
+  "inputs": [
+    "tests/dxf_cases/plaka_yuvarlak.dxf"
+  ],
+  "variables": [
+    {
+      "name": "Plaka_Kalinlik",
+      "value": 2,
+      "unit": "mm",
+      "source": "verildi",
+      "note": "Y yönü; DXF'te yazmaz, komut satırından verildi"
+    },
+    {
+      "name": "Delik_1_Cap",
+      "value": 3.2,
+      "unit": "mm",
+      "source": "verildi",
+      "note": "DXF'ten: 4 adet Ø3.2 daire (katman Plaka: 4)"
+    }
+  ],
+  "fixed_geometry": {
+    "source": {
+      "file": "tests/dxf_cases/plaka_yuvarlak.dxf",
+      "sha256": "test",
+      "unit": "mm",
+      "layers": [
+        "Not",
+        "Plaka"
+      ]
+    },
+    "loops": {
+      "Dis_Hat": {
+        "start": [
+          -25.0,
+          -20.0
+        ],
+        "segments": [
+          [
+            "line",
+            25.0,
+            -20.0
+          ],
+          [
+            "arc",
+            30.0,
+            -15.0,
+            0.41421356237309503
+          ],
+          [
+            "line",
+            30.0,
+            15.0
+          ],
+          [
+            "arc",
+            25.0,
+            20.0,
+            0.41421356237309503
+          ],
+          [
+            "line",
+            -25.0,
+            20.0
+          ],
+          [
+            "arc",
+            -30.0,
+            15.0,
+            0.41421356237309503
+          ],
+          [
+            "line",
+            -30.0,
+            -15.0
+          ],
+          [
+            "arc",
+            -25.0,
+            -20.0,
+            0.41421356237309503
+          ]
+        ]
+      },
+      "Bosaltma_1": {
+        "start": [
+          -10.0,
+          -3.0
+        ],
+        "segments": [
+          [
+            "line",
+            10.0,
+            -3.0
+          ],
+          [
+            "arc",
+            10.0,
+            3.0,
+            1.0
+          ],
+          [
+            "line",
+            -10.0,
+            3.0
+          ],
+          [
+            "arc",
+            -10.0,
+            -3.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    "points": {
+      "Delik_1_Konum": [
+        [
+          -22.0,
+          -12.0
+        ],
+        [
+          -22.0,
+          12.0
+        ],
+        [
+          22.0,
+          -12.0
+        ],
+        [
+          22.0,
+          12.0
+        ]
+      ]
+    }
+  },
+  "features": [
+    {
+      "id": "Dis_Hat_Sketch",
+      "type": "sketch",
+      "description": "Plakanın dış hattı (DXF'ten, sabit geometri)",
+      "plane": {
+        "ref": "XZ"
+      },
+      "entities": [
+        {
+          "type": "fixed_loop",
+          "loop": "Dis_Hat"
+        }
+      ]
+    },
+    {
+      "id": "Plaka",
+      "type": "extrude",
+      "description": "Temel gövde: dış hat, +Y yönünde plaka kalınlığı kadar",
+      "sketch": "Dis_Hat_Sketch",
+      "operation": "new_body",
+      "extent": {
+        "type": "distance",
+        "distance": "Plaka_Kalinlik",
+        "direction": "normal"
+      }
+    },
+    {
+      "id": "Bosaltma_Sketch",
+      "type": "sketch",
+      "description": "1 adet dairesel olmayan iç boşaltma (DXF'ten, sabit geometri)",
+      "plane": {
+        "ref": "XZ"
+      },
+      "entities": [
+        {
+          "type": "fixed_loop",
+          "loop": "Bosaltma_1"
+        }
+      ]
+    },
+    {
+      "id": "Bosaltma",
+      "type": "extrude",
+      "description": "Boşaltmalar: boydan boya kesme",
+      "sketch": "Bosaltma_Sketch",
+      "operation": "cut",
+      "extent": {
+        "type": "through_all",
+        "direction": "normal"
+      }
+    },
+    {
+      "id": "Delik_1",
+      "type": "hole",
+      "description": "4 adet Ø3.2 boydan boya delik (konumlar DXF'ten, sabit)",
+      "plane": {
+        "ref": "XZ"
+      },
+      "positions": {
+        "fixed_points": "Delik_1_Konum"
+      },
+      "diameter": "Delik_1_Cap",
+      "direction": "normal",
+      "depth": {
+        "type": "through_all"
+      }
+    }
+  ],
+  "checks": {
+    "bbox_min": [
+      "-30.0",
+      "0",
+      "-20.0"
+    ],
+    "bbox_max": [
+      "30.0",
+      "Plaka_Kalinlik",
+      "20.0"
+    ],
+    "volume": "(2230.2654824574365 - pi / 4 * (4 * Delik_1_Cap * Delik_1_Cap)) * Plaka_Kalinlik"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "spec_version": "1.0",
+  "part": {"name": "Kutu", "description": "Faz 0 duman testi kutusu (20x30x10); doğrulayıcı testleri için temel geçerli spec"},
+  "variables": [
+    {"name": "Kutu_En", "value": 20, "unit": "mm", "source": "verildi"},
+    {"name": "Kutu_Boy", "value": 30, "unit": "mm", "source": "verildi"},
+    {"name": "Kutu_Yukseklik", "value": 10, "unit": "mm", "source": "verildi"}
+  ],
+  "features": [
+    {
+      "id": "Kutu_Govde_Sketch", "type": "sketch",
+      "plane": {"ref": "XZ"},
+      "entities": [{"type": "rectangle_center", "center": ["0", "0"], "width": "Kutu_En", "height": "Kutu_Boy"}]
+    },
+    {
+      "id": "Kutu_Govde", "type": "extrude", "sketch": "Kutu_Govde_Sketch", "operation": "new_body",
+      "extent": {"type": "distance", "distance": "Kutu_Yukseklik", "direction": "normal"}
+    }
+  ],
+  "checks": {
+    "bbox_min": ["-Kutu_En / 2", "0", "-Kutu_Boy / 2"],
+    "bbox_max": ["Kutu_En / 2", "Kutu_Yukseklik", "Kutu_Boy / 2"],
+    "volume": "Kutu_En * Kutu_Boy * Kutu_Yukseklik"
+  }
+}

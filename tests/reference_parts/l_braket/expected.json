@@ -1,0 +1,17 @@
+{
+  "part": "l_braket",
+  "volume_mm3": {
+    "formula": "(Yatay_Kol * Kalinlik + Kalinlik * (Dikey_Kol - Kalinlik)) * Genislik - 4 * pi * (Delik_Cap / 2) * (Delik_Cap / 2) * Kalinlik + (Ic_Radius * Ic_Radius - pi * Ic_Radius * Ic_Radius / 4) * Genislik",
+    "value": 31682.562968,
+    "tol_rel": 1e-4
+  },
+  "bbox_mm": {"min": [0, 0, -20], "max": [60, 50, 20], "tol": 0.01},
+  "holes": [
+    {"axis": "Y", "at": {"x": 34, "z": 10}, "diameter": 6.6},
+    {"axis": "Y", "at": {"x": 34, "z": -10}, "diameter": 6.6},
+    {"axis": "X", "at": {"y": 29, "z": 10}, "diameter": 6.6},
+    {"axis": "X", "at": {"y": 29, "z": -10}, "diameter": 6.6}
+  ],
+  "edit_test": {"variable": "Kalinlik", "value": 10, "why": "profil + türetilmiş delik konumları + iç köşe fillet"},
+  "features_in_order": ["L_Profil_Sketch", "L_Govde", "Yatay_Delik", "Dikey_Delik", "Delik_Ayna", "Ic_Kose_Yuvarlatma"]
+}

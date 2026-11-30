@@ -1,0 +1,42 @@
+{
+  "spec_version": "1.5",
+  "part": {"name": "Kademeli_Delikli_Flans", "description": "Referans parça (Faz 10 C.2a): disk; 118 derece uçlu kör delik (60 derecelik açıyla 3 kopya), düz dipli kör delik, kademeli boydan boya delik, havşalı boydan boya delik."},
+  "variables": [
+    {"name": "Disk_Cap", "value": 100, "unit": "mm", "source": "verildi"},
+    {"name": "Disk_Kalinlik", "value": 20, "unit": "mm", "source": "verildi"},
+    {"name": "Delik_R", "value": 30, "unit": "mm", "source": "verildi"},
+    {"name": "A_Cap", "value": 8, "unit": "mm", "source": "verildi"},
+    {"name": "A_Derinlik", "value": 12, "unit": "mm", "source": "verildi"},
+    {"name": "B_Cap", "value": 10, "unit": "mm", "source": "verildi"},
+    {"name": "B_Derinlik", "value": 10, "unit": "mm", "source": "verildi"},
+    {"name": "Duz_Dip", "value": 180, "unit": "deg", "source": "verildi", "note": "180 = düz dip"},
+    {"name": "C_Cap", "value": 9, "unit": "mm", "source": "verildi"},
+    {"name": "C_Kademe_Cap", "value": 15, "unit": "mm", "source": "verildi"},
+    {"name": "C_Kademe_Derinlik", "value": 6, "unit": "mm", "source": "verildi"},
+    {"name": "D_Cap", "value": 6.6, "unit": "mm", "source": "verildi"},
+    {"name": "D_Havsa_Cap", "value": 13, "unit": "mm", "source": "verildi"},
+    {"name": "Havsa_Aci", "value": 90, "unit": "deg", "source": "verildi"},
+    {"name": "Desen_Sayisi", "value": 3, "unit": "adet", "source": "verildi"},
+    {"name": "Desen_Aci", "value": 60, "unit": "deg", "source": "verildi"}
+  ],
+  "features": [
+    {"id": "Disk_Sketch", "type": "sketch", "plane": {"ref": "XY"},
+     "entities": [{"type": "circle", "center": ["0", "0"], "diameter": "Disk_Cap"}]},
+    {"id": "Disk", "type": "extrude", "sketch": "Disk_Sketch", "operation": "new_body",
+     "extent": {"type": "distance", "distance": "Disk_Kalinlik", "direction": "normal"}},
+    {"id": "Delik_A", "type": "hole", "plane": {"ref": "face", "point": ["0", "0", "Disk_Kalinlik"], "normal": "+Z"},
+     "positions": [["Delik_R", "0"]], "diameter": "A_Cap", "direction": "reverse",
+     "depth": {"type": "blind", "depth": "A_Derinlik"}},
+    {"id": "Delik_B", "type": "hole", "plane": {"ref": "face", "point": ["0", "0", "Disk_Kalinlik"], "normal": "+Z"},
+     "positions": [["0", "Delik_R"]], "diameter": "B_Cap", "direction": "reverse",
+     "depth": {"type": "blind", "depth": "B_Derinlik", "tip_angle": "Duz_Dip"}},
+    {"id": "Delik_C", "type": "hole", "plane": {"ref": "face", "point": ["0", "0", "Disk_Kalinlik"], "normal": "+Z"},
+     "positions": [["-Delik_R", "0"]], "diameter": "C_Cap", "direction": "reverse", "depth": {"type": "through_all"},
+     "counterbore": {"diameter": "C_Kademe_Cap", "depth": "C_Kademe_Derinlik"}},
+    {"id": "Delik_D", "type": "hole", "plane": {"ref": "face", "point": ["0", "0", "Disk_Kalinlik"], "normal": "+Z"},
+     "positions": [["0", "-Delik_R"]], "diameter": "D_Cap", "direction": "reverse", "depth": {"type": "through_all"},
+     "countersink": {"diameter": "D_Havsa_Cap", "angle": "Havsa_Aci"}},
+    {"id": "Delik_A_Desen", "type": "pattern_circular", "features": ["Delik_A"], "axis": "Z", "count": "Desen_Sayisi",
+     "angle": "Desen_Aci"}
+  ]
+}

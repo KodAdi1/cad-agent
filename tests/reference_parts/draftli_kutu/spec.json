@@ -1,0 +1,109 @@
+{
+  "spec_version": "1.6",
+  "part": {
+    "name": "Draftli_Kutu",
+    "description": "1.6 referansı: kutunun dört yan yüzüne üstteki nötr düzlemden aşağı doğru draft."
+  },
+  "variables": [
+    {
+      "name": "Kutu_En",
+      "value": 60,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Kutu_Boy",
+      "value": 40,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Kutu_Yukseklik",
+      "value": 30,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Egim",
+      "value": 5,
+      "unit": "deg",
+      "source": "verildi"
+    }
+  ],
+  "features": [
+    {
+      "id": "Kutu_Sketch",
+      "type": "sketch",
+      "plane": {
+        "ref": "XY"
+      },
+      "entities": [
+        {
+          "type": "rectangle_corner",
+          "corner": [
+            "0",
+            "0"
+          ],
+          "width": "Kutu_En",
+          "height": "Kutu_Boy"
+        }
+      ]
+    },
+    {
+      "id": "Kutu",
+      "type": "extrude",
+      "sketch": "Kutu_Sketch",
+      "operation": "new_body",
+      "extent": {
+        "type": "distance",
+        "distance": "Kutu_Yukseklik",
+        "direction": "normal"
+      }
+    },
+    {
+      "id": "Yan_Egim",
+      "type": "draft",
+      "neutral": {
+        "ref": "offset",
+        "base": "XY",
+        "distance": "Kutu_Yukseklik"
+      },
+      "pull": "-Z",
+      "angle": "Egim",
+      "faces": [
+        {
+          "point": [
+            "Kutu_En",
+            "Kutu_Boy / 2",
+            "Kutu_Yukseklik / 2"
+          ],
+          "normal": "+X"
+        },
+        {
+          "point": [
+            "0",
+            "Kutu_Boy / 2",
+            "Kutu_Yukseklik / 2"
+          ],
+          "normal": "-X"
+        },
+        {
+          "point": [
+            "Kutu_En / 2",
+            "Kutu_Boy",
+            "Kutu_Yukseklik / 2"
+          ],
+          "normal": "+Y"
+        },
+        {
+          "point": [
+            "Kutu_En / 2",
+            "0",
+            "Kutu_Yukseklik / 2"
+          ],
+          "normal": "-Y"
+        }
+      ]
+    }
+  ]
+}

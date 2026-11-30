@@ -1,0 +1,33 @@
+{
+  "part": "ince_kase",
+  "volume_mm3": {
+    "formula": "pi * (Kase_R * Kase_R * Cidar + (Kase_R * Kase_R - (Kase_R - Cidar) * (Kase_R - Cidar)) * (Kase_H - Cidar)) + pi * ((Kase_R + Kulak_En) * (Kase_R + Kulak_En) - Kase_R * Kase_R) * Kulak_Boy * Kulak_Aci / 360",
+    "value": 26207.165916,
+    "tol_rel": 0.0001
+  },
+  "bbox_mm": {
+    "min": [
+      -40,
+      0,
+      -46
+    ],
+    "max": [
+      46,
+      30,
+      40
+    ],
+    "tol": 0.01
+  },
+  "holes": [],
+  "edit_test": {
+    "variable": "Kase_R",
+    "value": 50,
+    "why": "ince revolve offset'i ve açılı kulak yarıçapla izler"
+  },
+  "features_in_order": [
+    "Kase_Sketch",
+    "Kase",
+    "Kulak_Sketch",
+    "Kulak"
+  ]
+}

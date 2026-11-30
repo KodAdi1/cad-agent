@@ -1,0 +1,36 @@
+{
+  "part": "kademeli_delikli_flans",
+  "volume_mm3": {
+    "formula": "pi * Disk_Cap * Disk_Cap / 4 * Disk_Kalinlik - 3 * (pi * A_Cap * A_Cap / 4 * A_Derinlik + pi * (A_Cap / 2) * (A_Cap / 2) * (A_Cap / 2) / tan(59) / 3) - pi * B_Cap * B_Cap / 4 * B_Derinlik - pi * C_Cap * C_Cap / 4 * (Disk_Kalinlik - C_Kademe_Derinlik) - pi * C_Kademe_Cap * C_Kademe_Cap / 4 * C_Kademe_Derinlik - pi * (D_Havsa_Cap - D_Cap) / 2 / 3 * (D_Havsa_Cap * D_Havsa_Cap / 4 + D_Havsa_Cap * D_Cap / 4 + D_Cap * D_Cap / 4) - pi * D_Cap * D_Cap / 4 * (Disk_Kalinlik - (D_Havsa_Cap - D_Cap) / 2)",
+    "value": 151588.223766,
+    "tol_rel": 0.0001
+  },
+  "bbox_mm": {
+    "min": [
+      -50,
+      -50,
+      0
+    ],
+    "max": [
+      50,
+      50,
+      20
+    ],
+    "tol": 0.01
+  },
+  "holes": [],
+  "edit_test": {
+    "variable": "A_Derinlik",
+    "value": 14,
+    "why": "kör delik derinliği (3 desen kopyası) hacmi değiştirir"
+  },
+  "features_in_order": [
+    "Disk_Sketch",
+    "Disk",
+    "Delik_A",
+    "Delik_B",
+    "Delik_C",
+    "Delik_D",
+    "Delik_A_Desen"
+  ]
+}

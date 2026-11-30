@@ -1,0 +1,115 @@
+{
+  "spec_version": "1.4",
+  "part": {
+    "name": "Egik_Kollu_Plaka",
+    "description": "Yükseltilmiş plaka ve orijinden eğik düzlemde başlayıp plakanın alt yüzüne kadar giden kol (traktör ön aks parçası tipi): eğik düzlem + yüzeye kadar extrude."
+  },
+  "variables": [
+    {
+      "name": "Plaka_En",
+      "value": 120,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Plaka_Boy",
+      "value": 160,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Plaka_Kalinlik",
+      "value": 20,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Plaka_Yukseklik",
+      "value": 100,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Kol_Aci",
+      "value": 20,
+      "unit": "deg",
+      "source": "verildi",
+      "note": "kol ekseninin düşeyle açısı (X ekseni etrafında)"
+    },
+    {
+      "name": "Kol_Cap",
+      "value": 20,
+      "unit": "mm",
+      "source": "verildi"
+    }
+  ],
+  "features": [
+    {
+      "id": "Plaka_Sketch",
+      "type": "sketch",
+      "plane": {
+        "ref": "offset",
+        "base": "XZ",
+        "distance": "Plaka_Yukseklik"
+      },
+      "entities": [
+        {
+          "type": "rectangle_center",
+          "center": [
+            "0",
+            "0"
+          ],
+          "width": "Plaka_En",
+          "height": "Plaka_Boy"
+        }
+      ]
+    },
+    {
+      "id": "Plaka",
+      "type": "extrude",
+      "sketch": "Plaka_Sketch",
+      "operation": "new_body",
+      "extent": {
+        "type": "distance",
+        "distance": "Plaka_Kalinlik",
+        "direction": "normal"
+      }
+    },
+    {
+      "id": "Kol_Sketch",
+      "type": "sketch",
+      "plane": {
+        "ref": "angled",
+        "base": "XZ",
+        "axis": "X",
+        "angle": "Kol_Aci"
+      },
+      "entities": [
+        {
+          "type": "circle",
+          "center": [
+            "0",
+            "0"
+          ],
+          "diameter": "Kol_Cap"
+        }
+      ]
+    },
+    {
+      "id": "Kol",
+      "type": "extrude",
+      "sketch": "Kol_Sketch",
+      "operation": "join",
+      "extent": {
+        "type": "to_face",
+        "face": {
+          "point": [
+            "0",
+            "Plaka_Yukseklik",
+            "0"
+          ]
+        }
+      }
+    }
+  ]
+}

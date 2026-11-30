@@ -1,0 +1,23 @@
+name: tests
+
+# Unit tests only: no CAD is needed (builder results are tested against recorded CAD runs in tests/verify_cases).
+# Windows, because the SolidWorks modules import pywin32.
+on:
+  push:
+  pull_request:
+
+jobs:
+  unittest:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"          # Turkish text in specs, logs and reports
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run tests
+        run: python -m unittest discover -s tests -v

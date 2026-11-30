@@ -1,0 +1,25 @@
+{
+  "assembly_version": "1.1",
+  "assembly": {
+    "name": "Iki_Plaka_Mate_Ic_Ice",
+    "description": "Sentetik: iki_plaka_mate_hizali ile aynı, ama yüz mate'inin uzaklığı -1 mm: üst plaka yarım kalınlık alttakinin içinde. Beklenen: yalnızca V_INTERFERENCE, çakışma hacmi plaka hacminin yarısı."
+  },
+  "parts": [
+    {"id": "Plaka", "build_log": {"fusion": "outputs/sabit_plaka/build_log.json", "solidworks": "outputs/sabit_plaka/build_log_v2.json"}}
+  ],
+  "components": [
+    {"id": "Alt_Plaka", "part": "Plaka", "fixed": true},
+    {"id": "Ust_Plaka", "part": "Plaka"}
+  ],
+  "mates": [
+    {"type": "coincident", "offset": -1,
+     "a": {"component": "Alt_Plaka", "face": {"point": [0, 2, 12], "normal": "+Y"}},
+     "b": {"component": "Ust_Plaka", "face": {"point": [0, 0, 12], "normal": "-Y"}}},
+    {"type": "concentric",
+     "a": {"component": "Alt_Plaka", "cylinder": {"point": [22, 0, 12], "axis": "Y", "diameter": 3.2}},
+     "b": {"component": "Ust_Plaka", "cylinder": {"point": [-22, 0, -12], "axis": "Y", "diameter": 3.2}}},
+    {"type": "concentric",
+     "a": {"component": "Alt_Plaka", "cylinder": {"point": [-22, 0, 12], "axis": "Y", "diameter": 3.2}},
+     "b": {"component": "Ust_Plaka", "cylinder": {"point": [22, 0, -12], "axis": "Y", "diameter": 3.2}}}
+  ]
+}

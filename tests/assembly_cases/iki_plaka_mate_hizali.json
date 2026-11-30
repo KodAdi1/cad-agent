@@ -1,0 +1,27 @@
+{
+  "assembly_version": "1.1",
+  "assembly": {
+    "name": "Iki_Plaka_Mate",
+    "description": "Sentetik: iki sabit_plaka (60 x 2 x 40, 4x Ø3.2). Alt plaka sabit; üst plakanın alt yüzü alttakinin üst yüzüne değer, iki deliği alttakinin çapraz iki deliğiyle eş eksenli (bu eşleşme üst plakayı Y etrafında 180° çevirir). Düzenleme: Plaka_Kalinlik 2 -> 3, üst plaka mate'i izleyerek +1 mm Y. Beklenen: 0 hata."
+  },
+  "parts": [
+    {"id": "Plaka", "build_log": {"fusion": "outputs/sabit_plaka/build_log.json", "solidworks": "outputs/sabit_plaka/build_log_v2.json"}}
+  ],
+  "components": [
+    {"id": "Alt_Plaka", "part": "Plaka", "fixed": true},
+    {"id": "Ust_Plaka", "part": "Plaka"}
+  ],
+  "mates": [
+    {"type": "coincident",
+     "a": {"component": "Alt_Plaka", "face": {"point": [0, 2, 12], "normal": "+Y"}},
+     "b": {"component": "Ust_Plaka", "face": {"point": [0, 0, 12], "normal": "-Y"}},
+     "note": "üst plaka alttakinin üst yüzüne oturur"},
+    {"type": "concentric",
+     "a": {"component": "Alt_Plaka", "cylinder": {"point": [22, 0, 12], "axis": "Y", "diameter": 3.2}},
+     "b": {"component": "Ust_Plaka", "cylinder": {"point": [-22, 0, -12], "axis": "Y", "diameter": 3.2}}},
+    {"type": "concentric",
+     "a": {"component": "Alt_Plaka", "cylinder": {"point": [-22, 0, 12], "axis": "Y", "diameter": 3.2}},
+     "b": {"component": "Ust_Plaka", "cylinder": {"point": [22, 0, -12], "axis": "Y", "diameter": 3.2}}}
+  ],
+  "edit_test": {"part": "Plaka", "variable": "Plaka_Kalinlik", "value": 3, "expect_move": {"Ust_Plaka": [0, 1, 0]}}
+}

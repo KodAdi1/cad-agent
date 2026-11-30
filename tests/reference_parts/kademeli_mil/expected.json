@@ -1,0 +1,12 @@
+{
+  "part": "kademeli_mil",
+  "volume_mm3": {
+    "formula": "pi * ((Cap_1 / 2) * (Cap_1 / 2) * Boy_1 + (Cap_2 / 2) * (Cap_2 / 2) * Boy_2 + (Cap_3 / 2) * (Cap_3 / 2) * Boy_3) - 2 * pi * (Cap_1 / 2 - Uc_Pah / 3) * (Uc_Pah * Uc_Pah / 2) - 2 * pi * (Cap_3 / 2 - Uc_Pah / 3) * (Uc_Pah * Uc_Pah / 2)",
+    "value": 67075.097549,
+    "tol_rel": 1e-4
+  },
+  "bbox_mm": {"min": [0, -15, -15], "max": [130, 15, 15], "tol": 0.01},
+  "holes": [],
+  "edit_test": {"variable": "Boy_2", "value": 70, "why": "türetilmiş Toplam_Boy → profil + uç pahı"},
+  "features_in_order": ["Mil_Profil_Sketch", "Mil_Govde", "Uc_Pahlar"]
+}

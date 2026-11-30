@@ -1,0 +1,869 @@
+{
+ "spec": "tests/reference_parts/flans/spec.json",
+ "expected": "tests/reference_parts/flans/expected.json",
+ "edit": "Delik_Sayisi=8",
+ "result": {
+  "cad": {
+   "name": "Fusion",
+   "version": "2706.1.17"
+  },
+  "part": "Flans",
+  "build": {
+   "ok": true,
+   "steps": [
+    {
+     "step": "document",
+     "documents_open": 7
+    },
+    {
+     "step": "parameters",
+     "count": 7
+    },
+    {
+     "step": "Flans_Sketch",
+     "sketch": "Flans_Sketch",
+     "plane": {
+      "kind": "origin",
+      "frame": "XZ",
+      "offset_mm": 0.0,
+      "spec_normal": [
+       0,
+       1,
+       0
+      ],
+      "entity": "XZ"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 1,
+     "dimensions": 1,
+     "alignments": 2,
+     "hv_constraints": 0,
+     "midpoints": 0
+    },
+    {
+     "step": "Flans_Govde",
+     "name": "Flans_Govde",
+     "bodies": 1
+    },
+    {
+     "step": "Merkez_Delik",
+     "name": "Merkez_Delik",
+     "bodies": 1,
+     "sketch": "Merkez_Delik_Sketch",
+     "plane": {
+      "kind": "face",
+      "frame": "XZ",
+      "offset_mm": 15.0,
+      "spec_normal": [
+       0,
+       1,
+       0
+      ],
+      "entity": "adsk::fusion::BRepFace"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 0,
+     "dimensions": 0,
+     "alignments": 2,
+     "hv_constraints": 0,
+     "midpoints": 0,
+     "face_method": "contains_point"
+    },
+    {
+     "step": "Civata_Delik",
+     "name": "Civata_Delik",
+     "bodies": 1,
+     "sketch": "Civata_Delik_Sketch",
+     "plane": {
+      "kind": "face",
+      "frame": "XZ",
+      "offset_mm": 15.0,
+      "spec_normal": [
+       0,
+       1,
+       0
+      ],
+      "entity": "adsk::fusion::BRepFace"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 0,
+     "dimensions": 1,
+     "alignments": 1,
+     "hv_constraints": 0,
+     "midpoints": 0,
+     "face_method": "largest_coplanar"
+    },
+    {
+     "step": "Civata_Delik_Desen",
+     "name": "Civata_Delik_Desen",
+     "bodies": 1
+    },
+    {
+     "step": "Dis_Pah",
+     "name": "Dis_Pah",
+     "bodies": 1,
+     "edges": [
+      {
+       "point_mm": [
+        60.0,
+        15.0,
+        0.0
+       ],
+       "curve": "Circle3D",
+       "length_mm": 376.991118
+      }
+     ]
+    },
+    {
+     "step": "final_compute",
+     "timeline": [
+      "Flans_Sketch",
+      "Flans_Govde",
+      "Merkez_Delik_Sketch",
+      "Merkez_Delik",
+      "Civata_Delik_Sketch",
+      "Civata_Delik",
+      "Civata_Delik_Desen",
+      "Dis_Pah"
+     ]
+    }
+   ],
+   "last_ok": "final_compute"
+  },
+  "measured": {
+   "bodies": 1,
+   "timeline_healthy": true,
+   "volume_mm3": 141497.856716,
+   "bbox": {
+    "min": [
+     -60.0,
+     0.0,
+     -60.0
+    ],
+    "max": [
+     60.0,
+     15.0,
+     60.0
+    ]
+   },
+   "cylinders": [
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "at": {
+      "x": 0.0,
+      "z": 0.0
+     },
+     "diameter": 120.0,
+     "concave": false,
+     "coverage": 1.0,
+     "length_mm": 13.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": 22.5,
+      "z": 38.971143
+     },
+     "diameter": 11.0,
+     "concave": true,
+     "coverage": 1.0,
+     "length_mm": 15.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": -22.5,
+      "z": 38.971143
+     },
+     "diameter": 11.0,
+     "concave": true,
+     "coverage": 1.0,
+     "length_mm": 15.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": -45.0,
+      "z": 0.0
+     },
+     "diameter": 11.0,
+     "concave": true,
+     "coverage": 1.0,
+     "length_mm": 15.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": -22.5,
+      "z": -38.971143
+     },
+     "diameter": 11.0,
+     "concave": true,
+     "coverage": 1.0,
+     "length_mm": 15.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": 22.5,
+      "z": -38.971143
+     },
+     "diameter": 11.0,
+     "concave": true,
+     "coverage": 1.0,
+     "length_mm": 15.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": 45.0,
+      "z": 0.0
+     },
+     "diameter": 11.0,
+     "concave": true,
+     "coverage": 1.0,
+     "length_mm": 15.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": 0.0,
+      "z": 0.0
+     },
+     "diameter": 40.0,
+     "concave": true,
+     "coverage": 1.0,
+     "length_mm": 15.0,
+     "faces": 1
+    }
+   ]
+  },
+  "edit": {
+   "variable": "Delik_Sayisi",
+   "expression": "8",
+   "restored_expression": "6",
+   "edited": {
+    "bodies": 1,
+    "timeline_healthy": true,
+    "volume_mm3": 138646.861383,
+    "bbox": {
+     "min": [
+      -60.0,
+      0.0,
+      -60.0
+     ],
+     "max": [
+      60.0,
+      15.0,
+      60.0
+     ]
+    },
+    "cylinders": [
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": 0.0,
+       "z": 0.0
+      },
+      "diameter": 120.0,
+      "concave": false,
+      "coverage": 1.0,
+      "length_mm": 13.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 31.819805,
+       "z": 31.819805
+      },
+      "diameter": 11.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 0.0,
+       "z": 45.0
+      },
+      "diameter": 11.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": -31.819805,
+       "z": 31.819805
+      },
+      "diameter": 11.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": -45.0,
+       "z": 0.0
+      },
+      "diameter": 11.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": -31.819805,
+       "z": -31.819805
+      },
+      "diameter": 11.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 0.0,
+       "z": -45.0
+      },
+      "diameter": 11.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 31.819805,
+       "z": -31.819805
+      },
+      "diameter": 11.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 45.0,
+       "z": 0.0
+      },
+      "diameter": 11.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 0.0,
+       "z": 0.0
+      },
+      "diameter": 40.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     }
+    ]
+   },
+   "restored": {
+    "bodies": 1,
+    "timeline_healthy": true,
+    "volume_mm3": 141497.856716,
+    "bbox": {
+     "min": [
+      -60.0,
+      0.0,
+      -60.0
+     ],
+     "max": [
+      60.0,
+      15.0,
+      60.0
+     ]
+    },
+    "cylinders": [
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": 0.0,
+       "z": 0.0
+      },
+      "diameter": 120.0,
+      "concave": false,
+      "coverage": 1.0,
+      "length_mm": 13.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 22.5,
+       "z": 38.971143
+      },
+      "diameter": 11.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": -22.5,
+       "z": 38.971143
+      },
+      "diameter": 11.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": -45.0,
+       "z": 0.0
+      },
+      "diameter": 11.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": -22.5,
+       "z": -38.971143
+      },
+      "diameter": 11.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 22.5,
+       "z": -38.971143
+      },
+      "diameter": 11.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 45.0,
+       "z": 0.0
+      },
+      "diameter": 11.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 0.0,
+       "z": 0.0
+      },
+      "diameter": 40.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 15.0,
+      "faces": 1
+     }
+    ]
+   },
+   "value": 8
+  },
+  "parameters": [
+   {
+    "name": "Flans_Cap",
+    "expression": "120 mm",
+    "unit": "mm",
+    "value": 120.0,
+    "spec_value": 120.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Flans_Kalinlik",
+    "expression": "15 mm",
+    "unit": "mm",
+    "value": 15.0,
+    "spec_value": 15.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Merkez_Delik_Cap",
+    "expression": "40 mm",
+    "unit": "mm",
+    "value": 40.0,
+    "spec_value": 40.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Civata_Delik_Cap",
+    "expression": "11 mm",
+    "unit": "mm",
+    "value": 11.0,
+    "spec_value": 11.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Delik_Cember_Cap",
+    "expression": "90 mm",
+    "unit": "mm",
+    "value": 90.0,
+    "spec_value": 90.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Delik_Sayisi",
+    "expression": "6",
+    "unit": "adet",
+    "value": 6.0,
+    "spec_value": 6.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Pah",
+    "expression": "2 mm",
+    "unit": "mm",
+    "value": 2.0,
+    "spec_value": 2.0,
+    "ok": true,
+    "source": "gorselden"
+   }
+  ],
+  "model_parameters": [
+   {
+    "name": "d8",
+    "expression": "Flans_Cap",
+    "role": "Diameter Dimension-2",
+    "value": 12.0,
+    "created_by": "Flans_Sketch"
+   },
+   {
+    "name": "d9",
+    "expression": "Flans_Kalinlik",
+    "role": "AlongDistance",
+    "value": 1.5,
+    "created_by": "Flans_Govde"
+   },
+   {
+    "name": "d10",
+    "expression": "0.0 deg",
+    "role": "TaperAngle",
+    "value": 0.0,
+    "created_by": "Flans_Govde"
+   },
+   {
+    "name": "d11",
+    "expression": "Merkez_Delik_Cap",
+    "role": "HoleDiameter",
+    "value": 4.0,
+    "created_by": "Merkez_Delik"
+   },
+   {
+    "name": "d12",
+    "expression": "118.0 deg",
+    "role": "TipAngle",
+    "value": 2.059488517353309,
+    "created_by": "Merkez_Delik"
+   },
+   {
+    "name": "d13",
+    "expression": "Delik_Cember_Cap / 2",
+    "role": "Linear Dimension-2",
+    "value": 4.5,
+    "created_by": "Civata_Delik_Sketch"
+   },
+   {
+    "name": "d14",
+    "expression": "Civata_Delik_Cap",
+    "role": "HoleDiameter",
+    "value": 1.1,
+    "created_by": "Civata_Delik"
+   },
+   {
+    "name": "d15",
+    "expression": "118.0 deg",
+    "role": "TipAngle",
+    "value": 2.059488517353309,
+    "created_by": "Civata_Delik"
+   },
+   {
+    "name": "d16",
+    "expression": "Delik_Sayisi",
+    "role": "countU",
+    "value": 6.0,
+    "created_by": "Civata_Delik_Desen"
+   },
+   {
+    "name": "d17",
+    "expression": "360.0 deg",
+    "role": "TotalAngle",
+    "value": 6.283185307179586,
+    "created_by": "Civata_Delik_Desen"
+   },
+   {
+    "name": "d18",
+    "expression": "Pah",
+    "role": "Distance",
+    "value": 0.2,
+    "created_by": "Dis_Pah"
+   }
+  ],
+  "unbound_parameters": [],
+  "cad_defaults": [
+   {
+    "name": "d12",
+    "expression": "118.0 deg",
+    "role": "TipAngle",
+    "value": 2.059488517353309,
+    "created_by": "Merkez_Delik"
+   },
+   {
+    "name": "d15",
+    "expression": "118.0 deg",
+    "role": "TipAngle",
+    "value": 2.059488517353309,
+    "created_by": "Civata_Delik"
+   },
+   {
+    "name": "d17",
+    "expression": "360.0 deg",
+    "role": "TotalAngle",
+    "value": 6.283185307179586,
+    "created_by": "Civata_Delik_Desen"
+   }
+  ],
+  "timeline": [
+   {
+    "name": "Flans_Sketch",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Flans_Govde",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Merkez_Delik_Sketch",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Merkez_Delik",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Civata_Delik_Sketch",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Civata_Delik",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Civata_Delik_Desen",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Dis_Pah",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   }
+  ],
+  "sketches_fully_constrained": {
+   "Flans_Sketch": true,
+   "Merkez_Delik_Sketch": true,
+   "Civata_Delik_Sketch": true
+  }
+ }
+}

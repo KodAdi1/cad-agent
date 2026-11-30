@@ -1,0 +1,1878 @@
+{
+ "spec": "tests/spec_cases/govde_valid.json",
+ "expected": "",
+ "edit": "K2_En=62",
+ "result": {
+  "cad": {
+   "name": "Fusion",
+   "version": "2706.1.17"
+  },
+  "part": "Sentetik_Govde",
+  "build": {
+   "ok": true,
+   "steps": [
+    {
+     "step": "document",
+     "documents_open": 2
+    },
+    {
+     "step": "parameters",
+     "count": 19
+    },
+    {
+     "step": "K0_Kesit",
+     "sketch": "K0_Kesit",
+     "plane": {
+      "kind": "offset",
+      "frame": "XY",
+      "offset_mm": -150.0,
+      "spec_normal": [
+       0,
+       0,
+       1
+      ],
+      "entity": "K0_Kesit_Duzlem"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 1,
+     "profile_areas_mm2": [
+      264.868094
+     ],
+     "dimensions": 45,
+     "alignments": 5,
+     "hv_constraints": 0,
+     "midpoints": 0,
+     "fixed_curves": 0,
+     "fixed_points": 0,
+     "spline_points": 24
+    },
+    {
+     "step": "K1_Kesit",
+     "sketch": "K1_Kesit",
+     "plane": {
+      "kind": "offset",
+      "frame": "XY",
+      "offset_mm": -100.0,
+      "spec_normal": [
+       0,
+       0,
+       1
+      ],
+      "entity": "K1_Kesit_Duzlem"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 1,
+     "profile_areas_mm2": [
+      1229.453157
+     ],
+     "dimensions": 45,
+     "alignments": 5,
+     "hv_constraints": 0,
+     "midpoints": 0,
+     "fixed_curves": 0,
+     "fixed_points": 0,
+     "spline_points": 24
+    },
+    {
+     "step": "K2_Kesit",
+     "sketch": "K2_Kesit",
+     "plane": {
+      "kind": "offset",
+      "frame": "XY",
+      "offset_mm": 0.0,
+      "spec_normal": [
+       0,
+       0,
+       1
+      ],
+      "entity": "K2_Kesit_Duzlem"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 1,
+     "profile_areas_mm2": [
+      5159.269181
+     ],
+     "dimensions": 45,
+     "alignments": 5,
+     "hv_constraints": 0,
+     "midpoints": 0,
+     "fixed_curves": 0,
+     "fixed_points": 0,
+     "spline_points": 24
+    },
+    {
+     "step": "K3_Kesit",
+     "sketch": "K3_Kesit",
+     "plane": {
+      "kind": "offset",
+      "frame": "XY",
+      "offset_mm": 100.0,
+      "spec_normal": [
+       0,
+       0,
+       1
+      ],
+      "entity": "K3_Kesit_Duzlem"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 1,
+     "profile_areas_mm2": [
+      2621.746603
+     ],
+     "dimensions": 45,
+     "alignments": 5,
+     "hv_constraints": 0,
+     "midpoints": 0,
+     "fixed_curves": 0,
+     "fixed_points": 0,
+     "spline_points": 24
+    },
+    {
+     "step": "Burun",
+     "sketch": "Burun",
+     "plane": {
+      "kind": "offset",
+      "frame": "XY",
+      "offset_mm": 147.0,
+      "spec_normal": [
+       0,
+       0,
+       1
+      ],
+      "entity": "Burun_Duzlem"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 0,
+     "dimensions": 1,
+     "alignments": 1,
+     "hv_constraints": 0,
+     "midpoints": 0,
+     "fixed_curves": 0,
+     "fixed_points": 0,
+     "spline_points": 0
+    },
+    {
+     "step": "Govde",
+     "name": "Govde",
+     "bodies": 1
+    },
+    {
+     "step": "Kabuk",
+     "name": "Kabuk",
+     "bodies": 1
+    },
+    {
+     "step": "final_compute",
+     "timeline": [
+      "K0_Kesit_Duzlem",
+      "K0_Kesit",
+      "K1_Kesit_Duzlem",
+      "K1_Kesit",
+      "K2_Kesit_Duzlem",
+      "K2_Kesit",
+      "K3_Kesit_Duzlem",
+      "K3_Kesit",
+      "Burun_Duzlem",
+      "Burun",
+      "Govde",
+      "Kabuk"
+     ]
+    }
+   ],
+   "last_ok": "final_compute"
+  },
+  "measured": {
+   "bodies": 1,
+   "timeline_healthy": true,
+   "volume_mm3": 68588.238852,
+   "bbox": {
+    "min": [
+     -28.549032,
+     -55.73442,
+     -150.0
+    ],
+    "max": [
+     28.549032,
+     57.200154,
+     147.0
+    ]
+   },
+   "cylinders": [],
+   "cones": []
+  },
+  "edit": {
+   "variable": "K2_En",
+   "expression": "62 mm",
+   "restored_expression": "57 mm",
+   "edited": {
+    "bodies": 1,
+    "timeline_healthy": true,
+    "volume_mm3": 69690.868702,
+    "bbox": {
+     "min": [
+      -31.031474,
+      -55.740208,
+      -150.0
+     ],
+     "max": [
+      31.031474,
+      57.200549,
+      147.0
+     ]
+    },
+    "cylinders": [],
+    "cones": []
+   },
+   "restored": {
+    "bodies": 1,
+    "timeline_healthy": true,
+    "volume_mm3": 68588.238837,
+    "bbox": {
+     "min": [
+      -28.549032,
+      -55.73442,
+      -150.0
+     ],
+     "max": [
+      28.549032,
+      57.200154,
+      147.0
+     ]
+    },
+    "cylinders": [],
+    "cones": []
+   },
+   "value": 62
+  },
+  "parameters": [
+   {
+    "name": "K0_Z",
+    "expression": "-150 mm",
+    "unit": "mm",
+    "value": -150.0,
+    "spec_value": -150.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "K0_En",
+    "expression": "30 mm",
+    "unit": "mm",
+    "value": 30.0,
+    "spec_value": 30.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "K0_Yukseklik",
+    "expression": "10 mm",
+    "unit": "mm",
+    "value": 10.0,
+    "spec_value": 10.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "K0_Merkez_Y",
+    "expression": "40 mm",
+    "unit": "mm",
+    "value": 40.0,
+    "spec_value": 40.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "K1_Z",
+    "expression": "-100 mm",
+    "unit": "mm",
+    "value": -100.0,
+    "spec_value": -100.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "K1_En",
+    "expression": "46 mm",
+    "unit": "mm",
+    "value": 46.0,
+    "spec_value": 46.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "K1_Yukseklik",
+    "expression": "32 mm",
+    "unit": "mm",
+    "value": 32.0,
+    "spec_value": 32.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "K1_Merkez_Y",
+    "expression": "34 mm",
+    "unit": "mm",
+    "value": 34.0,
+    "spec_value": 34.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "K2_Z",
+    "expression": "0 mm",
+    "unit": "mm",
+    "value": 0.0,
+    "spec_value": 0.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "K2_En",
+    "expression": "57 mm",
+    "unit": "mm",
+    "value": 57.0,
+    "spec_value": 57.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "K2_Yukseklik",
+    "expression": "106 mm",
+    "unit": "mm",
+    "value": 106.0,
+    "spec_value": 106.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "K2_Merkez_Y",
+    "expression": "3 mm",
+    "unit": "mm",
+    "value": 3.0,
+    "spec_value": 3.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "K3_Z",
+    "expression": "100 mm",
+    "unit": "mm",
+    "value": 100.0,
+    "spec_value": 100.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "K3_En",
+    "expression": "43 mm",
+    "unit": "mm",
+    "value": 43.0,
+    "spec_value": 43.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "K3_Yukseklik",
+    "expression": "73 mm",
+    "unit": "mm",
+    "value": 73.0,
+    "spec_value": 73.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "K3_Merkez_Y",
+    "expression": "-8 mm",
+    "unit": "mm",
+    "value": -8.0,
+    "spec_value": -8.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Burun_Z",
+    "expression": "147 mm",
+    "unit": "mm",
+    "value": 147.0,
+    "spec_value": 147.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Burun_Y",
+    "expression": "-14 mm",
+    "unit": "mm",
+    "value": -14.0,
+    "spec_value": -14.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Kabuk_Kalinlik",
+    "expression": "1.2 mm",
+    "unit": "mm",
+    "value": 1.2,
+    "spec_value": 1.2,
+    "ok": true,
+    "source": "verildi"
+   }
+  ],
+  "model_parameters": [
+   {
+    "name": "d20",
+    "expression": "K0_Z",
+    "role": "AlongDistance",
+    "value": -15.0,
+    "created_by": "K0_Kesit_Duzlem"
+   },
+   {
+    "name": "d21",
+    "expression": "0.00 mm",
+    "role": "ExtraOffset",
+    "value": 0.0,
+    "created_by": "K0_Kesit_Duzlem"
+   },
+   {
+    "name": "d22",
+    "expression": "K0_Merkez_Y",
+    "role": "Linear Dimension-2",
+    "value": 4.0,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d23",
+    "expression": "K0_Yukseklik * 0.50000000",
+    "role": "Linear Dimension-3",
+    "value": 0.5,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d24",
+    "expression": "K0_En * 0.20306457",
+    "role": "Linear Dimension-4",
+    "value": 0.60919371,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d25",
+    "expression": "K0_Yukseklik * 0.48857644",
+    "role": "Linear Dimension-5",
+    "value": 0.48857644,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d26",
+    "expression": "K0_En * 0.31498026",
+    "role": "Linear Dimension-6",
+    "value": 0.94494078,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d27",
+    "expression": "K0_Yukseklik * 0.45428015",
+    "role": "Linear Dimension-7",
+    "value": 0.45428015,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d28",
+    "expression": "K0_En * 0.39685026",
+    "role": "Linear Dimension-8",
+    "value": 1.1905507800000001,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d29",
+    "expression": "K0_Yukseklik * 0.39685026",
+    "role": "Linear Dimension-9",
+    "value": 0.39685026,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d30",
+    "expression": "K0_En * 0.45428015",
+    "role": "Linear Dimension-10",
+    "value": 1.36284045,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d31",
+    "expression": "K0_Yukseklik * 0.31498026",
+    "role": "Linear Dimension-11",
+    "value": 0.31498026,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d32",
+    "expression": "K0_En * 0.48857644",
+    "role": "Linear Dimension-12",
+    "value": 1.46572932,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d33",
+    "expression": "K0_Yukseklik * 0.20306457",
+    "role": "Linear Dimension-13",
+    "value": 0.20306457,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d34",
+    "expression": "K0_En * 0.5",
+    "role": "Linear Dimension-14",
+    "value": 1.5,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d35",
+    "expression": "K0_En * 0.48857644",
+    "role": "Linear Dimension-15",
+    "value": 1.46572932,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d36",
+    "expression": "K0_Yukseklik * 0.20306457",
+    "role": "Linear Dimension-16",
+    "value": 0.20306457,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d37",
+    "expression": "K0_En * 0.45428015",
+    "role": "Linear Dimension-17",
+    "value": 1.36284045,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d38",
+    "expression": "K0_Yukseklik * 0.31498026",
+    "role": "Linear Dimension-18",
+    "value": 0.31498026,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d39",
+    "expression": "K0_En * 0.39685026",
+    "role": "Linear Dimension-19",
+    "value": 1.1905507800000001,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d40",
+    "expression": "K0_Yukseklik * 0.39685026",
+    "role": "Linear Dimension-20",
+    "value": 0.39685026,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d41",
+    "expression": "K0_En * 0.31498026",
+    "role": "Linear Dimension-21",
+    "value": 0.94494078,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d42",
+    "expression": "K0_Yukseklik * 0.45428015",
+    "role": "Linear Dimension-22",
+    "value": 0.45428015,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d43",
+    "expression": "K0_En * 0.20306457",
+    "role": "Linear Dimension-23",
+    "value": 0.60919371,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d44",
+    "expression": "K0_Yukseklik * 0.48857644",
+    "role": "Linear Dimension-24",
+    "value": 0.48857644,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d45",
+    "expression": "K0_Yukseklik * 0.5",
+    "role": "Linear Dimension-25",
+    "value": 0.5,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d46",
+    "expression": "K0_En * 0.20306457",
+    "role": "Linear Dimension-26",
+    "value": 0.60919371,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d47",
+    "expression": "K0_Yukseklik * 0.48857644",
+    "role": "Linear Dimension-27",
+    "value": 0.48857644,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d48",
+    "expression": "K0_En * 0.31498026",
+    "role": "Linear Dimension-28",
+    "value": 0.94494078,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d49",
+    "expression": "K0_Yukseklik * 0.45428015",
+    "role": "Linear Dimension-29",
+    "value": 0.45428015,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d50",
+    "expression": "K0_En * 0.39685026",
+    "role": "Linear Dimension-30",
+    "value": 1.1905507800000001,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d51",
+    "expression": "K0_Yukseklik * 0.39685026",
+    "role": "Linear Dimension-31",
+    "value": 0.39685026,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d52",
+    "expression": "K0_En * 0.45428015",
+    "role": "Linear Dimension-32",
+    "value": 1.36284045,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d53",
+    "expression": "K0_Yukseklik * 0.31498026",
+    "role": "Linear Dimension-33",
+    "value": 0.31498026,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d54",
+    "expression": "K0_En * 0.48857644",
+    "role": "Linear Dimension-34",
+    "value": 1.46572932,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d55",
+    "expression": "K0_Yukseklik * 0.20306457",
+    "role": "Linear Dimension-35",
+    "value": 0.20306457,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d56",
+    "expression": "K0_En * 0.50000000",
+    "role": "Linear Dimension-36",
+    "value": 1.5,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d57",
+    "expression": "K0_En * 0.48857644",
+    "role": "Linear Dimension-37",
+    "value": 1.46572932,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d58",
+    "expression": "K0_Yukseklik * 0.20306457",
+    "role": "Linear Dimension-38",
+    "value": 0.20306457,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d59",
+    "expression": "K0_En * 0.45428015",
+    "role": "Linear Dimension-39",
+    "value": 1.36284045,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d60",
+    "expression": "K0_Yukseklik * 0.31498026",
+    "role": "Linear Dimension-40",
+    "value": 0.31498026,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d61",
+    "expression": "K0_En * 0.39685026",
+    "role": "Linear Dimension-41",
+    "value": 1.1905507800000001,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d62",
+    "expression": "K0_Yukseklik * 0.39685026",
+    "role": "Linear Dimension-42",
+    "value": 0.39685026,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d63",
+    "expression": "K0_En * 0.31498026",
+    "role": "Linear Dimension-43",
+    "value": 0.94494078,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d64",
+    "expression": "K0_Yukseklik * 0.45428015",
+    "role": "Linear Dimension-44",
+    "value": 0.45428015,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d65",
+    "expression": "K0_En * 0.20306457",
+    "role": "Linear Dimension-45",
+    "value": 0.60919371,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d66",
+    "expression": "K0_Yukseklik * 0.48857644",
+    "role": "Linear Dimension-46",
+    "value": 0.48857644,
+    "created_by": "K0_Kesit"
+   },
+   {
+    "name": "d67",
+    "expression": "K1_Z",
+    "role": "AlongDistance",
+    "value": -10.0,
+    "created_by": "K1_Kesit_Duzlem"
+   },
+   {
+    "name": "d68",
+    "expression": "0.00 mm",
+    "role": "ExtraOffset",
+    "value": 0.0,
+    "created_by": "K1_Kesit_Duzlem"
+   },
+   {
+    "name": "d69",
+    "expression": "K1_Merkez_Y",
+    "role": "Linear Dimension-2",
+    "value": 3.4000000000000004,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d70",
+    "expression": "K1_Yukseklik * 0.50000000",
+    "role": "Linear Dimension-3",
+    "value": 1.6,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d71",
+    "expression": "K1_En * 0.16210641",
+    "role": "Linear Dimension-4",
+    "value": 0.7456894860000001,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d72",
+    "expression": "K1_Yukseklik * 0.48576157",
+    "role": "Linear Dimension-5",
+    "value": 1.554437024,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d73",
+    "expression": "K1_En * 0.28061551",
+    "role": "Linear Dimension-6",
+    "value": 1.2908313460000003,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d74",
+    "expression": "K1_Yukseklik * 0.44351897",
+    "role": "Linear Dimension-7",
+    "value": 1.419260704,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d75",
+    "expression": "K1_En * 0.37457677",
+    "role": "Linear Dimension-8",
+    "value": 1.7230531420000001,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d76",
+    "expression": "K1_Yukseklik * 0.37457677",
+    "role": "Linear Dimension-9",
+    "value": 1.198645664,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d77",
+    "expression": "K1_En * 0.44351897",
+    "role": "Linear Dimension-10",
+    "value": 2.0401872620000003,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d78",
+    "expression": "K1_Yukseklik * 0.28061551",
+    "role": "Linear Dimension-11",
+    "value": 0.8979696320000001,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d79",
+    "expression": "K1_En * 0.48576157",
+    "role": "Linear Dimension-12",
+    "value": 2.2345032220000003,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d80",
+    "expression": "K1_Yukseklik * 0.16210641",
+    "role": "Linear Dimension-13",
+    "value": 0.518740512,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d81",
+    "expression": "K1_En * 0.5",
+    "role": "Linear Dimension-14",
+    "value": 2.3000000000000003,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d82",
+    "expression": "K1_En * 0.48576157",
+    "role": "Linear Dimension-15",
+    "value": 2.2345032220000003,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d83",
+    "expression": "K1_Yukseklik * 0.16210641",
+    "role": "Linear Dimension-16",
+    "value": 0.518740512,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d84",
+    "expression": "K1_En * 0.44351897",
+    "role": "Linear Dimension-17",
+    "value": 2.0401872620000003,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d85",
+    "expression": "K1_Yukseklik * 0.28061551",
+    "role": "Linear Dimension-18",
+    "value": 0.8979696320000001,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d86",
+    "expression": "K1_En * 0.37457677",
+    "role": "Linear Dimension-19",
+    "value": 1.7230531420000001,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d87",
+    "expression": "K1_Yukseklik * 0.37457677",
+    "role": "Linear Dimension-20",
+    "value": 1.198645664,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d88",
+    "expression": "K1_En * 0.28061551",
+    "role": "Linear Dimension-21",
+    "value": 1.2908313460000003,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d89",
+    "expression": "K1_Yukseklik * 0.44351897",
+    "role": "Linear Dimension-22",
+    "value": 1.419260704,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d90",
+    "expression": "K1_En * 0.16210641",
+    "role": "Linear Dimension-23",
+    "value": 0.7456894860000001,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d91",
+    "expression": "K1_Yukseklik * 0.48576157",
+    "role": "Linear Dimension-24",
+    "value": 1.554437024,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d92",
+    "expression": "K1_Yukseklik * 0.5",
+    "role": "Linear Dimension-25",
+    "value": 1.6,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d93",
+    "expression": "K1_En * 0.16210641",
+    "role": "Linear Dimension-26",
+    "value": 0.7456894860000001,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d94",
+    "expression": "K1_Yukseklik * 0.48576157",
+    "role": "Linear Dimension-27",
+    "value": 1.554437024,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d95",
+    "expression": "K1_En * 0.28061551",
+    "role": "Linear Dimension-28",
+    "value": 1.2908313460000003,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d96",
+    "expression": "K1_Yukseklik * 0.44351897",
+    "role": "Linear Dimension-29",
+    "value": 1.419260704,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d97",
+    "expression": "K1_En * 0.37457677",
+    "role": "Linear Dimension-30",
+    "value": 1.7230531420000001,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d98",
+    "expression": "K1_Yukseklik * 0.37457677",
+    "role": "Linear Dimension-31",
+    "value": 1.198645664,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d99",
+    "expression": "K1_En * 0.44351897",
+    "role": "Linear Dimension-32",
+    "value": 2.0401872620000003,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d100",
+    "expression": "K1_Yukseklik * 0.28061551",
+    "role": "Linear Dimension-33",
+    "value": 0.8979696320000001,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d101",
+    "expression": "K1_En * 0.48576157",
+    "role": "Linear Dimension-34",
+    "value": 2.2345032220000003,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d102",
+    "expression": "K1_Yukseklik * 0.16210641",
+    "role": "Linear Dimension-35",
+    "value": 0.518740512,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d103",
+    "expression": "K1_En * 0.50000000",
+    "role": "Linear Dimension-36",
+    "value": 2.3000000000000003,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d104",
+    "expression": "K1_En * 0.48576157",
+    "role": "Linear Dimension-37",
+    "value": 2.2345032220000003,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d105",
+    "expression": "K1_Yukseklik * 0.16210641",
+    "role": "Linear Dimension-38",
+    "value": 0.518740512,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d106",
+    "expression": "K1_En * 0.44351897",
+    "role": "Linear Dimension-39",
+    "value": 2.0401872620000003,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d107",
+    "expression": "K1_Yukseklik * 0.28061551",
+    "role": "Linear Dimension-40",
+    "value": 0.8979696320000001,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d108",
+    "expression": "K1_En * 0.37457677",
+    "role": "Linear Dimension-41",
+    "value": 1.7230531420000001,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d109",
+    "expression": "K1_Yukseklik * 0.37457677",
+    "role": "Linear Dimension-42",
+    "value": 1.198645664,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d110",
+    "expression": "K1_En * 0.28061551",
+    "role": "Linear Dimension-43",
+    "value": 1.2908313460000003,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d111",
+    "expression": "K1_Yukseklik * 0.44351897",
+    "role": "Linear Dimension-44",
+    "value": 1.419260704,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d112",
+    "expression": "K1_En * 0.16210641",
+    "role": "Linear Dimension-45",
+    "value": 0.7456894860000001,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d113",
+    "expression": "K1_Yukseklik * 0.48576157",
+    "role": "Linear Dimension-46",
+    "value": 1.554437024,
+    "created_by": "K1_Kesit"
+   },
+   {
+    "name": "d114",
+    "expression": "K2_Z",
+    "role": "AlongDistance",
+    "value": 0.0,
+    "created_by": "K2_Kesit_Duzlem"
+   },
+   {
+    "name": "d115",
+    "expression": "0.00 mm",
+    "role": "ExtraOffset",
+    "value": 0.0,
+    "created_by": "K2_Kesit_Duzlem"
+   },
+   {
+    "name": "d116",
+    "expression": "K2_Merkez_Y",
+    "role": "Linear Dimension-2",
+    "value": 0.30000000000000004,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d117",
+    "expression": "K2_Yukseklik * 0.50000000",
+    "role": "Linear Dimension-3",
+    "value": 5.300000000000001,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d118",
+    "expression": "K2_En * 0.17677817",
+    "role": "Linear Dimension-4",
+    "value": 1.007635569,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d119",
+    "expression": "K2_Yukseklik * 0.48684229",
+    "role": "Linear Dimension-5",
+    "value": 5.160528274000001,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d120",
+    "expression": "K2_En * 0.29336512",
+    "role": "Linear Dimension-6",
+    "value": 1.672181184,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d121",
+    "expression": "K2_Yukseklik * 0.44762738",
+    "role": "Linear Dimension-7",
+    "value": 4.744850228000001,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d122",
+    "expression": "K2_En * 0.38299159",
+    "role": "Linear Dimension-8",
+    "value": 2.183052063,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d123",
+    "expression": "K2_Yukseklik * 0.38299159",
+    "role": "Linear Dimension-9",
+    "value": 4.059710854,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d124",
+    "expression": "K2_En * 0.44762738",
+    "role": "Linear Dimension-10",
+    "value": 2.551476066,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d125",
+    "expression": "K2_Yukseklik * 0.29336512",
+    "role": "Linear Dimension-11",
+    "value": 3.1096702720000002,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d126",
+    "expression": "K2_En * 0.48684229",
+    "role": "Linear Dimension-12",
+    "value": 2.775001053,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d127",
+    "expression": "K2_Yukseklik * 0.17677817",
+    "role": "Linear Dimension-13",
+    "value": 1.8738486020000005,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d128",
+    "expression": "K2_En * 0.5",
+    "role": "Linear Dimension-14",
+    "value": 2.85,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d129",
+    "expression": "K2_En * 0.48684229",
+    "role": "Linear Dimension-15",
+    "value": 2.775001053,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d130",
+    "expression": "K2_Yukseklik * 0.17677817",
+    "role": "Linear Dimension-16",
+    "value": 1.8738486020000005,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d131",
+    "expression": "K2_En * 0.44762738",
+    "role": "Linear Dimension-17",
+    "value": 2.551476066,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d132",
+    "expression": "K2_Yukseklik * 0.29336512",
+    "role": "Linear Dimension-18",
+    "value": 3.1096702720000002,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d133",
+    "expression": "K2_En * 0.38299159",
+    "role": "Linear Dimension-19",
+    "value": 2.183052063,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d134",
+    "expression": "K2_Yukseklik * 0.38299159",
+    "role": "Linear Dimension-20",
+    "value": 4.059710854,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d135",
+    "expression": "K2_En * 0.29336512",
+    "role": "Linear Dimension-21",
+    "value": 1.672181184,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d136",
+    "expression": "K2_Yukseklik * 0.44762738",
+    "role": "Linear Dimension-22",
+    "value": 4.744850228000001,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d137",
+    "expression": "K2_En * 0.17677817",
+    "role": "Linear Dimension-23",
+    "value": 1.007635569,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d138",
+    "expression": "K2_Yukseklik * 0.48684229",
+    "role": "Linear Dimension-24",
+    "value": 5.160528274000001,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d139",
+    "expression": "K2_Yukseklik * 0.5",
+    "role": "Linear Dimension-25",
+    "value": 5.300000000000001,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d140",
+    "expression": "K2_En * 0.17677817",
+    "role": "Linear Dimension-26",
+    "value": 1.007635569,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d141",
+    "expression": "K2_Yukseklik * 0.48684229",
+    "role": "Linear Dimension-27",
+    "value": 5.160528274000001,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d142",
+    "expression": "K2_En * 0.29336512",
+    "role": "Linear Dimension-28",
+    "value": 1.672181184,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d143",
+    "expression": "K2_Yukseklik * 0.44762738",
+    "role": "Linear Dimension-29",
+    "value": 4.744850228000001,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d144",
+    "expression": "K2_En * 0.38299159",
+    "role": "Linear Dimension-30",
+    "value": 2.183052063,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d145",
+    "expression": "K2_Yukseklik * 0.38299159",
+    "role": "Linear Dimension-31",
+    "value": 4.059710854,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d146",
+    "expression": "K2_En * 0.44762738",
+    "role": "Linear Dimension-32",
+    "value": 2.551476066,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d147",
+    "expression": "K2_Yukseklik * 0.29336512",
+    "role": "Linear Dimension-33",
+    "value": 3.1096702720000002,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d148",
+    "expression": "K2_En * 0.48684229",
+    "role": "Linear Dimension-34",
+    "value": 2.775001053,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d149",
+    "expression": "K2_Yukseklik * 0.17677817",
+    "role": "Linear Dimension-35",
+    "value": 1.8738486020000005,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d150",
+    "expression": "K2_En * 0.50000000",
+    "role": "Linear Dimension-36",
+    "value": 2.85,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d151",
+    "expression": "K2_En * 0.48684229",
+    "role": "Linear Dimension-37",
+    "value": 2.775001053,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d152",
+    "expression": "K2_Yukseklik * 0.17677817",
+    "role": "Linear Dimension-38",
+    "value": 1.8738486020000005,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d153",
+    "expression": "K2_En * 0.44762738",
+    "role": "Linear Dimension-39",
+    "value": 2.551476066,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d154",
+    "expression": "K2_Yukseklik * 0.29336512",
+    "role": "Linear Dimension-40",
+    "value": 3.1096702720000002,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d155",
+    "expression": "K2_En * 0.38299159",
+    "role": "Linear Dimension-41",
+    "value": 2.183052063,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d156",
+    "expression": "K2_Yukseklik * 0.38299159",
+    "role": "Linear Dimension-42",
+    "value": 4.059710854,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d157",
+    "expression": "K2_En * 0.29336512",
+    "role": "Linear Dimension-43",
+    "value": 1.672181184,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d158",
+    "expression": "K2_Yukseklik * 0.44762738",
+    "role": "Linear Dimension-44",
+    "value": 4.744850228000001,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d159",
+    "expression": "K2_En * 0.17677817",
+    "role": "Linear Dimension-45",
+    "value": 1.007635569,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d160",
+    "expression": "K2_Yukseklik * 0.48684229",
+    "role": "Linear Dimension-46",
+    "value": 5.160528274000001,
+    "created_by": "K2_Kesit"
+   },
+   {
+    "name": "d161",
+    "expression": "K3_Z",
+    "role": "AlongDistance",
+    "value": 10.0,
+    "created_by": "K3_Kesit_Duzlem"
+   },
+   {
+    "name": "d162",
+    "expression": "0.00 mm",
+    "role": "ExtraOffset",
+    "value": 0.0,
+    "created_by": "K3_Kesit_Duzlem"
+   },
+   {
+    "name": "d163",
+    "expression": "-K3_Merkez_Y",
+    "role": "Linear Dimension-2",
+    "value": 0.8,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d164",
+    "expression": "K3_Yukseklik * 0.50000000",
+    "role": "Linear Dimension-3",
+    "value": 3.6500000000000004,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d165",
+    "expression": "K3_En * 0.16210641",
+    "role": "Linear Dimension-4",
+    "value": 0.697057563,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d166",
+    "expression": "K3_Yukseklik * 0.48576157",
+    "role": "Linear Dimension-5",
+    "value": 3.546059461,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d167",
+    "expression": "K3_En * 0.28061551",
+    "role": "Linear Dimension-6",
+    "value": 1.206646693,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d168",
+    "expression": "K3_Yukseklik * 0.44351897",
+    "role": "Linear Dimension-7",
+    "value": 3.2376884810000006,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d169",
+    "expression": "K3_En * 0.37457677",
+    "role": "Linear Dimension-8",
+    "value": 1.610680111,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d170",
+    "expression": "K3_Yukseklik * 0.37457677",
+    "role": "Linear Dimension-9",
+    "value": 2.734410421,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d171",
+    "expression": "K3_En * 0.44351897",
+    "role": "Linear Dimension-10",
+    "value": 1.907131571,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d172",
+    "expression": "K3_Yukseklik * 0.28061551",
+    "role": "Linear Dimension-11",
+    "value": 2.0484932230000004,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d173",
+    "expression": "K3_En * 0.48576157",
+    "role": "Linear Dimension-12",
+    "value": 2.088774751,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d174",
+    "expression": "K3_Yukseklik * 0.16210641",
+    "role": "Linear Dimension-13",
+    "value": 1.183376793,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d175",
+    "expression": "K3_En * 0.5",
+    "role": "Linear Dimension-14",
+    "value": 2.15,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d176",
+    "expression": "K3_En * 0.48576157",
+    "role": "Linear Dimension-15",
+    "value": 2.088774751,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d177",
+    "expression": "K3_Yukseklik * 0.16210641",
+    "role": "Linear Dimension-16",
+    "value": 1.183376793,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d178",
+    "expression": "K3_En * 0.44351897",
+    "role": "Linear Dimension-17",
+    "value": 1.907131571,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d179",
+    "expression": "K3_Yukseklik * 0.28061551",
+    "role": "Linear Dimension-18",
+    "value": 2.0484932230000004,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d180",
+    "expression": "K3_En * 0.37457677",
+    "role": "Linear Dimension-19",
+    "value": 1.610680111,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d181",
+    "expression": "K3_Yukseklik * 0.37457677",
+    "role": "Linear Dimension-20",
+    "value": 2.734410421,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d182",
+    "expression": "K3_En * 0.28061551",
+    "role": "Linear Dimension-21",
+    "value": 1.206646693,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d183",
+    "expression": "K3_Yukseklik * 0.44351897",
+    "role": "Linear Dimension-22",
+    "value": 3.2376884810000006,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d184",
+    "expression": "K3_En * 0.16210641",
+    "role": "Linear Dimension-23",
+    "value": 0.697057563,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d185",
+    "expression": "K3_Yukseklik * 0.48576157",
+    "role": "Linear Dimension-24",
+    "value": 3.546059461,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d186",
+    "expression": "K3_Yukseklik * 0.5",
+    "role": "Linear Dimension-25",
+    "value": 3.6500000000000004,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d187",
+    "expression": "K3_En * 0.16210641",
+    "role": "Linear Dimension-26",
+    "value": 0.697057563,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d188",
+    "expression": "K3_Yukseklik * 0.48576157",
+    "role": "Linear Dimension-27",
+    "value": 3.546059461,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d189",
+    "expression": "K3_En * 0.28061551",
+    "role": "Linear Dimension-28",
+    "value": 1.206646693,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d190",
+    "expression": "K3_Yukseklik * 0.44351897",
+    "role": "Linear Dimension-29",
+    "value": 3.2376884810000006,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d191",
+    "expression": "K3_En * 0.37457677",
+    "role": "Linear Dimension-30",
+    "value": 1.610680111,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d192",
+    "expression": "K3_Yukseklik * 0.37457677",
+    "role": "Linear Dimension-31",
+    "value": 2.734410421,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d193",
+    "expression": "K3_En * 0.44351897",
+    "role": "Linear Dimension-32",
+    "value": 1.907131571,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d194",
+    "expression": "K3_Yukseklik * 0.28061551",
+    "role": "Linear Dimension-33",
+    "value": 2.0484932230000004,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d195",
+    "expression": "K3_En * 0.48576157",
+    "role": "Linear Dimension-34",
+    "value": 2.088774751,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d196",
+    "expression": "K3_Yukseklik * 0.16210641",
+    "role": "Linear Dimension-35",
+    "value": 1.183376793,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d197",
+    "expression": "K3_En * 0.50000000",
+    "role": "Linear Dimension-36",
+    "value": 2.15,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d198",
+    "expression": "K3_En * 0.48576157",
+    "role": "Linear Dimension-37",
+    "value": 2.088774751,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d199",
+    "expression": "K3_Yukseklik * 0.16210641",
+    "role": "Linear Dimension-38",
+    "value": 1.183376793,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d200",
+    "expression": "K3_En * 0.44351897",
+    "role": "Linear Dimension-39",
+    "value": 1.907131571,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d201",
+    "expression": "K3_Yukseklik * 0.28061551",
+    "role": "Linear Dimension-40",
+    "value": 2.0484932230000004,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d202",
+    "expression": "K3_En * 0.37457677",
+    "role": "Linear Dimension-41",
+    "value": 1.610680111,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d203",
+    "expression": "K3_Yukseklik * 0.37457677",
+    "role": "Linear Dimension-42",
+    "value": 2.734410421,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d204",
+    "expression": "K3_En * 0.28061551",
+    "role": "Linear Dimension-43",
+    "value": 1.206646693,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d205",
+    "expression": "K3_Yukseklik * 0.44351897",
+    "role": "Linear Dimension-44",
+    "value": 3.2376884810000006,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d206",
+    "expression": "K3_En * 0.16210641",
+    "role": "Linear Dimension-45",
+    "value": 0.697057563,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d207",
+    "expression": "K3_Yukseklik * 0.48576157",
+    "role": "Linear Dimension-46",
+    "value": 3.546059461,
+    "created_by": "K3_Kesit"
+   },
+   {
+    "name": "d208",
+    "expression": "Burun_Z",
+    "role": "AlongDistance",
+    "value": 14.700000000000001,
+    "created_by": "Burun_Duzlem"
+   },
+   {
+    "name": "d209",
+    "expression": "0.00 mm",
+    "role": "ExtraOffset",
+    "value": 0.0,
+    "created_by": "Burun_Duzlem"
+   },
+   {
+    "name": "d210",
+    "expression": "-Burun_Y",
+    "role": "Linear Dimension-2",
+    "value": 1.4000000000000001,
+    "created_by": "Burun"
+   },
+   {
+    "name": "d211",
+    "expression": "1",
+    "role": "End Weight",
+    "value": 1.0,
+    "created_by": "Govde"
+   },
+   {
+    "name": "d212",
+    "expression": "Kabuk_Kalinlik",
+    "role": "innerThickness",
+    "value": 0.12,
+    "created_by": "Kabuk"
+   }
+  ],
+  "unbound_parameters": [],
+  "cad_defaults": [
+   {
+    "name": "d211",
+    "expression": "1",
+    "role": "End Weight",
+    "value": 1.0,
+    "created_by": "Govde"
+   }
+  ],
+  "timeline": [
+   {
+    "name": "K0_Kesit_Duzlem",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "K0_Kesit",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "K1_Kesit_Duzlem",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "K1_Kesit",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "K2_Kesit_Duzlem",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "K2_Kesit",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "K3_Kesit_Duzlem",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "K3_Kesit",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Burun_Duzlem",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Burun",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Govde",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Kabuk",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   }
+  ],
+  "sketches_fully_constrained": {
+   "K0_Kesit": true,
+   "K1_Kesit": true,
+   "K2_Kesit": true,
+   "K3_Kesit": true,
+   "Burun": true
+  }
+ }
+}

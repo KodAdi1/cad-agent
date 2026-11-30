@@ -1,0 +1,51 @@
+{
+  "part": "kanalli_kol",
+  "volume_mm3": {
+    "formula": "(Kol_Boy * Kol_En + pi * (Kol_En / 2) * (Kol_En / 2) - Kanal_Boy * Kanal_En - pi * (Kanal_En / 2) * (Kanal_En / 2) - 2 * pi * (Delik_Cap / 2) * (Delik_Cap / 2)) * Kol_Kalinlik",
+    "value": 60736.990395,
+    "tol_rel": 0.0001
+  },
+  "bbox_mm": {
+    "min": [
+      -20,
+      -20,
+      0
+    ],
+    "max": [
+      140,
+      20,
+      12
+    ],
+    "tol": 0.01
+  },
+  "holes": [
+    {
+      "axis": "Z",
+      "at": {
+        "x": 0,
+        "y": 0
+      },
+      "diameter": 16
+    },
+    {
+      "axis": "Z",
+      "at": {
+        "x": 120,
+        "y": 0
+      },
+      "diameter": 16
+    }
+  ],
+  "edit_test": {
+    "variable": "Kol_Boy",
+    "value": 150,
+    "why": "profil köşeleri, slot merkezi ve delik konumu boyla izler"
+  },
+  "features_in_order": [
+    "Kol_Sketch",
+    "Kol_Govde",
+    "Kanal_Sketch",
+    "Kanal",
+    "Uc_Delikler"
+  ]
+}

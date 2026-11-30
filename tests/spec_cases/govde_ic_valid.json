@@ -1,0 +1,389 @@
+{
+ "spec_version": "1.3",
+ "part": {
+  "name": "Sentetik_Govde_Ic",
+  "description": "Sentetik gövde: 4 kesit + yuvarlak burun + kabuk (iç loft yöntemi) (part_spec 1.3 testi)."
+ },
+ "fixed_geometry": {
+  "source": {
+   "file": "specs/sections.py superellipse(2.6, 24)",
+   "unit": "mm"
+  },
+  "sections": {
+   "Orta_Kesit": [
+    [
+     0.0,
+     0.5
+    ],
+    [
+     -0.1767781738,
+     0.4868422884
+    ],
+    [
+     -0.293365115,
+     0.447627381
+    ],
+    [
+     -0.3829915893,
+     0.3829915893
+    ],
+    [
+     -0.447627381,
+     0.293365115
+    ],
+    [
+     -0.4868422884,
+     0.1767781738
+    ],
+    [
+     -0.5,
+     0.0
+    ],
+    [
+     -0.4868422884,
+     -0.1767781738
+    ],
+    [
+     -0.447627381,
+     -0.293365115
+    ],
+    [
+     -0.3829915893,
+     -0.3829915893
+    ],
+    [
+     -0.293365115,
+     -0.447627381
+    ],
+    [
+     -0.1767781738,
+     -0.4868422884
+    ],
+    [
+     0.0,
+     -0.5
+    ],
+    [
+     0.1767781738,
+     -0.4868422884
+    ],
+    [
+     0.293365115,
+     -0.447627381
+    ],
+    [
+     0.3829915893,
+     -0.3829915893
+    ],
+    [
+     0.447627381,
+     -0.293365115
+    ],
+    [
+     0.4868422884,
+     -0.1767781738
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     0.4868422884,
+     0.1767781738
+    ],
+    [
+     0.447627381,
+     0.293365115
+    ],
+    [
+     0.3829915893,
+     0.3829915893
+    ],
+    [
+     0.293365115,
+     0.447627381
+    ],
+    [
+     0.1767781738,
+     0.4868422884
+    ]
+   ]
+  }
+ },
+ "variables": [
+  {
+   "name": "K0_Z",
+   "value": -150,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K0 istasyonu, gövde ekseni boyunca (+Z burun)"
+  },
+  {
+   "name": "K0_En",
+   "value": 30,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K0 kesit eni (X)"
+  },
+  {
+   "name": "K0_Yukseklik",
+   "value": 10,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K0 kesit yüksekliği (Y)"
+  },
+  {
+   "name": "K0_Merkez_Y",
+   "value": 40,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K0 kesit merkezinin yüksekliği"
+  },
+  {
+   "name": "K1_Z",
+   "value": -100,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K1 istasyonu, gövde ekseni boyunca (+Z burun)"
+  },
+  {
+   "name": "K1_En",
+   "value": 46,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K1 kesit eni (X)"
+  },
+  {
+   "name": "K1_Yukseklik",
+   "value": 32,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K1 kesit yüksekliği (Y)"
+  },
+  {
+   "name": "K1_Merkez_Y",
+   "value": 34,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K1 kesit merkezinin yüksekliği"
+  },
+  {
+   "name": "K2_Z",
+   "value": 0,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K2 istasyonu, gövde ekseni boyunca (+Z burun)"
+  },
+  {
+   "name": "K2_En",
+   "value": 57,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K2 kesit eni (X)"
+  },
+  {
+   "name": "K2_Yukseklik",
+   "value": 106,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K2 kesit yüksekliği (Y)"
+  },
+  {
+   "name": "K2_Merkez_Y",
+   "value": 3,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K2 kesit merkezinin yüksekliği"
+  },
+  {
+   "name": "K3_Z",
+   "value": 100,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K3 istasyonu, gövde ekseni boyunca (+Z burun)"
+  },
+  {
+   "name": "K3_En",
+   "value": 43,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K3 kesit eni (X)"
+  },
+  {
+   "name": "K3_Yukseklik",
+   "value": 73,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K3 kesit yüksekliği (Y)"
+  },
+  {
+   "name": "K3_Merkez_Y",
+   "value": -8,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "K3 kesit merkezinin yüksekliği"
+  },
+  {
+   "name": "Burun_Z",
+   "value": 147,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "burun ucu"
+  },
+  {
+   "name": "Burun_Y",
+   "value": -14,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "burun ucunun yüksekliği"
+  },
+  {
+   "name": "Kabuk_Kalinlik",
+   "value": 1.2,
+   "unit": "mm",
+   "source": "verildi",
+   "note": "et kalınlığı"
+  }
+ ],
+ "features": [
+  {
+   "id": "K0_Kesit",
+   "type": "sketch",
+   "description": "K0 istasyon kesiti",
+   "plane": {
+    "ref": "offset",
+    "base": "XY",
+    "distance": "K0_Z"
+   },
+   "entities": [
+    {
+     "type": "section",
+     "profile": {
+      "superellipse": 3.0,
+      "points": 24
+     },
+     "center": [
+      "0",
+      "K0_Merkez_Y"
+     ],
+     "width": "K0_En",
+     "height": "K0_Yukseklik"
+    }
+   ]
+  },
+  {
+   "id": "K1_Kesit",
+   "type": "sketch",
+   "description": "K1 istasyon kesiti",
+   "plane": {
+    "ref": "offset",
+    "base": "XY",
+    "distance": "K1_Z"
+   },
+   "entities": [
+    {
+     "type": "section",
+     "profile": {
+      "superellipse": 2.4,
+      "points": 24
+     },
+     "center": [
+      "0",
+      "K1_Merkez_Y"
+     ],
+     "width": "K1_En",
+     "height": "K1_Yukseklik"
+    }
+   ]
+  },
+  {
+   "id": "K2_Kesit",
+   "type": "sketch",
+   "description": "K2 istasyon kesiti",
+   "plane": {
+    "ref": "offset",
+    "base": "XY",
+    "distance": "K2_Z"
+   },
+   "entities": [
+    {
+     "type": "section",
+     "profile": "Orta_Kesit",
+     "center": [
+      "0",
+      "K2_Merkez_Y"
+     ],
+     "width": "K2_En",
+     "height": "K2_Yukseklik"
+    }
+   ]
+  },
+  {
+   "id": "K3_Kesit",
+   "type": "sketch",
+   "description": "K3 istasyon kesiti",
+   "plane": {
+    "ref": "offset",
+    "base": "XY",
+    "distance": "K3_Z"
+   },
+   "entities": [
+    {
+     "type": "section",
+     "profile": {
+      "superellipse": 2.4,
+      "points": 24
+     },
+     "center": [
+      "0",
+      "K3_Merkez_Y"
+     ],
+     "width": "K3_En",
+     "height": "K3_Yukseklik"
+    }
+   ]
+  },
+  {
+   "id": "Burun",
+   "type": "sketch",
+   "description": "burun ucu (nokta)",
+   "plane": {
+    "ref": "offset",
+    "base": "XY",
+    "distance": "Burun_Z"
+   },
+   "entities": [
+    {
+     "type": "point",
+     "at": [
+      "0",
+      "Burun_Y"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Govde",
+   "type": "loft",
+   "description": "kuyruktan buruna loft; burun yuvarlak",
+   "sections": [
+    "K0_Kesit",
+    "K1_Kesit",
+    "K2_Kesit",
+    "K3_Kesit",
+    "Burun"
+   ],
+   "operation": "new_body",
+   "ends": {
+    "end": "tangent"
+   }
+  },
+  {
+   "id": "Kabuk",
+   "type": "shell",
+   "description": "kapalı kabuk",
+   "thickness": "Kabuk_Kalinlik",
+   "method": "inner_loft"
+  }
+ ]
+}

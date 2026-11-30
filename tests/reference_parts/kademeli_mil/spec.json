@@ -1,0 +1,33 @@
+{
+  "spec_version": "1.0",
+  "part": {"name": "Kademeli_Mil", "description": "Ø30x40, Ø25x60, Ø20x30 kademeli mil (X ekseni), iki uçta 1x45° pah"},
+  "inputs": [],
+  "variables": [
+    {"name": "Cap_1", "value": 30, "unit": "mm", "source": "verildi"},
+    {"name": "Boy_1", "value": 40, "unit": "mm", "source": "verildi"},
+    {"name": "Cap_2", "value": 25, "unit": "mm", "source": "verildi"},
+    {"name": "Boy_2", "value": 60, "unit": "mm", "source": "verildi"},
+    {"name": "Cap_3", "value": 20, "unit": "mm", "source": "verildi"},
+    {"name": "Boy_3", "value": 30, "unit": "mm", "source": "verildi"},
+    {"name": "Toplam_Boy", "expr": "Boy_1 + Boy_2 + Boy_3", "unit": "mm", "source": "turetildi"},
+    {"name": "Uc_Pah", "value": 1, "unit": "mm", "source": "VARSAYIM", "note": "çizimde 'kırık kenar' notu var, ölçü yok"}
+  ],
+  "features": [
+    {
+      "id": "Mil_Profil_Sketch", "type": "sketch", "description": "milin yarım profili, X ekseninin üstünde",
+      "plane": {"ref": "XY"},
+      "entities": [{"type": "polyline_closed", "points": [
+        ["0", "0"], ["0", "Cap_1 / 2"], ["Boy_1", "Cap_1 / 2"], ["Boy_1", "Cap_2 / 2"],
+        ["Boy_1 + Boy_2", "Cap_2 / 2"], ["Boy_1 + Boy_2", "Cap_3 / 2"], ["Toplam_Boy", "Cap_3 / 2"], ["Toplam_Boy", "0"]
+      ]}]
+    },
+    {
+      "id": "Mil_Govde", "type": "revolve", "sketch": "Mil_Profil_Sketch", "axis": "X", "operation": "new_body"
+    },
+    {
+      "id": "Uc_Pahlar", "type": "chamfer", "distance": "Uc_Pah",
+      "edges": {"by": "points", "expect_count": 2, "points": [["0", "Cap_1 / 2", "0"], ["Toplam_Boy", "Cap_3 / 2", "0"]]}
+    }
+  ],
+  "uncertainties": [{"about": "Uc_Pah", "question": "Uç pahları 1x45° mi?"}]
+}

@@ -1,0 +1,606 @@
+{
+ "spec": "tests/reference_parts/cepli_blok/spec.json",
+ "expected": "tests/reference_parts/cepli_blok/expected.json",
+ "edit": "Cep_En=70",
+ "result": {
+  "cad": {
+   "name": "Fusion",
+   "version": "2706.1.17"
+  },
+  "part": "Cepli_Blok",
+  "build": {
+   "ok": true,
+   "steps": [
+    {
+     "step": "document",
+     "documents_open": 7
+    },
+    {
+     "step": "parameters",
+     "count": 7
+    },
+    {
+     "step": "Blok_Sketch",
+     "sketch": "Blok_Sketch",
+     "plane": {
+      "kind": "origin",
+      "frame": "XZ",
+      "offset_mm": 0.0,
+      "spec_normal": [
+       0,
+       1,
+       0
+      ],
+      "entity": "XZ"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 1,
+     "dimensions": 2,
+     "alignments": 2,
+     "hv_constraints": 4,
+     "midpoints": 1
+    },
+    {
+     "step": "Blok_Govde",
+     "name": "Blok_Govde",
+     "bodies": 1
+    },
+    {
+     "step": "Cep_Sketch",
+     "sketch": "Cep_Sketch",
+     "plane": {
+      "kind": "offset",
+      "frame": "XZ",
+      "offset_mm": 30.0,
+      "spec_normal": [
+       0,
+       1,
+       0
+      ],
+      "entity": "Cep_Sketch_Duzlem"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 1,
+     "dimensions": 2,
+     "alignments": 2,
+     "hv_constraints": 4,
+     "midpoints": 1
+    },
+    {
+     "step": "Cep",
+     "name": "Cep",
+     "bodies": 1
+    },
+    {
+     "step": "Cep_Kose_Yuvarlatma",
+     "name": "Cep_Kose_Yuvarlatma",
+     "bodies": 1,
+     "edges": [
+      {
+       "point_mm": [
+        30.0,
+        25.0,
+        15.0
+       ],
+       "curve": "Line3D",
+       "length_mm": 10.0
+      },
+      {
+       "point_mm": [
+        -30.0,
+        25.0,
+        15.0
+       ],
+       "curve": "Line3D",
+       "length_mm": 10.0
+      },
+      {
+       "point_mm": [
+        30.0,
+        25.0,
+        -15.0
+       ],
+       "curve": "Line3D",
+       "length_mm": 10.0
+      },
+      {
+       "point_mm": [
+        -30.0,
+        25.0,
+        -15.0
+       ],
+       "curve": "Line3D",
+       "length_mm": 10.0
+      }
+     ]
+    },
+    {
+     "step": "final_compute",
+     "timeline": [
+      "Blok_Sketch",
+      "Blok_Govde",
+      "Cep_Sketch_Duzlem",
+      "Cep_Sketch",
+      "Cep",
+      "Cep_Kose_Yuvarlatma"
+     ]
+    }
+   ],
+   "last_ok": "final_compute"
+  },
+  "measured": {
+   "bodies": 1,
+   "timeline_healthy": true,
+   "volume_mm3": 162214.601837,
+   "bbox": {
+    "min": [
+     -50.0,
+     0.0,
+     -30.0
+    ],
+    "max": [
+     50.0,
+     30.0,
+     30.0
+    ]
+   },
+   "cylinders": [
+    {
+     "axis": "Y",
+     "axis_vector": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": -25.0,
+      "z": -10.0
+     },
+     "diameter": 10.0,
+     "concave": true,
+     "coverage": 0.25,
+     "length_mm": 10.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": 25.0,
+      "z": -10.0
+     },
+     "diameter": 10.0,
+     "concave": true,
+     "coverage": 0.25,
+     "length_mm": 10.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": -25.0,
+      "z": 10.0
+     },
+     "diameter": 10.0,
+     "concave": true,
+     "coverage": 0.25,
+     "length_mm": 10.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": 25.0,
+      "z": 10.0
+     },
+     "diameter": 10.0,
+     "concave": true,
+     "coverage": 0.25,
+     "length_mm": 10.0,
+     "faces": 1
+    }
+   ]
+  },
+  "edit": {
+   "variable": "Cep_En",
+   "expression": "70 mm",
+   "restored_expression": "60 mm",
+   "edited": {
+    "bodies": 1,
+    "timeline_healthy": true,
+    "volume_mm3": 159214.601837,
+    "bbox": {
+     "min": [
+      -50.0,
+      0.0,
+      -30.0
+     ],
+     "max": [
+      50.0,
+      30.0,
+      30.0
+     ]
+    },
+    "cylinders": [
+     {
+      "axis": "Y",
+      "axis_vector": [
+       -0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": -30.0,
+       "z": -10.0
+      },
+      "diameter": 10.0,
+      "concave": true,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       -0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 30.0,
+       "z": -10.0
+      },
+      "diameter": 10.0,
+      "concave": true,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       -0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": -30.0,
+       "z": 10.0
+      },
+      "diameter": 10.0,
+      "concave": true,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       -0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 30.0,
+       "z": 10.0
+      },
+      "diameter": 10.0,
+      "concave": true,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     }
+    ]
+   },
+   "restored": {
+    "bodies": 1,
+    "timeline_healthy": true,
+    "volume_mm3": 162214.601837,
+    "bbox": {
+     "min": [
+      -50.0,
+      0.0,
+      -30.0
+     ],
+     "max": [
+      50.0,
+      30.0,
+      30.0
+     ]
+    },
+    "cylinders": [
+     {
+      "axis": "Y",
+      "axis_vector": [
+       -0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": -25.0,
+       "z": -10.0
+      },
+      "diameter": 10.0,
+      "concave": true,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       -0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 25.0,
+       "z": -10.0
+      },
+      "diameter": 10.0,
+      "concave": true,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       -0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": -25.0,
+       "z": 10.0
+      },
+      "diameter": 10.0,
+      "concave": true,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       -0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 25.0,
+       "z": 10.0
+      },
+      "diameter": 10.0,
+      "concave": true,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     }
+    ]
+   },
+   "value": 70
+  },
+  "parameters": [
+   {
+    "name": "Blok_En",
+    "expression": "100 mm",
+    "unit": "mm",
+    "value": 100.0,
+    "spec_value": 100.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Blok_Boy",
+    "expression": "60 mm",
+    "unit": "mm",
+    "value": 60.0,
+    "spec_value": 60.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Blok_Yukseklik",
+    "expression": "30 mm",
+    "unit": "mm",
+    "value": 30.0,
+    "spec_value": 30.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Cep_En",
+    "expression": "60 mm",
+    "unit": "mm",
+    "value": 60.0,
+    "spec_value": 60.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Cep_Boy",
+    "expression": "30 mm",
+    "unit": "mm",
+    "value": 30.0,
+    "spec_value": 30.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Cep_Derinlik",
+    "expression": "10 mm",
+    "unit": "mm",
+    "value": 10.0,
+    "spec_value": 10.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Cep_Radius",
+    "expression": "5 mm",
+    "unit": "mm",
+    "value": 5.0,
+    "spec_value": 5.0,
+    "ok": true,
+    "source": "gorselden"
+   }
+  ],
+  "model_parameters": [
+   {
+    "name": "d8",
+    "expression": "Blok_En",
+    "role": "Linear Dimension-2",
+    "value": 10.0,
+    "created_by": "Blok_Sketch"
+   },
+   {
+    "name": "d9",
+    "expression": "Blok_Boy",
+    "role": "Linear Dimension-3",
+    "value": 6.0,
+    "created_by": "Blok_Sketch"
+   },
+   {
+    "name": "d10",
+    "expression": "Blok_Yukseklik",
+    "role": "AlongDistance",
+    "value": 3.0,
+    "created_by": "Blok_Govde"
+   },
+   {
+    "name": "d11",
+    "expression": "0.0 deg",
+    "role": "TaperAngle",
+    "value": 0.0,
+    "created_by": "Blok_Govde"
+   },
+   {
+    "name": "d12",
+    "expression": "Blok_Yukseklik",
+    "role": "AlongDistance",
+    "value": 3.0,
+    "created_by": "Cep_Sketch_Duzlem"
+   },
+   {
+    "name": "d13",
+    "expression": "0.00 mm",
+    "role": "ExtraOffset",
+    "value": 0.0,
+    "created_by": "Cep_Sketch_Duzlem"
+   },
+   {
+    "name": "d14",
+    "expression": "Cep_En",
+    "role": "Linear Dimension-2",
+    "value": 6.0,
+    "created_by": "Cep_Sketch"
+   },
+   {
+    "name": "d15",
+    "expression": "Cep_Boy",
+    "role": "Linear Dimension-3",
+    "value": 3.0,
+    "created_by": "Cep_Sketch"
+   },
+   {
+    "name": "d16",
+    "expression": "-( Cep_Derinlik )",
+    "role": "AlongDistance",
+    "value": -1.0,
+    "created_by": "Cep"
+   },
+   {
+    "name": "d17",
+    "expression": "0.0 deg",
+    "role": "TaperAngle",
+    "value": 0.0,
+    "created_by": "Cep"
+   },
+   {
+    "name": "d18",
+    "expression": "1",
+    "role": "TangencyWeight",
+    "value": 1.0,
+    "created_by": "Cep_Kose_Yuvarlatma"
+   },
+   {
+    "name": "d19",
+    "expression": "Cep_Radius",
+    "role": "Radius",
+    "value": 0.5,
+    "created_by": "Cep_Kose_Yuvarlatma"
+   }
+  ],
+  "unbound_parameters": [],
+  "cad_defaults": [
+   {
+    "name": "d18",
+    "expression": "1",
+    "role": "TangencyWeight",
+    "value": 1.0,
+    "created_by": "Cep_Kose_Yuvarlatma"
+   }
+  ],
+  "timeline": [
+   {
+    "name": "Blok_Sketch",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Blok_Govde",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Cep_Sketch_Duzlem",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Cep_Sketch",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Cep",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Cep_Kose_Yuvarlatma",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   }
+  ],
+  "sketches_fully_constrained": {
+   "Blok_Sketch": true,
+   "Cep_Sketch": true
+  }
+ }
+}

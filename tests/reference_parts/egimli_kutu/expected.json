@@ -1,0 +1,32 @@
+{
+  "part": "egimli_kutu",
+  "volume_mm3": {
+    "formula": "Govde_En * Govde_Boy * (Ust_Boy + Alt_Boy) + Kule_Yukseklik / 6 * (Kule_En * Kule_Boy + 4 * (Kule_En - Kule_Yukseklik * tan(Egim)) * (Kule_Boy - Kule_Yukseklik * tan(Egim)) + (Kule_En - 2 * Kule_Yukseklik * tan(Egim)) * (Kule_Boy - 2 * Kule_Yukseklik * tan(Egim)))",
+    "value": 104050.196733,
+    "tol_rel": 0.0001
+  },
+  "bbox_mm": {
+    "min": [
+      -30,
+      -10,
+      -20
+    ],
+    "max": [
+      30,
+      45,
+      20
+    ],
+    "tol": 0.01
+  },
+  "edit_test": {
+    "variable": "Egim",
+    "value": 8,
+    "why": "kule eğimi hacmi izler"
+  },
+  "features_in_order": [
+    "Govde_Sketch",
+    "Govde",
+    "Kule_Sketch",
+    "Kule"
+  ]
+}

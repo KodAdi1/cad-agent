@@ -1,0 +1,468 @@
+{
+ "spec": "tests/reference_parts/kademeli_mil/spec.json",
+ "expected": "tests/reference_parts/kademeli_mil/expected.json",
+ "edit": "Boy_2=70",
+ "result": {
+  "cad": {
+   "name": "Fusion",
+   "version": "2706.1.17"
+  },
+  "part": "Kademeli_Mil",
+  "build": {
+   "ok": true,
+   "steps": [
+    {
+     "step": "document",
+     "documents_open": 7
+    },
+    {
+     "step": "parameters",
+     "count": 8
+    },
+    {
+     "step": "Mil_Profil_Sketch",
+     "sketch": "Mil_Profil_Sketch",
+     "plane": {
+      "kind": "origin",
+      "frame": "XY",
+      "offset_mm": 0.0,
+      "spec_normal": [
+       0,
+       0,
+       1
+      ],
+      "entity": "XY"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 1,
+     "dimensions": 6,
+     "alignments": 2,
+     "hv_constraints": 8,
+     "midpoints": 0
+    },
+    {
+     "step": "Mil_Govde",
+     "name": "Mil_Govde",
+     "bodies": 1
+    },
+    {
+     "step": "Uc_Pahlar",
+     "name": "Uc_Pahlar",
+     "bodies": 1,
+     "edges": [
+      {
+       "point_mm": [
+        0.0,
+        15.0,
+        0.0
+       ],
+       "curve": "Circle3D",
+       "length_mm": 94.24778
+      },
+      {
+       "point_mm": [
+        130.0,
+        10.0,
+        0.0
+       ],
+       "curve": "Circle3D",
+       "length_mm": 62.831853
+      }
+     ]
+    },
+    {
+     "step": "final_compute",
+     "timeline": [
+      "Mil_Profil_Sketch",
+      "Mil_Govde",
+      "Uc_Pahlar"
+     ]
+    }
+   ],
+   "last_ok": "final_compute"
+  },
+  "measured": {
+   "bodies": 1,
+   "timeline_healthy": true,
+   "volume_mm3": 67075.097549,
+   "bbox": {
+    "min": [
+     0.0,
+     -15.0,
+     -15.0
+    ],
+    "max": [
+     130.0,
+     15.0,
+     15.0
+    ]
+   },
+   "cylinders": [
+    {
+     "axis": "X",
+     "axis_vector": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": {
+      "y": 0.0,
+      "z": 0.0
+     },
+     "diameter": 20.0,
+     "concave": false,
+     "coverage": 1.0,
+     "length_mm": 29.0,
+     "faces": 1
+    },
+    {
+     "axis": "X",
+     "axis_vector": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": {
+      "y": 0.0,
+      "z": 0.0
+     },
+     "diameter": 30.0,
+     "concave": false,
+     "coverage": 1.0,
+     "length_mm": 39.0,
+     "faces": 1
+    },
+    {
+     "axis": "X",
+     "axis_vector": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": {
+      "y": 0.0,
+      "z": 0.0
+     },
+     "diameter": 25.0,
+     "concave": false,
+     "coverage": 1.0,
+     "length_mm": 60.0,
+     "faces": 1
+    }
+   ]
+  },
+  "edit": {
+   "variable": "Boy_2",
+   "expression": "70 mm",
+   "restored_expression": "60 mm",
+   "edited": {
+    "bodies": 1,
+    "timeline_healthy": true,
+    "volume_mm3": 71983.83607,
+    "bbox": {
+     "min": [
+      0.0,
+      -15.0,
+      -15.0
+     ],
+     "max": [
+      140.0,
+      15.0,
+      15.0
+     ]
+    },
+    "cylinders": [
+     {
+      "axis": "X",
+      "axis_vector": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "at": {
+       "y": 0.0,
+       "z": 0.0
+      },
+      "diameter": 20.0,
+      "concave": false,
+      "coverage": 1.0,
+      "length_mm": 29.0,
+      "faces": 1
+     },
+     {
+      "axis": "X",
+      "axis_vector": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "at": {
+       "y": 0.0,
+       "z": 0.0
+      },
+      "diameter": 30.0,
+      "concave": false,
+      "coverage": 1.0,
+      "length_mm": 39.0,
+      "faces": 1
+     },
+     {
+      "axis": "X",
+      "axis_vector": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "at": {
+       "y": 0.0,
+       "z": 0.0
+      },
+      "diameter": 25.0,
+      "concave": false,
+      "coverage": 1.0,
+      "length_mm": 70.0,
+      "faces": 1
+     }
+    ]
+   },
+   "restored": {
+    "bodies": 1,
+    "timeline_healthy": true,
+    "volume_mm3": 67075.097549,
+    "bbox": {
+     "min": [
+      0.0,
+      -15.0,
+      -15.0
+     ],
+     "max": [
+      130.0,
+      15.0,
+      15.0
+     ]
+    },
+    "cylinders": [
+     {
+      "axis": "X",
+      "axis_vector": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "at": {
+       "y": 0.0,
+       "z": 0.0
+      },
+      "diameter": 20.0,
+      "concave": false,
+      "coverage": 1.0,
+      "length_mm": 29.0,
+      "faces": 1
+     },
+     {
+      "axis": "X",
+      "axis_vector": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "at": {
+       "y": 0.0,
+       "z": 0.0
+      },
+      "diameter": 30.0,
+      "concave": false,
+      "coverage": 1.0,
+      "length_mm": 39.0,
+      "faces": 1
+     },
+     {
+      "axis": "X",
+      "axis_vector": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "at": {
+       "y": 0.0,
+       "z": 0.0
+      },
+      "diameter": 25.0,
+      "concave": false,
+      "coverage": 1.0,
+      "length_mm": 60.0,
+      "faces": 1
+     }
+    ]
+   },
+   "value": 70
+  },
+  "parameters": [
+   {
+    "name": "Cap_1",
+    "expression": "30 mm",
+    "unit": "mm",
+    "value": 30.0,
+    "spec_value": 30.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Boy_1",
+    "expression": "40 mm",
+    "unit": "mm",
+    "value": 40.0,
+    "spec_value": 40.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Cap_2",
+    "expression": "25 mm",
+    "unit": "mm",
+    "value": 25.0,
+    "spec_value": 25.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Boy_2",
+    "expression": "60 mm",
+    "unit": "mm",
+    "value": 60.0,
+    "spec_value": 60.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Cap_3",
+    "expression": "20 mm",
+    "unit": "mm",
+    "value": 20.0,
+    "spec_value": 20.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Boy_3",
+    "expression": "30 mm",
+    "unit": "mm",
+    "value": 30.0,
+    "spec_value": 30.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Uc_Pah",
+    "expression": "1 mm",
+    "unit": "mm",
+    "value": 1.0,
+    "spec_value": 1.0,
+    "ok": true,
+    "source": "VARSAYIM"
+   },
+   {
+    "name": "Toplam_Boy",
+    "expression": "Boy_1 + Boy_2 + Boy_3",
+    "unit": "mm",
+    "value": 130.0,
+    "spec_value": 130.0,
+    "ok": true,
+    "source": "turetildi"
+   }
+  ],
+  "model_parameters": [
+   {
+    "name": "d9",
+    "expression": "Cap_1 / 2",
+    "role": "Linear Dimension-2",
+    "value": 1.5,
+    "created_by": "Mil_Profil_Sketch"
+   },
+   {
+    "name": "d10",
+    "expression": "Boy_1",
+    "role": "Linear Dimension-3",
+    "value": 4.0,
+    "created_by": "Mil_Profil_Sketch"
+   },
+   {
+    "name": "d11",
+    "expression": "Cap_2 / 2",
+    "role": "Linear Dimension-4",
+    "value": 1.25,
+    "created_by": "Mil_Profil_Sketch"
+   },
+   {
+    "name": "d12",
+    "expression": "Boy_1 + Boy_2",
+    "role": "Linear Dimension-5",
+    "value": 10.0,
+    "created_by": "Mil_Profil_Sketch"
+   },
+   {
+    "name": "d13",
+    "expression": "Cap_3 / 2",
+    "role": "Linear Dimension-6",
+    "value": 1.0,
+    "created_by": "Mil_Profil_Sketch"
+   },
+   {
+    "name": "d14",
+    "expression": "Toplam_Boy",
+    "role": "Linear Dimension-7",
+    "value": 13.0,
+    "created_by": "Mil_Profil_Sketch"
+   },
+   {
+    "name": "d15",
+    "expression": "360 deg",
+    "role": "AlongAngle",
+    "value": 6.283185307179586,
+    "created_by": "Mil_Govde"
+   },
+   {
+    "name": "d16",
+    "expression": "Uc_Pah",
+    "role": "Distance",
+    "value": 0.1,
+    "created_by": "Uc_Pahlar"
+   }
+  ],
+  "unbound_parameters": [],
+  "cad_defaults": [
+   {
+    "name": "d15",
+    "expression": "360 deg",
+    "role": "AlongAngle",
+    "value": 6.283185307179586,
+    "created_by": "Mil_Govde"
+   }
+  ],
+  "timeline": [
+   {
+    "name": "Mil_Profil_Sketch",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Mil_Govde",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Uc_Pahlar",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   }
+  ],
+  "sketches_fully_constrained": {
+   "Mil_Profil_Sketch": true
+  }
+ }
+}

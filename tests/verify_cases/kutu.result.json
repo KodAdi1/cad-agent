@@ -1,0 +1,200 @@
+{
+ "spec": "tests/spec_cases/kutu_valid.json",
+ "expected": "",
+ "edit": "Kutu_En=25",
+ "result": {
+  "cad": {
+   "name": "Fusion",
+   "version": "2706.1.17"
+  },
+  "part": "Kutu",
+  "build": {
+   "ok": true,
+   "steps": [
+    {
+     "step": "document",
+     "documents_open": 7
+    },
+    {
+     "step": "parameters",
+     "count": 3
+    },
+    {
+     "step": "Kutu_Govde_Sketch",
+     "sketch": "Kutu_Govde_Sketch",
+     "plane": {
+      "kind": "origin",
+      "frame": "XZ",
+      "offset_mm": 0.0,
+      "spec_normal": [
+       0,
+       1,
+       0
+      ],
+      "entity": "XZ"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 1,
+     "dimensions": 2,
+     "alignments": 2,
+     "hv_constraints": 4,
+     "midpoints": 1
+    },
+    {
+     "step": "Kutu_Govde",
+     "name": "Kutu_Govde",
+     "bodies": 1
+    },
+    {
+     "step": "final_compute",
+     "timeline": [
+      "Kutu_Govde_Sketch",
+      "Kutu_Govde"
+     ]
+    }
+   ],
+   "last_ok": "final_compute"
+  },
+  "measured": {
+   "bodies": 1,
+   "timeline_healthy": true,
+   "volume_mm3": 6000.0,
+   "bbox": {
+    "min": [
+     -10.0,
+     0.0,
+     -15.0
+    ],
+    "max": [
+     10.0,
+     10.0,
+     15.0
+    ]
+   },
+   "cylinders": []
+  },
+  "edit": {
+   "variable": "Kutu_En",
+   "expression": "25 mm",
+   "restored_expression": "20 mm",
+   "edited": {
+    "bodies": 1,
+    "timeline_healthy": true,
+    "volume_mm3": 7500.0,
+    "bbox": {
+     "min": [
+      -12.5,
+      0.0,
+      -15.0
+     ],
+     "max": [
+      12.5,
+      10.0,
+      15.0
+     ]
+    },
+    "cylinders": []
+   },
+   "restored": {
+    "bodies": 1,
+    "timeline_healthy": true,
+    "volume_mm3": 6000.0,
+    "bbox": {
+     "min": [
+      -10.0,
+      0.0,
+      -15.0
+     ],
+     "max": [
+      10.0,
+      10.0,
+      15.0
+     ]
+    },
+    "cylinders": []
+   },
+   "value": 25
+  },
+  "parameters": [
+   {
+    "name": "Kutu_En",
+    "expression": "20 mm",
+    "unit": "mm",
+    "value": 20.0,
+    "spec_value": 20.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Kutu_Boy",
+    "expression": "30 mm",
+    "unit": "mm",
+    "value": 30.0,
+    "spec_value": 30.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Kutu_Yukseklik",
+    "expression": "10 mm",
+    "unit": "mm",
+    "value": 10.0,
+    "spec_value": 10.0,
+    "ok": true,
+    "source": "verildi"
+   }
+  ],
+  "model_parameters": [
+   {
+    "name": "d4",
+    "expression": "Kutu_En",
+    "role": "Linear Dimension-2",
+    "value": 2.0,
+    "created_by": "Kutu_Govde_Sketch"
+   },
+   {
+    "name": "d5",
+    "expression": "Kutu_Boy",
+    "role": "Linear Dimension-3",
+    "value": 3.0,
+    "created_by": "Kutu_Govde_Sketch"
+   },
+   {
+    "name": "d6",
+    "expression": "Kutu_Yukseklik",
+    "role": "AlongDistance",
+    "value": 1.0,
+    "created_by": "Kutu_Govde"
+   },
+   {
+    "name": "d7",
+    "expression": "0.0 deg",
+    "role": "TaperAngle",
+    "value": 0.0,
+    "created_by": "Kutu_Govde"
+   }
+  ],
+  "unbound_parameters": [],
+  "cad_defaults": [],
+  "timeline": [
+   {
+    "name": "Kutu_Govde_Sketch",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Kutu_Govde",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   }
+  ],
+  "sketches_fully_constrained": {
+   "Kutu_Govde_Sketch": true
+  }
+ }
+}

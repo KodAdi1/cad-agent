@@ -1,0 +1,271 @@
+{
+  "spec_version": "1.1",
+  "part": {
+    "name": "Havsali_Plaka",
+    "description": "Test plakası (plaka_yuvarlak.dxf) + iki deliğe eş merkezli Ø6.4 daire: iki Ø3.2 delik üst yüzde 90° havşalı, ikisi düz. Havşa feature'ı öteleme düzleminden ters yönde açılır."
+  },
+  "inputs": [
+    "tests/dxf_cases/plaka_yuvarlak.dxf"
+  ],
+  "variables": [
+    {
+      "name": "Plaka_Kalinlik",
+      "value": 2,
+      "unit": "mm",
+      "source": "verildi",
+      "note": "Y yönü; DXF'te yazmaz, komut satırından verildi"
+    },
+    {
+      "name": "Havsa_Aci",
+      "value": 90,
+      "unit": "deg",
+      "source": "VARSAYIM",
+      "note": "Havşa koni açısı; DXF'te yazmaz (90° yaygın: metrik havşa başlı vida)"
+    },
+    {
+      "name": "Delik_1_Cap",
+      "value": 3.2,
+      "unit": "mm",
+      "source": "verildi",
+      "note": "DXF'ten: 4 adet Ø3.2 daire (katman Plaka: 4)"
+    },
+    {
+      "name": "Havsa_1_Cap",
+      "value": 6.4,
+      "unit": "mm",
+      "source": "verildi",
+      "note": "DXF'ten: Ø3.2 delikle eş merkezli 2 adet Ø6.4 daire, havşanın yüzdeki çapı olarak alındı"
+    }
+  ],
+  "fixed_geometry": {
+    "source": {
+      "file": "tests/dxf_cases/plaka_yuvarlak.dxf",
+      "sha256": "test",
+      "unit": "mm",
+      "layers": [
+        "Not",
+        "Plaka"
+      ]
+    },
+    "loops": {
+      "Dis_Hat": {
+        "start": [
+          -25.0,
+          -20.0
+        ],
+        "segments": [
+          [
+            "line",
+            25.0,
+            -20.0
+          ],
+          [
+            "arc",
+            30.0,
+            -15.0,
+            0.41421356237309503
+          ],
+          [
+            "line",
+            30.0,
+            15.0
+          ],
+          [
+            "arc",
+            25.0,
+            20.0,
+            0.41421356237309503
+          ],
+          [
+            "line",
+            -25.0,
+            20.0
+          ],
+          [
+            "arc",
+            -30.0,
+            15.0,
+            0.41421356237309503
+          ],
+          [
+            "line",
+            -30.0,
+            -15.0
+          ],
+          [
+            "arc",
+            -25.0,
+            -20.0,
+            0.41421356237309503
+          ]
+        ]
+      },
+      "Bosaltma_1": {
+        "start": [
+          -10.0,
+          -3.0
+        ],
+        "segments": [
+          [
+            "line",
+            10.0,
+            -3.0
+          ],
+          [
+            "arc",
+            10.0,
+            3.0,
+            1.0
+          ],
+          [
+            "line",
+            -10.0,
+            3.0
+          ],
+          [
+            "arc",
+            -10.0,
+            -3.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    "points": {
+      "Delik_1_Konum": [
+        [
+          -22.0,
+          12.0
+        ],
+        [
+          22.0,
+          -12.0
+        ]
+      ],
+      "Delik_1_Havsali_Konum": [
+        [
+          -22.0,
+          -12.0
+        ],
+        [
+          22.0,
+          12.0
+        ]
+      ]
+    }
+  },
+  "features": [
+    {
+      "id": "Dis_Hat_Sketch",
+      "type": "sketch",
+      "description": "Plakanın dış hattı (DXF'ten, sabit geometri)",
+      "plane": {
+        "ref": "XZ"
+      },
+      "entities": [
+        {
+          "type": "fixed_loop",
+          "loop": "Dis_Hat"
+        }
+      ]
+    },
+    {
+      "id": "Plaka",
+      "type": "extrude",
+      "description": "Temel gövde: dış hat, +Y yönünde plaka kalınlığı kadar",
+      "sketch": "Dis_Hat_Sketch",
+      "operation": "new_body",
+      "extent": {
+        "type": "distance",
+        "distance": "Plaka_Kalinlik",
+        "direction": "normal"
+      }
+    },
+    {
+      "id": "Bosaltma_Sketch",
+      "type": "sketch",
+      "description": "1 adet dairesel olmayan iç boşaltma (DXF'ten, sabit geometri)",
+      "plane": {
+        "ref": "XZ"
+      },
+      "entities": [
+        {
+          "type": "fixed_loop",
+          "loop": "Bosaltma_1"
+        }
+      ]
+    },
+    {
+      "id": "Bosaltma",
+      "type": "extrude",
+      "description": "Boşaltmalar: boydan boya kesme",
+      "sketch": "Bosaltma_Sketch",
+      "operation": "cut",
+      "extent": {
+        "type": "through_all",
+        "direction": "normal"
+      }
+    },
+    {
+      "id": "Delik_1",
+      "type": "hole",
+      "description": "2 adet Ø3.2 boydan boya delik (konumlar DXF'ten, sabit)",
+      "plane": {
+        "ref": "XZ"
+      },
+      "positions": {
+        "fixed_points": "Delik_1_Konum"
+      },
+      "diameter": "Delik_1_Cap",
+      "direction": "normal",
+      "depth": {
+        "type": "through_all"
+      }
+    },
+    {
+      "id": "Delik_1_Havsali",
+      "type": "hole",
+      "description": "2 adet Ø3.2 havşalı boydan boya delik, havşa üst yüzde (konumlar DXF'ten, sabit)",
+      "plane": {
+        "ref": "offset",
+        "base": "XZ",
+        "distance": "Plaka_Kalinlik"
+      },
+      "positions": {
+        "fixed_points": "Delik_1_Havsali_Konum"
+      },
+      "diameter": "Delik_1_Cap",
+      "countersink": {
+        "diameter": "Havsa_1_Cap",
+        "angle": "Havsa_Aci"
+      },
+      "direction": "reverse",
+      "depth": {
+        "type": "through_all"
+      }
+    }
+  ],
+  "checks": {
+    "bbox_min": [
+      "-30.0",
+      "0",
+      "-20.0"
+    ],
+    "bbox_max": [
+      "30.0",
+      "Plaka_Kalinlik",
+      "20.0"
+    ],
+    "volume": "(2230.2654824574365 - pi / 4 * (2 * Delik_1_Cap * Delik_1_Cap + 2 * Delik_1_Cap * Delik_1_Cap)) * Plaka_Kalinlik - (2 * pi / 12 * ((Havsa_1_Cap - Delik_1_Cap) / (2 * tan(Havsa_Aci / 2))) * (Havsa_1_Cap * Havsa_1_Cap + Havsa_1_Cap * Delik_1_Cap + Delik_1_Cap * Delik_1_Cap) - 2 * pi / 4 * Delik_1_Cap * Delik_1_Cap * ((Havsa_1_Cap - Delik_1_Cap) / (2 * tan(Havsa_Aci / 2))))"
+  },
+  "uncertainties": [
+    {
+      "about": "Havsa_Aci",
+      "question": "Havşalar üst yüzde (y = Plaka_Kalinlik) açıldı ve açıları 90° kabul edildi; ikisi de DXF'te yazmaz. Doğru mu?"
+    },
+    {
+      "about": "Plaka",
+      "question": "Havşa çapı, DXF'te delikle eş merkezli çizilen dairenin çapı olarak alındı. Bu daire gerçekten havşa çapı mı (vida başı ya da işaret de olabilir)?"
+    }
+  ]
+}

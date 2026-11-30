@@ -1,0 +1,17 @@
+{
+  "part": "taban_plaka",
+  "volume_mm3": {
+    "formula": "Plaka_En * Plaka_Boy * Plaka_Kalinlik - Delik_Sayisi_X * Delik_Sayisi_Z * pi * (Delik_Cap / 2) * (Delik_Cap / 2) * Plaka_Kalinlik - 4 * (Kose_Radius * Kose_Radius - pi * Kose_Radius * Kose_Radius / 4) * Plaka_Kalinlik",
+    "value": 93240.708114,
+    "tol_rel": 1e-4
+  },
+  "bbox_mm": {"min": [-60, 0, -40], "max": [60, 10, 40], "tol": 0.01},
+  "holes": [
+    {"axis": "Y", "at": {"x": -45, "z": -25}, "diameter": 9},
+    {"axis": "Y", "at": {"x": 45, "z": -25}, "diameter": 9},
+    {"axis": "Y", "at": {"x": -45, "z": 25}, "diameter": 9},
+    {"axis": "Y", "at": {"x": 45, "z": 25}, "diameter": 9}
+  ],
+  "edit_test": {"variable": "Plaka_En", "value": 140, "why": "türetilmiş Delik_Aralik_X → delik konumu + desen aralığı"},
+  "features_in_order": ["Taban_Plaka_Sketch", "Taban_Plaka", "M8_Delik", "M8_Delik_Desen", "Kose_Yuvarlatma"]
+}

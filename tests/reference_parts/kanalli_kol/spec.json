@@ -1,0 +1,157 @@
+{
+  "spec_version": "1.4",
+  "part": {
+    "name": "Kanalli_Kol",
+    "description": "İki ucu yuvarlak kol (traktör kol kaliperi / kaldırma kolu tipi): yaylı profil (yarıçaplı yay + teğet yay), slot cebi, uç delikleri."
+  },
+  "variables": [
+    {
+      "name": "Kol_Boy",
+      "value": 120,
+      "unit": "mm",
+      "source": "verildi",
+      "note": "uç merkezleri arası"
+    },
+    {
+      "name": "Kol_En",
+      "value": 40,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Kol_Kalinlik",
+      "value": 12,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Kanal_Boy",
+      "value": 40,
+      "unit": "mm",
+      "source": "verildi",
+      "note": "slot yay merkezleri arası"
+    },
+    {
+      "name": "Kanal_En",
+      "value": 12,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Delik_Cap",
+      "value": 16,
+      "unit": "mm",
+      "source": "verildi"
+    }
+  ],
+  "features": [
+    {
+      "id": "Kol_Sketch",
+      "type": "sketch",
+      "plane": {
+        "ref": "XY"
+      },
+      "entities": [
+        {
+          "type": "profile",
+          "start": [
+            "0",
+            "-Kol_En / 2"
+          ],
+          "segments": [
+            [
+              "line",
+              "Kol_Boy",
+              "-Kol_En / 2"
+            ],
+            [
+              "arc",
+              "Kol_Boy",
+              "Kol_En / 2",
+              "Kol_En / 2",
+              "ccw"
+            ],
+            [
+              "line",
+              "0",
+              "Kol_En / 2"
+            ],
+            [
+              "tangent_arc",
+              "0",
+              "-Kol_En / 2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Kol_Govde",
+      "type": "extrude",
+      "sketch": "Kol_Sketch",
+      "operation": "new_body",
+      "extent": {
+        "type": "distance",
+        "distance": "Kol_Kalinlik",
+        "direction": "normal"
+      }
+    },
+    {
+      "id": "Kanal_Sketch",
+      "type": "sketch",
+      "plane": {
+        "ref": "XY"
+      },
+      "entities": [
+        {
+          "type": "slot",
+          "center": [
+            "Kol_Boy / 2",
+            "0"
+          ],
+          "length": "Kanal_Boy",
+          "width": "Kanal_En",
+          "orientation": "u"
+        }
+      ]
+    },
+    {
+      "id": "Kanal",
+      "type": "extrude",
+      "sketch": "Kanal_Sketch",
+      "operation": "cut",
+      "extent": {
+        "type": "through_all",
+        "direction": "normal"
+      }
+    },
+    {
+      "id": "Uc_Delikler",
+      "type": "hole",
+      "plane": {
+        "ref": "face",
+        "point": [
+          "0",
+          "0",
+          "Kol_Kalinlik"
+        ],
+        "normal": "+Z"
+      },
+      "positions": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "Kol_Boy",
+          "0"
+        ]
+      ],
+      "diameter": "Delik_Cap",
+      "direction": "reverse",
+      "depth": {
+        "type": "through_all"
+      }
+    }
+  ]
+}

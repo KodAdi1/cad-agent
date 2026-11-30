@@ -1,0 +1,86 @@
+{
+  "spec_version": "1.4",
+  "part": {
+    "name": "Yuvarlak_Kutu",
+    "description": "Köşeleri yuvarlatılmış, üstü açık ince cidarlı kutu (kahve makinesi haznesi tipi): sketch fillet + açık kabuk."
+  },
+  "variables": [
+    {
+      "name": "Kutu_En",
+      "value": 80,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Kutu_Boy",
+      "value": 60,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Kutu_Yukseklik",
+      "value": 40,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Kose_R",
+      "value": 10,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Cidar",
+      "value": 2,
+      "unit": "mm",
+      "source": "verildi"
+    }
+  ],
+  "features": [
+    {
+      "id": "Kutu_Sketch",
+      "type": "sketch",
+      "plane": {
+        "ref": "XZ"
+      },
+      "entities": [
+        {
+          "type": "rectangle_center",
+          "center": [
+            "0",
+            "0"
+          ],
+          "width": "Kutu_En",
+          "height": "Kutu_Boy",
+          "corner_radius": "Kose_R"
+        }
+      ]
+    },
+    {
+      "id": "Kutu_Govde",
+      "type": "extrude",
+      "sketch": "Kutu_Sketch",
+      "operation": "new_body",
+      "extent": {
+        "type": "distance",
+        "distance": "Kutu_Yukseklik",
+        "direction": "normal"
+      }
+    },
+    {
+      "id": "Kutu_Kabuk",
+      "type": "shell",
+      "thickness": "Cidar",
+      "remove_faces": [
+        {
+          "point": [
+            "0",
+            "Kutu_Yukseklik",
+            "0"
+          ],
+          "normal": "+Y"
+        }
+      ]
+    }
+  ]
+}

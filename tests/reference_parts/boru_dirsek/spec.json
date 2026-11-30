@@ -1,0 +1,84 @@
+{
+  "spec_version": "1.6",
+  "part": {
+    "name": "Boru_Dirsek",
+    "description": "1.6 referansı: daire kesit, düz + 90° yay yol boyunca sweep."
+  },
+  "variables": [
+    {
+      "name": "Boru_Cap",
+      "value": 10,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Duz_Boy",
+      "value": 50,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Dirsek_R",
+      "value": 30,
+      "unit": "mm",
+      "source": "verildi"
+    }
+  ],
+  "features": [
+    {
+      "id": "Kesit_Sketch",
+      "type": "sketch",
+      "plane": {
+        "ref": "YZ"
+      },
+      "entities": [
+        {
+          "type": "circle",
+          "center": [
+            "0",
+            "0"
+          ],
+          "diameter": "Boru_Cap"
+        }
+      ]
+    },
+    {
+      "id": "Yol_Sketch",
+      "type": "sketch",
+      "plane": {
+        "ref": "XY"
+      },
+      "entities": [
+        {
+          "type": "profile",
+          "closed": false,
+          "start": [
+            "0",
+            "0"
+          ],
+          "segments": [
+            [
+              "line",
+              "Duz_Boy",
+              "0"
+            ],
+            [
+              "arc",
+              "Duz_Boy + Dirsek_R",
+              "Dirsek_R",
+              "Dirsek_R",
+              "ccw"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Boru",
+      "type": "sweep",
+      "profile": "Kesit_Sketch",
+      "path": "Yol_Sketch",
+      "operation": "new_body"
+    }
+  ]
+}

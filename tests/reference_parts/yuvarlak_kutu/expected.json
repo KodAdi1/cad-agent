@@ -1,0 +1,32 @@
+{
+  "part": "yuvarlak_kutu",
+  "volume_mm3": {
+    "formula": "(Kutu_En * Kutu_Boy - (4 - pi) * Kose_R * Kose_R) * Kutu_Yukseklik - ((Kutu_En - 2 * Cidar) * (Kutu_Boy - 2 * Cidar) - (4 - pi) * (Kose_R - Cidar) * (Kose_R - Cidar)) * (Kutu_Yukseklik - Cidar)",
+    "value": 28926.017281,
+    "tol_rel": 0.0001
+  },
+  "bbox_mm": {
+    "min": [
+      -40,
+      0,
+      -30
+    ],
+    "max": [
+      40,
+      40,
+      30
+    ],
+    "tol": 0.01
+  },
+  "holes": [],
+  "edit_test": {
+    "variable": "Kutu_En",
+    "value": 100,
+    "why": "köşe yarıçaplı sketch + açık kabuk genişlikle izler"
+  },
+  "features_in_order": [
+    "Kutu_Sketch",
+    "Kutu_Govde",
+    "Kutu_Kabuk"
+  ]
+}

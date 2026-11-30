@@ -1,0 +1,12 @@
+{
+  "part": "cepli_blok",
+  "volume_mm3": {
+    "formula": "Blok_En * Blok_Boy * Blok_Yukseklik - (Cep_En * Cep_Boy * Cep_Derinlik - 4 * (Cep_Radius * Cep_Radius - pi * Cep_Radius * Cep_Radius / 4) * Cep_Derinlik)",
+    "value": 162214.601837,
+    "tol_rel": 1e-4
+  },
+  "bbox_mm": {"min": [-50, 0, -30], "max": [50, 30, 30], "tol": 0.01},
+  "holes": [],
+  "edit_test": {"variable": "Cep_En", "value": 70, "why": "cep sketch ölçüsü + fillet yeniden hesaplanır"},
+  "features_in_order": ["Blok_Sketch", "Blok_Govde", "Cep_Sketch", "Cep", "Cep_Kose_Yuvarlatma"]
+}

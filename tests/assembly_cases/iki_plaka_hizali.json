@@ -1,0 +1,18 @@
+{
+  "assembly_version": "1.0",
+  "assembly": {
+    "name": "Iki_Plaka",
+    "description": "Sentetik: iki sabit_plaka (60 x 2 x 40, 4x Ø3.2) üst üste. Üstteki Y etrafında 180° döndürülmüş (delikler simetrik) ve alttakinin üst yüzüne oturuyor. Beklenen: 0 hata."
+  },
+  "parts": [
+    {"id": "Plaka", "build_log": "outputs/sabit_plaka/build_log.json"}
+  ],
+  "placements": [
+    {"id": "Alt_Plaka", "part": "Plaka", "translate": [0, 0, 0]},
+    {"id": "Ust_Plaka", "part": "Plaka", "translate": [0, 2, 0], "rotate": [{"axis": "Y", "deg": 180}]}
+  ],
+  "mates": [
+    {"type": "contact", "a": "Alt_Plaka", "b": "Ust_Plaka", "axis": "+Y"},
+    {"type": "coaxial", "a": "Alt_Plaka", "b": "Ust_Plaka", "diameter_a": 3.2, "count": 4}
+  ]
+}

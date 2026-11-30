@@ -1,0 +1,33 @@
+{
+  "part": "egik_kollu_plaka",
+  "volume_mm3": {
+    "formula": "Plaka_En * Plaka_Boy * Plaka_Kalinlik + pi * (Kol_Cap / 2) * (Kol_Cap / 2) * Plaka_Yukseklik / cos(Kol_Aci)",
+    "value": 417432.130721,
+    "tol_rel": 0.0001
+  },
+  "bbox_mm": {
+    "min": [
+      -60,
+      -3.420201,
+      -80
+    ],
+    "max": [
+      60,
+      120,
+      80
+    ],
+    "tol": 0.01
+  },
+  "holes": [],
+  "edit_test": {
+    "variable": "Kol_Aci",
+    "value": 30,
+    "why": "eğik düzlem açısı + yüzeye kadar kol boyu izler"
+  },
+  "features_in_order": [
+    "Plaka_Sketch",
+    "Plaka",
+    "Kol_Sketch",
+    "Kol"
+  ]
+}

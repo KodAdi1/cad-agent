@@ -1,0 +1,44 @@
+{
+  "spec_version": "1.4",
+  "part": {"name": "C14_Ornek", "description": "part_spec 1.4 doğrulayıcı tabanı: köşe yarıçaplı kutu, slot cebi, yaylı profil kulağı, eğik düzlemde yüzeye kadar kol, üstü açık kabuk."},
+  "variables": [
+    {"name": "Kutu_En", "value": 80, "unit": "mm", "source": "verildi"},
+    {"name": "Kutu_Boy", "value": 60, "unit": "mm", "source": "verildi"},
+    {"name": "Kutu_Yukseklik", "value": 40, "unit": "mm", "source": "verildi"},
+    {"name": "Kose_R", "value": 8, "unit": "mm", "source": "verildi"},
+    {"name": "Kanal_Boy", "value": 30, "unit": "mm", "source": "verildi"},
+    {"name": "Kanal_En", "value": 10, "unit": "mm", "source": "verildi"},
+    {"name": "Kanal_Derinlik", "value": 5, "unit": "mm", "source": "verildi"},
+    {"name": "Kulak_Boy", "value": 25, "unit": "mm", "source": "verildi"},
+    {"name": "Kulak_En", "value": 20, "unit": "mm", "source": "verildi"},
+    {"name": "Kulak_Kalinlik", "value": 8, "unit": "mm", "source": "verildi"},
+    {"name": "Kol_Aci", "value": 30, "unit": "deg", "source": "verildi"},
+    {"name": "Kol_Cap", "value": 12, "unit": "mm", "source": "verildi"},
+    {"name": "Kol_Mesafe", "value": 70, "unit": "mm", "source": "verildi"},
+    {"name": "Cidar", "value": 2, "unit": "mm", "source": "verildi"}
+  ],
+  "features": [
+    {"id": "Govde_Sketch", "type": "sketch", "plane": {"ref": "XY"},
+     "entities": [{"type": "rectangle_center", "center": ["0", "0"], "width": "Kutu_En", "height": "Kutu_Boy", "corner_radius": "Kose_R"}]},
+    {"id": "Govde", "type": "extrude", "sketch": "Govde_Sketch", "operation": "new_body",
+     "extent": {"type": "distance", "distance": "Kutu_Yukseklik", "direction": "normal"}},
+    {"id": "Kanal_Sketch", "type": "sketch", "plane": {"ref": "face", "point": ["0", "0", "Kutu_Yukseklik"], "normal": "+Z"},
+     "entities": [{"type": "slot", "center": ["0", "0"], "length": "Kanal_Boy", "width": "Kanal_En", "orientation": "u"}]},
+    {"id": "Kanal", "type": "extrude", "sketch": "Kanal_Sketch", "operation": "cut",
+     "extent": {"type": "distance", "distance": "Kanal_Derinlik", "direction": "reverse"}},
+    {"id": "Kulak_Sketch", "type": "sketch", "plane": {"ref": "XY"},
+     "entities": [{"type": "profile", "start": ["Kutu_En / 2 - Kose_R", "-Kulak_En / 2"], "segments": [
+       ["line", "Kutu_En / 2 + Kulak_Boy", "-Kulak_En / 2"],
+       ["arc", "Kutu_En / 2 + Kulak_Boy", "Kulak_En / 2", "Kulak_En / 2", "ccw"],
+       ["line", "Kutu_En / 2 - Kose_R", "Kulak_En / 2"],
+       ["line", "Kutu_En / 2 - Kose_R", "-Kulak_En / 2"]]}]},
+    {"id": "Kulak", "type": "extrude", "sketch": "Kulak_Sketch", "operation": "join",
+     "extent": {"type": "distance", "distance": "Kulak_Kalinlik", "direction": "normal"}},
+    {"id": "Kol_Sketch", "type": "sketch", "plane": {"ref": "angled", "base": "XZ", "axis": "X", "angle": "Kol_Aci"},
+     "entities": [{"type": "circle", "center": ["0", "-Kol_Mesafe"], "diameter": "Kol_Cap"}]},
+    {"id": "Kol", "type": "extrude", "sketch": "Kol_Sketch", "operation": "join",
+     "extent": {"type": "to_face", "face": {"point": ["0", "Kutu_Boy / 2", "Kutu_Yukseklik / 2"]}}},
+    {"id": "Kabuk", "type": "shell", "thickness": "Cidar",
+     "remove_faces": [{"point": ["0", "Kutu_Boy / 4", "Kutu_Yukseklik"], "normal": "+Z"}]}
+  ]
+}

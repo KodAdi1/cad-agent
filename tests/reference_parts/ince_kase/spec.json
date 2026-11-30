@@ -1,0 +1,23 @@
+{
+  "spec_version": "1.5",
+  "part": {"name": "Ince_Kase", "description": "Referans parça (Faz 10 C.2a): açık L profilin ince revolve'u (cidar ilerleme yönünün solunda: taban yukarı, duvar içe) ve dış duvarda 90 derecelik açılı revolve kulak (+Y etrafında sağ el)."},
+  "variables": [
+    {"name": "Kase_R", "value": 40, "unit": "mm", "source": "verildi"},
+    {"name": "Kase_H", "value": 30, "unit": "mm", "source": "verildi"},
+    {"name": "Cidar", "value": 2, "unit": "mm", "source": "verildi"},
+    {"name": "Kulak_Y", "value": 10, "unit": "mm", "source": "verildi"},
+    {"name": "Kulak_En", "value": 6, "unit": "mm", "source": "verildi"},
+    {"name": "Kulak_Boy", "value": 6, "unit": "mm", "source": "verildi"},
+    {"name": "Kulak_Aci", "value": 90, "unit": "deg", "source": "verildi"}
+  ],
+  "features": [
+    {"id": "Kase_Sketch", "type": "sketch", "plane": {"ref": "XY"},
+     "entities": [{"type": "profile", "closed": false, "start": ["0", "0"], "segments": [
+       ["line", "Kase_R", "0"], ["line", "Kase_R", "Kase_H"]]}]},
+    {"id": "Kase", "type": "revolve", "sketch": "Kase_Sketch", "axis": "Y", "operation": "new_body",
+     "thin": {"thickness": "Cidar", "side": "left"}},
+    {"id": "Kulak_Sketch", "type": "sketch", "plane": {"ref": "XY"},
+     "entities": [{"type": "rectangle_corner", "corner": ["Kase_R", "Kulak_Y"], "width": "Kulak_En", "height": "Kulak_Boy"}]},
+    {"id": "Kulak", "type": "revolve", "sketch": "Kulak_Sketch", "axis": "Y", "angle": "Kulak_Aci", "operation": "join"}
+  ]
+}

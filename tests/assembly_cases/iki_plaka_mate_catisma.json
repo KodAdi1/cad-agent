@@ -1,0 +1,25 @@
+{
+  "assembly_version": "1.1",
+  "assembly": {
+    "name": "Iki_Plaka_Mate_Catisma",
+    "description": "Sentetik: ikinci eş eksen mate'i yanlış deliği eşliyor (alttakinde çapraz delik, üsttekinde komşu delik: aralıklar 50.1 ve 44 mm). İki mate birlikte tutamaz; CAD'e gönderilmeden önce çözücü durdurur. Beklenen: yalnızca E_ASM_MATE_CONFLICT."
+  },
+  "parts": [
+    {"id": "Plaka", "build_log": {"fusion": "outputs/sabit_plaka/build_log.json", "solidworks": "outputs/sabit_plaka/build_log_v2.json"}}
+  ],
+  "components": [
+    {"id": "Alt_Plaka", "part": "Plaka", "fixed": true},
+    {"id": "Ust_Plaka", "part": "Plaka"}
+  ],
+  "mates": [
+    {"type": "coincident",
+     "a": {"component": "Alt_Plaka", "face": {"point": [0, 2, 12], "normal": "+Y"}},
+     "b": {"component": "Ust_Plaka", "face": {"point": [0, 0, 12], "normal": "-Y"}}},
+    {"type": "concentric",
+     "a": {"component": "Alt_Plaka", "cylinder": {"point": [22, 0, 12], "axis": "Y", "diameter": 3.2}},
+     "b": {"component": "Ust_Plaka", "cylinder": {"point": [-22, 0, -12], "axis": "Y", "diameter": 3.2}}},
+    {"type": "concentric",
+     "a": {"component": "Alt_Plaka", "cylinder": {"point": [-22, 0, -12], "axis": "Y", "diameter": 3.2}},
+     "b": {"component": "Ust_Plaka", "cylinder": {"point": [22, 0, -12], "axis": "Y", "diameter": 3.2}}}
+  ]
+}

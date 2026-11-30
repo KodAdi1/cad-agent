@@ -1,0 +1,658 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cad-agent.local/schemas/part_spec/1.6",
+  "title": "part_spec 1.6",
+  "description": "CAD'den bağımsız parametrik parça tarifi. Kurallar: docs/part-spec.md. Birimler mm ve derece. Koordinat sistemi Y yukarı: Front=XY, Top=XZ, Right=YZ. Tüm ölçü ve konumlar değişkenlere dayanan ifadelerdir (string); çıplak sayı yalnızca 0 olabilir. 1.1 eklentisi: fixed_geometry (bir çizimden alınan, değişkene bağlanmayan sabit hatlar ve noktalar). 1.4 eklentileri (yalnızca spec_version 1.4 ile): köşe yarıçaplı dikdörtgen, slot, profile (yaylı kapalı zincir), eğik düzlem (angled), to_face extrude, açık kabuk (remove_faces). 1.5 eklentileri (yalnızca spec_version 1.5 ile): ince cidar (thin) extrude/revolve, açık profil (profile closed false), kör delikte uç açısı (tip_angle), kademeli delik (counterbore), malzeme (material), kütle kontrolü (checks.mass), parça no (part.number). 1.6 eklentileri: eğimli extrude (taper_angle), iki yönlü extrude (two_sides), sweep, draft, rib.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec_version", "part", "variables", "features"],
+  "if": {"required": ["fixed_geometry"]},
+  "then": {"properties": {"spec_version": {"enum": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6"]}}},
+  "properties": {
+    "spec_version": {"enum": ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6"]},
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {"$ref": "#/$defs/name"},
+        "description": {"type": "string"},
+        "material": {"type": "string"},
+        "number": {"type": "string", "description": "1.5: parça numarası (CAD'e özel özellik / part number olarak yazılır)."}
+      }
+    },
+    "inputs": {
+      "description": "Spec'in üretildiği kaynak dosyalar (görsel, çizim), proje köküne göre yol.",
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "variables": {
+      "description": "Global değişkenler. CAD'de kullanıcı parametresi / global değişken olur.",
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/variable"}
+    },
+    "features": {
+      "description": "Sıralı feature listesi. id, CAD'deki feature adı olur. Fillet ve pah en sonda.",
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/feature"}
+    },
+    "uncertainties": {
+      "description": "Onay kapısında kullanıcıya sorulacak belirsizlikler.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["about", "question"],
+        "properties": {
+          "about": {"type": "string", "description": "İlgili değişken veya feature adı."},
+          "question": {"type": "string"}
+        }
+      }
+    },
+    "material": {
+      "description": "1.5: parçanın malzemesi; yalnızca çizimde yazıyorsa ya da kullanıcı verdiyse. Builder CAD malzeme kütüphanesinden ADIYLA atar (birebir yazım; yoğunluk kütüphaneden gelir). Kütüphanede yoksa atanmaz (V_MATERIAL). name = CAD kütüphanesindeki ad (ör. SolidWorks 'Cast Carbon Steel'); fusion / solidworks = o CAD'in kütüphanesinde ad farklıysa (ör. fusion 'Steel, Cast').",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {"name": {"type": "string", "minLength": 1}, "fusion": {"type": "string", "minLength": 1},
+                     "solidworks": {"type": "string", "minLength": 1}}
+    },
+    "fixed_geometry": {"$ref": "#/$defs/fixed_geometry"},
+    "checks": {"$ref": "#/$defs/checks"}
+  },
+  "$defs": {
+    "fixed_geometry": {
+      "description": "1.1: Bir çizimden (DXF) alınan sabit geometri, mm. Sayılar değişkene bağlanmaz; CAD'de sabitlenmiş sketch geometrisi olur. Koordinatlar kullanıldığı sketch düzleminin (u, v) çerçevesindedir.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source"],
+      "properties": {
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["file", "unit"],
+          "properties": {"file": {"type": "string"}, "sha256": {"type": "string"}, "unit": {"const": "mm"}, "layers": {"type": "array", "items": {"type": "string"}}}
+        },
+        "loops": {
+          "description": "Ad -> kapalı hat. Her parça bir önceki bitiş noktasından kendi (x, y) noktasına gider; son parça start noktasında biter. Yay: bitiş noktası + bulge (= tan(açı / 4), pozitif = saat yönünün tersi).",
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/name"},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["start", "segments"],
+            "properties": {
+              "start": {"$ref": "#/$defs/xy"},
+              "segments": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "oneOf": [
+                    {"type": "array", "prefixItems": [{"const": "line"}, {"type": "number"}, {"type": "number"}], "minItems": 3, "maxItems": 3},
+                    {"type": "array", "prefixItems": [{"const": "arc"}, {"type": "number"}, {"type": "number"}, {"type": "number"}], "minItems": 4, "maxItems": 4}
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "points": {
+          "description": "Ad -> sabit nokta listesi (delik merkezleri).",
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/name"},
+          "additionalProperties": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/xy"}}
+        },
+        "profiles": {
+          "description": "1.2: Ad -> birim veterli kanat profili noktaları [x/c, y/c], Selig sırasıyla (firardan üst yüzey, hücum kenarı, alt yüzey, firar). Kaynak .dat dosyası source alanında.",
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/name"},
+          "additionalProperties": {"type": "array", "minItems": 10, "items": {"$ref": "#/$defs/xy"}}
+        },
+        "sections": {
+          "description": "1.3: Ad -> birim boyutlu kapalı kesit profili [x, y], x ve y -0.5..0.5 (en, yükseklik), saat yönünün tersine, üst ortadan (x = 0, y > 0) başlar, kapanış noktası tekrarlanmaz (specs/sections.py).",
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/name"},
+          "additionalProperties": {"type": "array", "minItems": 8, "maxItems": 64, "items": {"$ref": "#/$defs/xy"}}
+        }
+      }
+    },
+    "xy": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2},
+    "name": {
+      "description": "ASCII Kelime_Kelime biçiminde ad (Türkçe karakter ve boşluk yok), büyük harfle başlar.",
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*(_[A-Za-z0-9]+)*$"
+    },
+    "expr": {
+      "description": "İfade: sayılar, değişken adları, pi, + - * / ( ), sqrt sin cos tan (derece).",
+      "type": "string",
+      "minLength": 1
+    },
+    "point2": {
+      "description": "Sketch düzlemi çerçevesinde [u, v].",
+      "type": "array",
+      "items": {"$ref": "#/$defs/expr"},
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "point3": {
+      "description": "Model koordinatında [x, y, z].",
+      "type": "array",
+      "items": {"$ref": "#/$defs/expr"},
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "axis": {"enum": ["X", "Y", "Z"]},
+    "signed_axis": {"enum": ["+X", "-X", "+Y", "-Y", "+Z", "-Z"]},
+    "origin_plane": {"enum": ["XY", "XZ", "YZ"]},
+    "operation": {"enum": ["new_body", "join", "cut"]},
+    "direction": {
+      "description": "normal: düzlem normali yönünde; reverse: tersi. Origin düzlem normalleri: XY +Z, XZ +Y, YZ +X; face düzleminde verilen normal.",
+      "enum": ["normal", "reverse"]
+    },
+    "feature_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/name"}
+    },
+    "variable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "unit", "source"],
+      "properties": {
+        "name": {"$ref": "#/$defs/name"},
+        "value": {"type": "number", "description": "Sabit değer (mm, derece veya adet)."},
+        "expr": {"$ref": "#/$defs/expr", "description": "Türetilmiş değer; source=turetildi."},
+        "unit": {"enum": ["mm", "deg", "adet"]},
+        "source": {
+          "description": "verildi: kullanıcı/çizim verdi; gorselden: görselden ölçüldü/oranlandı; VARSAYIM: bilinmiyor, varsayıldı (onay kapısında sorulur); turetildi: başka değişkenlerden hesaplandı.",
+          "enum": ["verildi", "gorselden", "VARSAYIM", "turetildi"]
+        },
+        "note": {"type": "string"}
+      },
+      "oneOf": [{"required": ["value"]}, {"required": ["expr"]}],
+      "if": {"required": ["expr"]},
+      "then": {"properties": {"source": {"const": "turetildi"}}},
+      "else": {"properties": {"source": {"enum": ["verildi", "gorselden", "VARSAYIM"]}}}
+    },
+    "plane": {
+      "description": "XY/XZ/YZ origin düzlemi; offset: origin düzlemine paralel, distance kadar normal yönünde; face: point noktasını içeren düzlem yüz, normal dışa doğru. (u, v) çerçevesi: XY u=+X v=+Y; XZ u=+X v=-Z; YZ u=-Z v=+Y. Offset/face düzlemleri paralel origin düzleminin çerçevesini kullanır, orijin modelin orijininin izdüşümüdür.",
+      "type": "object",
+      "required": ["ref"],
+      "properties": {"ref": {"enum": ["XY", "XZ", "YZ", "offset", "face", "angled"]}},
+      "allOf": [
+        {
+          "if": {"properties": {"ref": {"enum": ["XY", "XZ", "YZ"]}}},
+          "then": {"additionalProperties": false, "properties": {"ref": true}}
+        },
+        {
+          "if": {"properties": {"ref": {"const": "offset"}}},
+          "then": {
+            "additionalProperties": false,
+            "required": ["base", "distance"],
+            "properties": {"ref": true, "base": {"$ref": "#/$defs/origin_plane"}, "distance": {"$ref": "#/$defs/expr"}}
+          }
+        },
+        {
+          "if": {"properties": {"ref": {"const": "face"}}},
+          "then": {
+            "additionalProperties": false,
+            "required": ["point", "normal"],
+            "properties": {"ref": true, "point": {"$ref": "#/$defs/point3"}, "normal": {"$ref": "#/$defs/signed_axis"}}
+          }
+        },
+        {
+          "if": {"properties": {"ref": {"const": "angled"}}},
+          "then": {
+            "description": "1.4: base origin düzlemi, base içindeki bir origin ekseni (axis) etrafında angle derece döndürülür (sağ el kuralı, +eksen). Çerçeve: u = +axis, n = döndürülmüş base normali, v = n × u; orijin modelin orijini. Delik ve loft kesiti için kullanılamaz.",
+            "additionalProperties": false,
+            "required": ["base", "axis", "angle"],
+            "properties": {"ref": true, "base": {"$ref": "#/$defs/origin_plane"}, "axis": {"$ref": "#/$defs/axis"}, "angle": {"$ref": "#/$defs/expr"}}
+          }
+        }
+      ]
+    },
+    "entity": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {"type": {"enum": ["rectangle_center", "rectangle_corner", "circle", "polyline_closed", "fixed_loop", "airfoil", "polygon", "section", "point", "slot", "profile"]}},
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"const": "rectangle_center"}}},
+          "then": {
+            "description": "Merkezi verilen dikdörtgen; width u yönünde, height v yönünde. 1.4: corner_radius ile dört köşesi yuvarlatılır (sketch fillet, eşit yarıçap).",
+            "additionalProperties": false,
+            "required": ["center", "width", "height"],
+            "properties": {"type": true, "center": {"$ref": "#/$defs/point2"}, "width": {"$ref": "#/$defs/expr"}, "height": {"$ref": "#/$defs/expr"}, "corner_radius": {"$ref": "#/$defs/expr"}}
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "rectangle_corner"}}},
+          "then": {
+            "description": "corner = en küçük (u, v) köşesi; width u yönünde, height v yönünde. 1.4: corner_radius ile dört köşesi yuvarlatılır.",
+            "additionalProperties": false,
+            "required": ["corner", "width", "height"],
+            "properties": {"type": true, "corner": {"$ref": "#/$defs/point2"}, "width": {"$ref": "#/$defs/expr"}, "height": {"$ref": "#/$defs/expr"}, "corner_radius": {"$ref": "#/$defs/expr"}}
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "circle"}}},
+          "then": {
+            "additionalProperties": false,
+            "required": ["center", "diameter"],
+            "properties": {"type": true, "center": {"$ref": "#/$defs/point2"}, "diameter": {"$ref": "#/$defs/expr"}}
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "polyline_closed"}}},
+          "then": {
+            "description": "Kapalı çokgen; her kenar u veya v eksenine paralel olmalı (builder tam tanımlayabilsin). Son nokta ilk noktaya bağlanır.",
+            "additionalProperties": false,
+            "required": ["points"],
+            "properties": {"type": true, "points": {"type": "array", "minItems": 4, "items": {"$ref": "#/$defs/point2"}}}
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "fixed_loop"}}},
+          "then": {
+            "description": "1.1: fixed_geometry.loops içindeki bir kapalı hat; sabit (değişkene bağlı olmayan) geometri olarak çizilir. Bir sketch'te fixed_loop başka entity tipleriyle karışmaz.",
+            "additionalProperties": false,
+            "required": ["loop"],
+            "properties": {"type": true, "loop": {"$ref": "#/$defs/name"}}
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "airfoil"}}},
+          "then": {
+            "description": "1.2: fixed_geometry.profiles içindeki profil; hücum kenarı (x/c = 0) leading_edge'de. Builder profili reference_chord veterinde çizer (noktalar hücum kenarına göre ölçülü) ve sketch'i hücum kenarı etrafında chord / reference_chord oranında ölçekler: kesitler birbirinin tam kopyası olur ve veter değişince kesit ölçeklenir (probe_18). Sketch'te tek başına durur.",
+            "additionalProperties": false,
+            "required": ["profile", "chord", "leading_edge", "reference_chord"],
+            "properties": {"type": true, "profile": {"$ref": "#/$defs/name"}, "chord": {"$ref": "#/$defs/expr"},
+                           "leading_edge": {"$ref": "#/$defs/point2"}, "reference_chord": {"$ref": "#/$defs/expr"}}
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "polygon"}}},
+          "then": {
+            "description": "1.2: Kenarları eksenlere paralel olmak zorunda olmayan kapalı çokgen; her köşe iki ölçüyle konumlanır. Son köşe ilk köşeye bağlanır.",
+            "additionalProperties": false,
+            "required": ["points"],
+            "properties": {"type": true, "points": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/point2"}}}
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "section"}}},
+          "then": {
+            "description": "1.3: Kapalı kesit (gövde istasyonu). profile = fixed_geometry.sections içindeki bir ad ya da {superellipse: n, points}; center'a göre width (u) ve height (v) ile ölçeklenir. Builder kapalı spline çizer, her fit noktası merkezden 'width * k' ve 'height * k' ile ölçülü (probe_21); {superellipse: 2} loft kesiti değilse CAD'in kendi elipsi (merkez + iki yarı eksen, 11-29). Sketch'te tek başına durur.",
+            "additionalProperties": false,
+            "required": ["profile", "center", "width", "height"],
+            "properties": {
+              "type": true,
+              "profile": {
+                "oneOf": [
+                  {"$ref": "#/$defs/name"},
+                  {"type": "object", "additionalProperties": false, "required": ["superellipse"],
+                   "properties": {"superellipse": {"type": "number", "minimum": 1, "maximum": 10},
+                                  "points": {"type": "integer", "minimum": 8, "maximum": 64}}}
+                ]
+              },
+              "center": {"$ref": "#/$defs/point2"},
+              "width": {"$ref": "#/$defs/expr"},
+              "height": {"$ref": "#/$defs/expr"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "point"}}},
+          "then": {
+            "description": "1.3: Tek nokta; yalnızca bir loft'un ilk ya da son kesiti olarak (sivri ya da yuvarlak uç). Sketch'te tek başına durur.",
+            "additionalProperties": false,
+            "required": ["at"],
+            "properties": {"type": true, "at": {"$ref": "#/$defs/point2"}}
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "slot"}}},
+          "then": {
+            "description": "1.4: Kanal (iki ucu yarım daire). center = orta nokta, length = iki yay merkezi arası, width = kanal genişliği (uç çapı), orientation = merkezleri birleştiren doğrultu (u ya da v; varsayılan u).",
+            "additionalProperties": false,
+            "required": ["center", "length", "width"],
+            "properties": {"type": true, "center": {"$ref": "#/$defs/point2"}, "length": {"$ref": "#/$defs/expr"}, "width": {"$ref": "#/$defs/expr"}, "orientation": {"enum": ["u", "v"]}}
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "profile"}}},
+          "then": {
+            "description": "1.4: Çizgi ve yaylardan kapalı zincir. start'tan başlar; her parça kendi (u, v) noktasına gider, son parça start'ta biter. arc: yarıçap + yön (ccw/cw; küçük yay); tangent_arc: önceki parçaya teğet yay (ilk parça olamaz). Her köşe orijinden u/v ölçüsüyle konumlanır. 1.5: closed false = açık zincir (son nokta start'a dönmez); yalnızca thin extrude/revolve sketch'inde, tek öğe olarak. 1.6: açık zincir sweep yolu ya da rib çizgisi de olabilir; açık zincir tek parça (tek çizgi) olabilir.",
+            "additionalProperties": false,
+            "required": ["start", "segments"],
+            "properties": {
+              "type": true,
+              "closed": {"type": "boolean"},
+              "start": {"$ref": "#/$defs/point2"},
+              "segments": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "oneOf": [
+                    {"type": "array", "prefixItems": [{"const": "line"}, {"$ref": "#/$defs/expr"}, {"$ref": "#/$defs/expr"}], "minItems": 3, "maxItems": 3},
+                    {"type": "array", "prefixItems": [{"const": "arc"}, {"$ref": "#/$defs/expr"}, {"$ref": "#/$defs/expr"}, {"$ref": "#/$defs/expr"}, {"enum": ["ccw", "cw"]}], "minItems": 5, "maxItems": 5},
+                    {"type": "array", "prefixItems": [{"const": "tangent_arc"}, {"$ref": "#/$defs/expr"}, {"$ref": "#/$defs/expr"}], "minItems": 3, "maxItems": 3}
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "edges": {
+      "description": "Kenar seçimi: her nokta bir kenarın üstündedir (model koordinatı); seçilen kenar sayısı expect_count olmalı.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["by", "points", "expect_count"],
+      "properties": {
+        "by": {"const": "points"},
+        "points": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/point3"}},
+        "expect_count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "pattern_dir": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["axis", "count", "spacing"],
+      "properties": {"axis": {"$ref": "#/$defs/signed_axis"}, "count": {"$ref": "#/$defs/expr"}, "spacing": {"$ref": "#/$defs/expr"}}
+    },
+    "feature": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": {"$ref": "#/$defs/name"},
+        "type": {"enum": ["sketch", "extrude", "revolve", "loft", "sweep", "shell", "draft", "rib", "hole", "pattern_rectangular", "pattern_circular", "mirror", "fillet", "chamfer"]}
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"const": "shell"}}}, "then": {"$ref": "#/$defs/f_shell"}},
+        {"if": {"properties": {"type": {"const": "sketch"}}}, "then": {"$ref": "#/$defs/f_sketch"}},
+        {"if": {"properties": {"type": {"const": "extrude"}}}, "then": {"$ref": "#/$defs/f_extrude"}},
+        {"if": {"properties": {"type": {"const": "revolve"}}}, "then": {"$ref": "#/$defs/f_revolve"}},
+        {"if": {"properties": {"type": {"const": "loft"}}}, "then": {"$ref": "#/$defs/f_loft"}},
+        {"if": {"properties": {"type": {"const": "sweep"}}}, "then": {"$ref": "#/$defs/f_sweep"}},
+        {"if": {"properties": {"type": {"const": "draft"}}}, "then": {"$ref": "#/$defs/f_draft"}},
+        {"if": {"properties": {"type": {"const": "rib"}}}, "then": {"$ref": "#/$defs/f_rib"}},
+        {"if": {"properties": {"type": {"const": "hole"}}}, "then": {"$ref": "#/$defs/f_hole"}},
+        {"if": {"properties": {"type": {"const": "pattern_rectangular"}}}, "then": {"$ref": "#/$defs/f_pattern_rectangular"}},
+        {"if": {"properties": {"type": {"const": "pattern_circular"}}}, "then": {"$ref": "#/$defs/f_pattern_circular"}},
+        {"if": {"properties": {"type": {"const": "mirror"}}}, "then": {"$ref": "#/$defs/f_mirror"}},
+        {"if": {"properties": {"type": {"const": "fillet"}}}, "then": {"$ref": "#/$defs/f_fillet"}},
+        {"if": {"properties": {"type": {"const": "chamfer"}}}, "then": {"$ref": "#/$defs/f_chamfer"}}
+      ]
+    },
+    "f_loft": {
+      "description": "Kesit sketch'leri arasında loft. 1.2: iki kesit (düz yüzeyli). 1.3: 2–40 kesit, paralel düzlemlerde ve normal boyunca sıralı; ilk ve son kesit tek bir nokta (point) olabilir, ends ile uç koşulu: sharp (sivri) ya da tangent (yuvarlak).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "sections", "operation"],
+      "properties": {
+        "id": true, "type": true, "description": {"type": "string"},
+        "sections": {"type": "array", "minItems": 2, "maxItems": 40, "items": {"$ref": "#/$defs/name"}},
+        "operation": {"$ref": "#/$defs/operation"},
+        "ends": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"start": {"enum": ["sharp", "tangent"]}, "end": {"enum": ["sharp", "tangent"]}}
+        }
+      }
+    },
+    "f_sweep": {
+      "description": "1.6: kapalı profil sketch'i, açık profile yolu (path; line / arc / tangent_arc) boyunca süpürülür; profil yola dik kalır. Profil sketch'i yolun başlangıç noktasından geçer ve oradaki teğete diktir. Profil merkezi yolun üzerindeyse hacim = profil alanı × yol uzunluğu.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "profile", "path", "operation"],
+      "properties": {
+        "id": true, "type": true, "description": {"type": "string"},
+        "profile": {"$ref": "#/$defs/name"},
+        "path": {"$ref": "#/$defs/name"},
+        "operation": {"$ref": "#/$defs/operation"}
+      }
+    },
+    "f_draft": {
+      "description": "1.6: kalıp eğimi. faces: her point noktasını içeren, dış normali normal olan düzlem yüz. neutral: çekme (nötr) düzlemi, origin ya da offset düzlem. pull: çekme yönü, nötr düzlemin normali ya da tersi. Pozitif angle: yüzlerin dış normali pull yönüne eğilir (dış duvarlar pull yönünde ilerledikçe daralır, delik duvarları genişler).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "faces", "neutral", "pull", "angle"],
+      "properties": {
+        "id": true, "type": true, "description": {"type": "string"},
+        "faces": {"type": "array", "minItems": 1,
+                  "items": {"type": "object", "additionalProperties": false, "required": ["point", "normal"],
+                            "properties": {"point": {"$ref": "#/$defs/point3"}, "normal": {"$ref": "#/$defs/signed_axis"}}}},
+        "neutral": {"$ref": "#/$defs/plane"},
+        "pull": {"$ref": "#/$defs/signed_axis"},
+        "angle": {"$ref": "#/$defs/expr"}
+      }
+    },
+    "f_rib": {
+      "description": "1.6: nervür. sketch: tek açık profile (çoğunlukla tek çizgi) origin ya da offset düzlemde; çizgi gövdeye kadar uzar, thickness sketch düzlemine simetrik (direction in_plane).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "sketch", "thickness"],
+      "properties": {
+        "id": true, "type": true, "description": {"type": "string"},
+        "sketch": {"$ref": "#/$defs/name"},
+        "thickness": {"$ref": "#/$defs/expr"},
+        "direction": {"enum": ["in_plane"], "description": "in_plane: kalınlık sketch düzlemine simetrik (şimdilik tek seçenek)."}
+      }
+    },
+    "f_shell": {
+      "description": "1.3: Gövdeyi içe doğru thickness kalınlığında kapalı kabuk yapar (yüz kaldırılmaz). method: offset (varsayılan; CAD'in kabuk komutu) ya da inner_loft (gövde kesitli bir loft ise: her kesitin eğrisi aynı düzlemde, uç kesitler t kadar içeride, t kadar içe ötelenir ve bu iç loft gövdeden kesilir; kalınlık kesit düzleminde ölçülür).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "thickness"],
+      "properties": {
+        "id": true, "type": true, "description": {"type": "string"},
+        "thickness": {"$ref": "#/$defs/expr"},
+        "method": {"enum": ["offset", "inner_loft"]},
+        "remove_faces": {
+          "description": "1.4: Kaldırılacak (açık kalacak) düzlem yüzler: her biri point noktasını içeren, dış normali normal olan tek yüz. Yalnızca method offset ile.",
+          "type": "array", "minItems": 1,
+          "items": {"type": "object", "additionalProperties": false, "required": ["point", "normal"],
+                    "properties": {"point": {"$ref": "#/$defs/point3"}, "normal": {"$ref": "#/$defs/signed_axis"}}}
+        }
+      }
+    },
+    "f_sketch": {
+      "description": "Bir sketch = bir tasarım amacı. Builder tam tanımlı kurar.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "plane", "entities"],
+      "properties": {
+        "id": true, "type": true, "description": {"type": "string"},
+        "plane": {"$ref": "#/$defs/plane"},
+        "entities": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/entity"}}
+      }
+    },
+    "f_extrude": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "sketch", "operation", "extent"],
+      "properties": {
+        "id": true, "type": true, "description": {"type": "string"},
+        "sketch": {"$ref": "#/$defs/name"},
+        "operation": {"$ref": "#/$defs/operation"},
+        "thin": {"description": "1.5: ince cidar. thickness = et kalınlığı. Kapalı profil (tek öğe): side inside | outside | mid (profilin içine / dışına / ortalı). Açık profil (profile + closed false): side left | right | mid = (u, v) düzleminde profilin ilerleme yönüne göre sol / sağ / ortalı. Köşeler keskin (miter). Sketch tek öğeli olmalı; cut ile kullanılmaz.", "type": "object", "additionalProperties": false, "required": ["thickness", "side"], "properties": {"thickness": {"$ref": "#/$defs/expr"}, "side": {"enum": ["inside", "outside", "mid", "left", "right"]}}},
+        "taper_angle": {"$ref": "#/$defs/expr", "description": "1.6: eğimli extrude (derece). Pozitif = profil extrude boyunca BÜYÜR (her kenar d·tan(a) dışa), negatif küçülür. Yalnızca distance / symmetric; thin ile olmaz."},
+        "extent": {
+          "description": "distance: tek yön; symmetric: toplam distance iki yöne eşit; through_all: yalnızca cut için; to_face (1.4): face.point'i içeren yüze kadar; yön, noktanın sketch düzleminin hangi tarafında olduğundan çıkar (direction verilmez).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": {"enum": ["distance", "symmetric", "through_all", "to_face", "two_sides"]},
+            "distance": {"$ref": "#/$defs/expr"},
+            "distance2": {"$ref": "#/$defs/expr", "description": "1.6 two_sides: sketch normalinin TERSİ yönündeki uzunluk (distance normal yönünde)."},
+            "direction": {"$ref": "#/$defs/direction"},
+            "face": {
+              "description": "1.4 to_face: extrude, point noktasını içeren yüze (düzlem ya da eğri) kadar gider.",
+              "type": "object", "additionalProperties": false, "required": ["point"],
+              "properties": {"point": {"$ref": "#/$defs/point3"}}
+            }
+          },
+          "allOf": [
+            {"if": {"properties": {"type": {"enum": ["distance", "symmetric", "two_sides"]}}}, "then": {"required": ["distance"]}},
+            {"if": {"properties": {"type": {"const": "two_sides"}}}, "then": {"required": ["distance2"], "not": {"required": ["direction"]}}, "else": {"not": {"required": ["distance2"]}}},
+            {"if": {"properties": {"type": {"const": "through_all"}}}, "then": {"not": {"required": ["distance"]}}},
+            {"if": {"properties": {"type": {"const": "symmetric"}}}, "then": {"not": {"required": ["direction"]}}},
+            {"if": {"properties": {"type": {"const": "to_face"}}}, "then": {"required": ["face"], "not": {"anyOf": [{"required": ["distance"]}, {"required": ["direction"]}]}},
+             "else": {"not": {"required": ["face"]}}}
+          ]
+        }
+      },
+      "if": {"required": ["extent"], "properties": {"extent": {"required": ["type"], "properties": {"type": {"const": "through_all"}}}}},
+      "then": {"properties": {"operation": {"const": "cut"}}}
+    },
+    "f_revolve": {
+      "description": "Sketch bir origin düzleminde olmalı, eksen o düzlemde olmalı ve profil eksenin tek tarafında kalmalı. angle verilmezse tam tur.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "sketch", "axis", "operation"],
+      "properties": {
+        "id": true, "type": true, "description": {"type": "string"},
+        "sketch": {"$ref": "#/$defs/name"},
+        "axis": {"$ref": "#/$defs/axis"},
+        "angle": {"$ref": "#/$defs/expr"},
+        "operation": {"$ref": "#/$defs/operation"},
+        "thin": {"description": "1.5: ince cidar. thickness = et kalınlığı. Kapalı profil (tek öğe): side inside | outside | mid (profilin içine / dışına / ortalı). Açık profil (profile + closed false): side left | right | mid = (u, v) düzleminde profilin ilerleme yönüne göre sol / sağ / ortalı. Köşeler keskin (miter). Sketch tek öğeli olmalı; cut ile kullanılmaz.", "type": "object", "additionalProperties": false, "required": ["thickness", "side"], "properties": {"thickness": {"$ref": "#/$defs/expr"}, "side": {"enum": ["inside", "outside", "mid", "left", "right"]}}}
+      }
+    },
+    "f_hole": {
+      "description": "Delik(ler): plane üzerindeki positions noktalarından, direction yönünde. Tercih: CAD'in delik sihirbazı.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "plane", "positions", "diameter", "depth", "direction"],
+      "properties": {
+        "id": true, "type": true, "description": {"type": "string"},
+        "plane": {"$ref": "#/$defs/plane"},
+        "positions": {
+          "description": "İfade listesi ya da 1.1: fixed_geometry.points içindeki bir nokta listesinin adı.",
+          "oneOf": [
+            {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/point2"}},
+            {"type": "object", "additionalProperties": false, "required": ["fixed_points"], "properties": {"fixed_points": {"$ref": "#/$defs/name"}}}
+          ]
+        },
+        "diameter": {"$ref": "#/$defs/expr"},
+        "countersink": {
+          "description": "Havşa (1.1): deliğin başladığı yüzde (plane) açılır. diameter = yüzdeki büyük çap, angle = koni tepe açısı (ör. 90).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["diameter", "angle"],
+          "properties": {"diameter": {"$ref": "#/$defs/expr"}, "angle": {"$ref": "#/$defs/expr"}}
+        },
+        "counterbore": {
+          "description": "1.5 kademeli delik: deliğin başladığı yüzde diameter çapında, depth derinliğinde silindirik yuva. Havşa ile birlikte olmaz.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["diameter", "depth"],
+          "properties": {"diameter": {"$ref": "#/$defs/expr"}, "depth": {"$ref": "#/$defs/expr"}}
+        },
+        "direction": {"$ref": "#/$defs/direction"},
+        "depth": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "description": "blind: depth = deliğin başladığı yüzden silindirin sonuna (kademe dahil, uç konisi hariç). 1.5 tip_angle: uç konisinin tepe açısı (varsayılan 118; 180 = düz dip).",
+          "properties": {"type": {"enum": ["through_all", "blind"]}, "depth": {"$ref": "#/$defs/expr"}, "tip_angle": {"$ref": "#/$defs/expr"}},
+          "allOf": [
+            {"if": {"properties": {"type": {"const": "blind"}}}, "then": {"required": ["depth"]}},
+            {"if": {"properties": {"type": {"const": "through_all"}}}, "then": {"not": {"anyOf": [{"required": ["depth"]}, {"required": ["tip_angle"]}]}}}
+          ]
+        },
+        "standard": {
+          "description": "Bilgi amaçlı; ölçünün kaynağı diameter'dır.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["designation", "fit"],
+          "properties": {
+            "designation": {"type": "string", "description": "Örn. M8"},
+            "fit": {"enum": ["clearance_close", "clearance_normal", "clearance_loose", "tapped"]}
+          }
+        }
+      }
+    },
+    "f_pattern_rectangular": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "features", "dir1"],
+      "properties": {
+        "id": true, "type": true, "description": {"type": "string"},
+        "features": {"$ref": "#/$defs/feature_refs"},
+        "dir1": {"$ref": "#/$defs/pattern_dir"},
+        "dir2": {"$ref": "#/$defs/pattern_dir"}
+      }
+    },
+    "f_pattern_circular": {
+      "description": "Origin ekseni etrafında; angle verilmezse tam tur eşit aralık.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "features", "axis", "count"],
+      "properties": {
+        "id": true, "type": true, "description": {"type": "string"},
+        "features": {"$ref": "#/$defs/feature_refs"},
+        "axis": {"$ref": "#/$defs/axis"},
+        "count": {"$ref": "#/$defs/expr"},
+        "angle": {"$ref": "#/$defs/expr"}
+      }
+    },
+    "f_mirror": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "features", "plane"],
+      "properties": {
+        "id": true, "type": true, "description": {"type": "string"},
+        "features": {"$ref": "#/$defs/feature_refs"},
+        "plane": {"$ref": "#/$defs/origin_plane"}
+      }
+    },
+    "f_fillet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "edges", "radius"],
+      "properties": {
+        "id": true, "type": true, "description": {"type": "string"},
+        "edges": {"$ref": "#/$defs/edges"},
+        "radius": {"$ref": "#/$defs/expr"}
+      }
+    },
+    "f_chamfer": {
+      "description": "Eşit mesafeli pah (45°).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "edges", "distance"],
+      "properties": {
+        "id": true, "type": true, "description": {"type": "string"},
+        "edges": {"$ref": "#/$defs/edges"},
+        "distance": {"$ref": "#/$defs/expr"}
+      }
+    },
+    "checks": {
+      "description": "İsteğe bağlı beklenen değerler (verifier için). Burada çıplak sayı serbesttir.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mass": {"$ref": "#/$defs/expr", "description": "1.5: beklenen kütle (gram), ör. çizimde yazan değer."},
+        "mass_tol_rel": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.1, "description": "1.5: kütle toleransı (bağıl, varsayılan 0.005)."},
+        "bbox_min": {"$ref": "#/$defs/point3"},
+        "bbox_max": {"$ref": "#/$defs/point3"},
+        "volume": {"$ref": "#/$defs/expr"},
+        "holes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["axis", "point", "diameter"],
+            "properties": {"axis": {"$ref": "#/$defs/axis"}, "point": {"$ref": "#/$defs/point3"}, "diameter": {"$ref": "#/$defs/expr"}}
+          }
+        }
+      }
+    }
+  }
+}

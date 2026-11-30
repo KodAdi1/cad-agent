@@ -1,0 +1,734 @@
+{
+ "spec": "tests/reference_parts/l_braket/spec.json",
+ "expected": "tests/reference_parts/l_braket/expected.json",
+ "edit": "Kalinlik=10",
+ "result": {
+  "cad": {
+   "name": "Fusion",
+   "version": "2706.1.17"
+  },
+  "part": "L_Braket",
+  "build": {
+   "ok": true,
+   "steps": [
+    {
+     "step": "document",
+     "documents_open": 7
+    },
+    {
+     "step": "parameters",
+     "count": 9
+    },
+    {
+     "step": "L_Profil_Sketch",
+     "sketch": "L_Profil_Sketch",
+     "plane": {
+      "kind": "origin",
+      "frame": "XY",
+      "offset_mm": 0.0,
+      "spec_normal": [
+       0,
+       0,
+       1
+      ],
+      "entity": "XY"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 1,
+     "dimensions": 4,
+     "alignments": 2,
+     "hv_constraints": 6,
+     "midpoints": 0
+    },
+    {
+     "step": "L_Govde",
+     "name": "L_Govde",
+     "bodies": 1
+    },
+    {
+     "step": "Yatay_Delik",
+     "name": "Yatay_Delik",
+     "bodies": 1,
+     "sketch": "Yatay_Delik_Sketch",
+     "plane": {
+      "kind": "face",
+      "frame": "XZ",
+      "offset_mm": 8.0,
+      "spec_normal": [
+       0,
+       1,
+       0
+      ],
+      "entity": "adsk::fusion::BRepFace"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 0,
+     "dimensions": 2,
+     "alignments": 0,
+     "hv_constraints": 0,
+     "midpoints": 0,
+     "face_method": "contains_point"
+    },
+    {
+     "step": "Dikey_Delik",
+     "name": "Dikey_Delik",
+     "bodies": 1,
+     "sketch": "Dikey_Delik_Sketch",
+     "plane": {
+      "kind": "origin",
+      "frame": "YZ",
+      "offset_mm": 0.0,
+      "spec_normal": [
+       1,
+       0,
+       0
+      ],
+      "entity": "YZ"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 0,
+     "dimensions": 2,
+     "alignments": 0,
+     "hv_constraints": 0,
+     "midpoints": 0
+    },
+    {
+     "step": "Delik_Ayna",
+     "name": "Delik_Ayna",
+     "bodies": 1
+    },
+    {
+     "step": "Ic_Kose_Yuvarlatma",
+     "name": "Ic_Kose_Yuvarlatma",
+     "bodies": 1,
+     "edges": [
+      {
+       "point_mm": [
+        8.0,
+        8.0,
+        0.0
+       ],
+       "curve": "Line3D",
+       "length_mm": 40.0
+      }
+     ]
+    },
+    {
+     "step": "final_compute",
+     "timeline": [
+      "L_Profil_Sketch",
+      "L_Govde",
+      "Yatay_Delik_Sketch",
+      "Yatay_Delik",
+      "Dikey_Delik_Sketch",
+      "Dikey_Delik",
+      "Delik_Ayna",
+      "Ic_Kose_Yuvarlatma"
+     ]
+    }
+   ],
+   "last_ok": "final_compute"
+  },
+  "measured": {
+   "bodies": 1,
+   "timeline_healthy": true,
+   "volume_mm3": 31682.562968,
+   "bbox": {
+    "min": [
+     0.0,
+     0.0,
+     -20.0
+    ],
+    "max": [
+     60.0,
+     50.0,
+     20.0
+    ]
+   },
+   "cylinders": [
+    {
+     "axis": "Z",
+     "axis_vector": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "at": {
+      "x": 12.0,
+      "y": 12.0
+     },
+     "diameter": 8.0,
+     "concave": true,
+     "coverage": 0.25,
+     "length_mm": 40.0,
+     "faces": 1
+    },
+    {
+     "axis": "X",
+     "axis_vector": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": {
+      "y": 29.0,
+      "z": -10.0
+     },
+     "diameter": 6.6,
+     "concave": true,
+     "coverage": 1.0,
+     "length_mm": 8.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": 34.0,
+      "z": -10.0
+     },
+     "diameter": 6.6,
+     "concave": true,
+     "coverage": 1.0,
+     "length_mm": 8.0,
+     "faces": 1
+    },
+    {
+     "axis": "X",
+     "axis_vector": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": {
+      "y": 29.0,
+      "z": 10.0
+     },
+     "diameter": 6.6,
+     "concave": true,
+     "coverage": 1.0,
+     "length_mm": 8.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": 34.0,
+      "z": 10.0
+     },
+     "diameter": 6.6,
+     "concave": true,
+     "coverage": 1.0,
+     "length_mm": 8.0,
+     "faces": 1
+    }
+   ]
+  },
+  "edit": {
+   "variable": "Kalinlik",
+   "expression": "10 mm",
+   "restored_expression": "8 mm",
+   "edited": {
+    "bodies": 1,
+    "timeline_healthy": true,
+    "volume_mm3": 38768.867416,
+    "bbox": {
+     "min": [
+      0.0,
+      0.0,
+      -20.0
+     ],
+     "max": [
+      60.0,
+      50.0,
+      20.0
+     ]
+    },
+    "cylinders": [
+     {
+      "axis": "Z",
+      "axis_vector": [
+       -0.0,
+       0.0,
+       1.0
+      ],
+      "at": {
+       "x": 14.0,
+       "y": 14.0
+      },
+      "diameter": 8.0,
+      "concave": true,
+      "coverage": 0.25,
+      "length_mm": 40.0,
+      "faces": 1
+     },
+     {
+      "axis": "X",
+      "axis_vector": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "at": {
+       "y": 30.0,
+       "z": -10.0
+      },
+      "diameter": 6.6,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 35.0,
+       "z": -10.0
+      },
+      "diameter": 6.6,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "X",
+      "axis_vector": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "at": {
+       "y": 30.0,
+       "z": 10.0
+      },
+      "diameter": 6.6,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 35.0,
+       "z": 10.0
+      },
+      "diameter": 6.6,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 10.0,
+      "faces": 1
+     }
+    ]
+   },
+   "restored": {
+    "bodies": 1,
+    "timeline_healthy": true,
+    "volume_mm3": 31682.562968,
+    "bbox": {
+     "min": [
+      0.0,
+      0.0,
+      -20.0
+     ],
+     "max": [
+      60.0,
+      50.0,
+      20.0
+     ]
+    },
+    "cylinders": [
+     {
+      "axis": "Z",
+      "axis_vector": [
+       -0.0,
+       0.0,
+       1.0
+      ],
+      "at": {
+       "x": 12.0,
+       "y": 12.0
+      },
+      "diameter": 8.0,
+      "concave": true,
+      "coverage": 0.25,
+      "length_mm": 40.0,
+      "faces": 1
+     },
+     {
+      "axis": "X",
+      "axis_vector": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "at": {
+       "y": 29.0,
+       "z": -10.0
+      },
+      "diameter": 6.6,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 8.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 34.0,
+       "z": -10.0
+      },
+      "diameter": 6.6,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 8.0,
+      "faces": 1
+     },
+     {
+      "axis": "X",
+      "axis_vector": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "at": {
+       "y": 29.0,
+       "z": 10.0
+      },
+      "diameter": 6.6,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 8.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 34.0,
+       "z": 10.0
+      },
+      "diameter": 6.6,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 8.0,
+      "faces": 1
+     }
+    ]
+   },
+   "value": 10
+  },
+  "parameters": [
+   {
+    "name": "Yatay_Kol",
+    "expression": "60 mm",
+    "unit": "mm",
+    "value": 60.0,
+    "spec_value": 60.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Dikey_Kol",
+    "expression": "50 mm",
+    "unit": "mm",
+    "value": 50.0,
+    "spec_value": 50.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Kalinlik",
+    "expression": "8 mm",
+    "unit": "mm",
+    "value": 8.0,
+    "spec_value": 8.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Genislik",
+    "expression": "40 mm",
+    "unit": "mm",
+    "value": 40.0,
+    "spec_value": 40.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Delik_Cap",
+    "expression": "6.6 mm",
+    "unit": "mm",
+    "value": 6.6,
+    "spec_value": 6.6,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Delik_Z",
+    "expression": "10 mm",
+    "unit": "mm",
+    "value": 10.0,
+    "spec_value": 10.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Ic_Radius",
+    "expression": "4 mm",
+    "unit": "mm",
+    "value": 4.0,
+    "spec_value": 4.0,
+    "ok": true,
+    "source": "VARSAYIM"
+   },
+   {
+    "name": "Yatay_Delik_X",
+    "expression": "( Kalinlik + Yatay_Kol ) / 2",
+    "unit": "mm",
+    "value": 34.0,
+    "spec_value": 34.0,
+    "ok": true,
+    "source": "turetildi"
+   },
+   {
+    "name": "Dikey_Delik_Y",
+    "expression": "( Kalinlik + Dikey_Kol ) / 2",
+    "unit": "mm",
+    "value": 29.0,
+    "spec_value": 29.0,
+    "ok": true,
+    "source": "turetildi"
+   }
+  ],
+  "model_parameters": [
+   {
+    "name": "d10",
+    "expression": "Yatay_Kol",
+    "role": "Linear Dimension-2",
+    "value": 6.0,
+    "created_by": "L_Profil_Sketch"
+   },
+   {
+    "name": "d11",
+    "expression": "Kalinlik",
+    "role": "Linear Dimension-3",
+    "value": 0.8,
+    "created_by": "L_Profil_Sketch"
+   },
+   {
+    "name": "d12",
+    "expression": "Kalinlik",
+    "role": "Linear Dimension-4",
+    "value": 0.8,
+    "created_by": "L_Profil_Sketch"
+   },
+   {
+    "name": "d13",
+    "expression": "Dikey_Kol",
+    "role": "Linear Dimension-5",
+    "value": 5.0,
+    "created_by": "L_Profil_Sketch"
+   },
+   {
+    "name": "d14",
+    "expression": "Genislik",
+    "role": "AlongDistance",
+    "value": 4.0,
+    "created_by": "L_Govde"
+   },
+   {
+    "name": "d15",
+    "expression": "0.0 deg",
+    "role": "TaperAngle",
+    "value": 0.0,
+    "created_by": "L_Govde"
+   },
+   {
+    "name": "d16",
+    "expression": "Yatay_Delik_X",
+    "role": "Linear Dimension-2",
+    "value": 3.4,
+    "created_by": "Yatay_Delik_Sketch"
+   },
+   {
+    "name": "d17",
+    "expression": "Delik_Z",
+    "role": "Linear Dimension-3",
+    "value": 1.0,
+    "created_by": "Yatay_Delik_Sketch"
+   },
+   {
+    "name": "d18",
+    "expression": "Delik_Cap",
+    "role": "HoleDiameter",
+    "value": 0.66,
+    "created_by": "Yatay_Delik"
+   },
+   {
+    "name": "d19",
+    "expression": "118.0 deg",
+    "role": "TipAngle",
+    "value": 2.059488517353309,
+    "created_by": "Yatay_Delik"
+   },
+   {
+    "name": "d20",
+    "expression": "Delik_Z",
+    "role": "Linear Dimension-2",
+    "value": 1.0,
+    "created_by": "Dikey_Delik_Sketch"
+   },
+   {
+    "name": "d21",
+    "expression": "Dikey_Delik_Y",
+    "role": "Linear Dimension-3",
+    "value": 2.9,
+    "created_by": "Dikey_Delik_Sketch"
+   },
+   {
+    "name": "d22",
+    "expression": "Delik_Cap",
+    "role": "HoleDiameter",
+    "value": 0.66,
+    "created_by": "Dikey_Delik"
+   },
+   {
+    "name": "d23",
+    "expression": "118.0 deg",
+    "role": "TipAngle",
+    "value": 2.059488517353309,
+    "created_by": "Dikey_Delik"
+   },
+   {
+    "name": "d26",
+    "expression": "1",
+    "role": "TangencyWeight",
+    "value": 1.0,
+    "created_by": "Ic_Kose_Yuvarlatma"
+   },
+   {
+    "name": "d27",
+    "expression": "Ic_Radius",
+    "role": "Radius",
+    "value": 0.4,
+    "created_by": "Ic_Kose_Yuvarlatma"
+   }
+  ],
+  "unbound_parameters": [],
+  "cad_defaults": [
+   {
+    "name": "d19",
+    "expression": "118.0 deg",
+    "role": "TipAngle",
+    "value": 2.059488517353309,
+    "created_by": "Yatay_Delik"
+   },
+   {
+    "name": "d23",
+    "expression": "118.0 deg",
+    "role": "TipAngle",
+    "value": 2.059488517353309,
+    "created_by": "Dikey_Delik"
+   },
+   {
+    "name": "d26",
+    "expression": "1",
+    "role": "TangencyWeight",
+    "value": 1.0,
+    "created_by": "Ic_Kose_Yuvarlatma"
+   }
+  ],
+  "timeline": [
+   {
+    "name": "L_Profil_Sketch",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "L_Govde",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Yatay_Delik_Sketch",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Yatay_Delik",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Dikey_Delik_Sketch",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Dikey_Delik",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Delik_Ayna",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Ic_Kose_Yuvarlatma",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   }
+  ],
+  "sketches_fully_constrained": {
+   "L_Profil_Sketch": true,
+   "Yatay_Delik_Sketch": true,
+   "Dikey_Delik_Sketch": true
+  }
+ }
+}

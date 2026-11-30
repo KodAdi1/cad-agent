@@ -1,0 +1,72 @@
+{
+  "assembly_version": "1.1",
+  "assembly": {
+    "name": "Podracer_Govde_Mate",
+    "description": "Source PodRacer 5\" gövdesi mate'lerle (1.0 kaydı outputs/podracer_govde/montaj.json, STEP ile doğrulandı): üst plaka sabit; her kolun üst yüzü üst plakanın alt yüzüne değer, iç ucundaki iki Ø2 delik üst plakanın iki Ø4 deliğiyle eş eksenli; alt plakanın üst yüzü 1. kolun alt yüzüne değer, iki Ø2 deliği o kolun delikleriyle eş eksenli. Çözücü 1.0'ın konumlarını birebir vermeli. Pod, vida ve ara parça yok."
+  },
+  "inputs": ["inputs/source_podracer/girdi/olculer.md", "inputs/source_podracer/photos/Source_PodRacer_v1.0_rendered.png"],
+  "parts": [
+    {"id": "Ust_Plaka", "build_log": {"fusion": "outputs/podracer_ust_plaka/build_log.json", "solidworks": "outputs/podracer_ust_plaka/build_log_v2.json"}},
+    {"id": "Alt_Plaka", "build_log": {"fusion": "outputs/podracer_alt_plaka/build_log_v2.json", "solidworks": "outputs/podracer_alt_plaka/build_log_v3.json"}, "note": "havşalı sürüm (8 adet Ø4 90°, alt yüz)"},
+    {"id": "Kol", "build_log": {"fusion": "outputs/podracer_kol_5inc/build_log.json", "solidworks": "outputs/podracer_kol_5inc/build_log_v2.json"}}
+  ],
+  "components": [
+    {"id": "Ust", "part": "Ust_Plaka", "fixed": true},
+    {"id": "Kol_1", "part": "Kol"},
+    {"id": "Kol_2", "part": "Kol"},
+    {"id": "Kol_3", "part": "Kol"},
+    {"id": "Kol_4", "part": "Kol"},
+    {"id": "Alt", "part": "Alt_Plaka"}
+  ],
+  "mates": [
+    {"type": "coincident",
+     "a": {"component": "Ust", "face": {"point": [-14.242641, 0, 14.242641], "normal": "-Y"}},
+     "b": {"component": "Kol_1", "face": {"point": [27.842765, 5, -27.842765], "normal": "+Y"}}},
+    {"type": "concentric",
+     "a": {"component": "Ust", "cylinder": {"point": [-18.485281, 0, 18.485281], "axis": "Y", "diameter": 4}},
+     "b": {"component": "Kol_1", "cylinder": {"point": [23.600124, 0, -23.600124], "axis": "Y", "diameter": 2}}},
+    {"type": "concentric",
+     "a": {"component": "Ust", "cylinder": {"point": [-10, 0, 10], "axis": "Y", "diameter": 4}},
+     "b": {"component": "Kol_1", "cylinder": {"point": [32.085405, 0, -32.085405], "axis": "Y", "diameter": 2}}},
+
+    {"type": "coincident",
+     "a": {"component": "Ust", "face": {"point": [14.242641, 0, 14.242641], "normal": "-Y"}},
+     "b": {"component": "Kol_2", "face": {"point": [27.842765, 5, -27.842765], "normal": "+Y"}}},
+    {"type": "concentric",
+     "a": {"component": "Ust", "cylinder": {"point": [18.485281, 0, 18.485281], "axis": "Y", "diameter": 4}},
+     "b": {"component": "Kol_2", "cylinder": {"point": [23.600124, 0, -23.600124], "axis": "Y", "diameter": 2}}},
+    {"type": "concentric",
+     "a": {"component": "Ust", "cylinder": {"point": [10, 0, 10], "axis": "Y", "diameter": 4}},
+     "b": {"component": "Kol_2", "cylinder": {"point": [32.085405, 0, -32.085405], "axis": "Y", "diameter": 2}}},
+
+    {"type": "coincident",
+     "a": {"component": "Ust", "face": {"point": [14.242641, 0, -14.242641], "normal": "-Y"}},
+     "b": {"component": "Kol_3", "face": {"point": [27.842765, 5, -27.842765], "normal": "+Y"}}},
+    {"type": "concentric",
+     "a": {"component": "Ust", "cylinder": {"point": [18.485281, 0, -18.485281], "axis": "Y", "diameter": 4}},
+     "b": {"component": "Kol_3", "cylinder": {"point": [23.600124, 0, -23.600124], "axis": "Y", "diameter": 2}}},
+    {"type": "concentric",
+     "a": {"component": "Ust", "cylinder": {"point": [10, 0, -10], "axis": "Y", "diameter": 4}},
+     "b": {"component": "Kol_3", "cylinder": {"point": [32.085405, 0, -32.085405], "axis": "Y", "diameter": 2}}},
+
+    {"type": "coincident",
+     "a": {"component": "Ust", "face": {"point": [-14.242641, 0, -14.242641], "normal": "-Y"}},
+     "b": {"component": "Kol_4", "face": {"point": [27.842765, 5, -27.842765], "normal": "+Y"}}},
+    {"type": "concentric",
+     "a": {"component": "Ust", "cylinder": {"point": [-18.485281, 0, -18.485281], "axis": "Y", "diameter": 4}},
+     "b": {"component": "Kol_4", "cylinder": {"point": [23.600124, 0, -23.600124], "axis": "Y", "diameter": 2}}},
+    {"type": "concentric",
+     "a": {"component": "Ust", "cylinder": {"point": [-10, 0, -10], "axis": "Y", "diameter": 4}},
+     "b": {"component": "Kol_4", "cylinder": {"point": [32.085405, 0, -32.085405], "axis": "Y", "diameter": 2}}},
+
+    {"type": "coincident",
+     "a": {"component": "Kol_1", "face": {"point": [27.842765, 0, -27.842765], "normal": "-Y"}},
+     "b": {"component": "Alt", "face": {"point": [-14.242641, 1.5, 14.242641], "normal": "+Y"}}},
+    {"type": "concentric",
+     "a": {"component": "Kol_1", "cylinder": {"point": [23.600124, 0, -23.600124], "axis": "Y", "diameter": 2}},
+     "b": {"component": "Alt", "cylinder": {"point": [-18.485281, 0, 18.485281], "axis": "Y", "diameter": 2}}},
+    {"type": "concentric",
+     "a": {"component": "Kol_1", "cylinder": {"point": [32.085405, 0, -32.085405], "axis": "Y", "diameter": 2}},
+     "b": {"component": "Alt", "cylinder": {"point": [-10, 0, 10], "axis": "Y", "diameter": 2}}}
+  ]
+}

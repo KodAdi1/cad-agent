@@ -1,0 +1,141 @@
+{
+  "spec_version": "1.6",
+  "part": {
+    "name": "Nervurlu_Kose",
+    "description": "1.6 referansı: L köşe (plaka + duvar), ortada üçgen nervür (rib)."
+  },
+  "variables": [
+    {
+      "name": "Plaka_En",
+      "value": 100,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Plaka_Boy",
+      "value": 60,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Plaka_Kalinlik",
+      "value": 10,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Duvar_Kalinlik",
+      "value": 10,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Duvar_Yukseklik",
+      "value": 60,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Nervur_Boy",
+      "value": 30,
+      "unit": "mm",
+      "source": "verildi"
+    },
+    {
+      "name": "Nervur_Kalinlik",
+      "value": 4,
+      "unit": "mm",
+      "source": "verildi"
+    }
+  ],
+  "features": [
+    {
+      "id": "Plaka_Sketch",
+      "type": "sketch",
+      "plane": {
+        "ref": "XY"
+      },
+      "entities": [
+        {
+          "type": "rectangle_corner",
+          "corner": [
+            "0 - Plaka_En / 2",
+            "0"
+          ],
+          "width": "Plaka_En",
+          "height": "Plaka_Boy"
+        }
+      ]
+    },
+    {
+      "id": "Plaka",
+      "type": "extrude",
+      "sketch": "Plaka_Sketch",
+      "operation": "new_body",
+      "extent": {
+        "type": "distance",
+        "distance": "Plaka_Kalinlik",
+        "direction": "normal"
+      }
+    },
+    {
+      "id": "Duvar_Sketch",
+      "type": "sketch",
+      "plane": {
+        "ref": "XY"
+      },
+      "entities": [
+        {
+          "type": "rectangle_corner",
+          "corner": [
+            "0 - Plaka_En / 2",
+            "0"
+          ],
+          "width": "Plaka_En",
+          "height": "Duvar_Kalinlik"
+        }
+      ]
+    },
+    {
+      "id": "Duvar",
+      "type": "extrude",
+      "sketch": "Duvar_Sketch",
+      "operation": "join",
+      "extent": {
+        "type": "distance",
+        "distance": "Duvar_Yukseklik",
+        "direction": "normal"
+      }
+    },
+    {
+      "id": "Nervur_Sketch",
+      "type": "sketch",
+      "plane": {
+        "ref": "YZ"
+      },
+      "entities": [
+        {
+          "type": "profile",
+          "closed": false,
+          "start": [
+            "0 - (Plaka_Kalinlik + Nervur_Boy)",
+            "Duvar_Kalinlik"
+          ],
+          "segments": [
+            [
+              "line",
+              "0 - Plaka_Kalinlik",
+              "Duvar_Kalinlik + Nervur_Boy"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Nervur",
+      "type": "rib",
+      "sketch": "Nervur_Sketch",
+      "thickness": "Nervur_Kalinlik"
+    }
+  ]
+}

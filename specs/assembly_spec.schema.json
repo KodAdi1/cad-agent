@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cad-agent/assembly_spec",
+  "title": "assembly_spec — 1.1 mate'lerle konumlanan bileşenler (1.0: dünya koordinatında yerleşimler, eski kayıtlar)",
+  "description": "Kurulmuş ve doğrulanmış parçalar (build_log). 1.1: ilk bileşen sabit, diğerleri parça koordinatındaki yüz ve silindir referansları arasındaki mate'lerle konumlanır. 1.0: önce rotate (dünya eksenleri, orijin etrafında, sırayla), sonra translate. Uzunluk mm, açı derece. Ayrıntı: docs/assembly-spec.md.",
+  "type": "object",
+  "if": {"properties": {"assembly_version": {"const": "1.1"}}, "required": ["assembly_version"]},
+  "then": {"$ref": "#/$defs/v1_1"},
+  "else": {"$ref": "#/$defs/v1_0"},
+  "$defs": {
+    "name": {
+      "description": "ASCII Kelime_Kelime biçiminde ad (Türkçe karakter ve boşluk yok), büyük harfle başlar.",
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*(_[A-Za-z0-9]+)*$"
+    },
+    "vec3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "direction": {
+      "description": "Eksen harfi (işaretli ya da işaretsiz) ya da vektör (parça koordinatında).",
+      "oneOf": [{"enum": ["+X", "-X", "+Y", "-Y", "+Z", "-Z", "X", "Y", "Z"]}, {"$ref": "#/$defs/vec3"}]
+    },
+    "assembly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {"$ref": "#/$defs/name"},
+        "description": {"type": "string"}
+      }
+    },
+    "rotate": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["axis", "deg"],
+        "properties": {"axis": {"enum": ["X", "Y", "Z"]}, "deg": {"type": "number"}}
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["about", "question"],
+        "properties": {"about": {"type": "string"}, "question": {"type": "string"}}
+      }
+    },
+    "face_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "face"],
+      "properties": {
+        "component": {"$ref": "#/$defs/name"},
+        "face": {
+          "description": "Düzlem yüz: üzerindeki bir nokta ve DIŞA bakan normali (parça koordinatı, mm).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["point", "normal"],
+          "properties": {"point": {"$ref": "#/$defs/vec3"}, "normal": {"$ref": "#/$defs/direction"}}
+        }
+      }
+    },
+    "cylinder_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "cylinder"],
+      "properties": {
+        "component": {"$ref": "#/$defs/name"},
+        "cylinder": {
+          "description": "Silindir yüz (delik ya da mil): eksen üzerindeki bir nokta, eksen yönü, çap (parça koordinatı, mm).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["point", "axis", "diameter"],
+          "properties": {
+            "point": {"$ref": "#/$defs/vec3"},
+            "axis": {"$ref": "#/$defs/direction"},
+            "diameter": {"type": "number", "exclusiveMinimum": 0}
+          }
+        }
+      }
+    },
+    "v1_1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assembly_version", "assembly", "parts", "components", "mates"],
+      "properties": {
+        "assembly_version": {"const": "1.1"},
+        "assembly": {"$ref": "#/$defs/assembly"},
+        "inputs": {"type": "array", "items": {"type": "string"}},
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "build_log"],
+            "properties": {
+              "id": {"$ref": "#/$defs/name"},
+              "build_log": {
+                "description": "CAD başına build_part.py --export çıktısı (proje içi yol); model dosyası (f3d / SLDPRT) ve ölçümler buradan okunur",
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": {
+                  "fusion": {"type": "string", "minLength": 1},
+                  "solidworks": {"type": "string", "minLength": 1}
+                }
+              },
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "components": {
+          "description": "İlki sabit (fixed: true; isteğe bağlı translate/rotate), diğerlerinin konumu mate'lerden gelir.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "part"],
+            "properties": {
+              "id": {"$ref": "#/$defs/name"},
+              "part": {"$ref": "#/$defs/name"},
+              "fixed": {"type": "boolean"},
+              "translate": {"$ref": "#/$defs/vec3"},
+              "rotate": {"$ref": "#/$defs/rotate"},
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "mates": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "a", "b"],
+                "properties": {
+                  "type": {"const": "coincident"},
+                  "a": {"$ref": "#/$defs/face_ref"},
+                  "b": {"$ref": "#/$defs/face_ref"},
+                  "align": {"description": "opposed (varsayılan): yüzler karşılıklı değer; aligned: aynı yöne bakar (hizalı)", "enum": ["opposed", "aligned"]},
+                  "offset": {"description": "b yüzünün a yüzüne uzaklığı, a'nın normali yönünde (mm); negatif: iç içe", "type": "number"},
+                  "note": {"type": "string"}
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "a", "b"],
+                "properties": {
+                  "type": {"const": "concentric"},
+                  "a": {"$ref": "#/$defs/cylinder_ref"},
+                  "b": {"$ref": "#/$defs/cylinder_ref"},
+                  "align": {"description": "eksen yönleri aynı (aligned) ya da ters (opposed); sonucu değiştiriyorsa zorunlu", "enum": ["aligned", "opposed"]},
+                  "note": {"type": "string"}
+                }
+              }
+            ]
+          }
+        },
+        "edit_test": {
+          "description": "Düzenlenebilirlik: parçanın değişkeni değişince bileşenler mate'leri izleyerek beklenen kadar kayar.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["part", "variable", "value", "expect_move"],
+          "properties": {
+            "part": {"$ref": "#/$defs/name"},
+            "variable": {"type": "string", "minLength": 1},
+            "value": {"type": "number"},
+            "expect_move": {"type": "object", "additionalProperties": {"$ref": "#/$defs/vec3"}}
+          }
+        },
+        "uncertainties": {"$ref": "#/$defs/uncertainties"}
+      }
+    },
+    "v1_0": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assembly_version", "assembly", "parts", "placements"],
+      "properties": {
+        "assembly_version": {"const": "1.0"},
+        "assembly": {"$ref": "#/$defs/assembly"},
+        "inputs": {"type": "array", "items": {"type": "string"}},
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "build_log"],
+            "properties": {
+              "id": {"$ref": "#/$defs/name"},
+              "build_log": {"description": "build_part.py --export çıktısı (proje içi yol); f3d ve ölçümler buradan okunur", "type": "string", "minLength": 1},
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "placements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "part", "translate"],
+            "properties": {
+              "id": {"$ref": "#/$defs/name"},
+              "part": {"$ref": "#/$defs/name"},
+              "translate": {"$ref": "#/$defs/vec3"},
+              "rotate": {"$ref": "#/$defs/rotate"},
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "mates": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "a", "b", "diameter_a", "count"],
+                "properties": {
+                  "type": {"const": "coaxial"},
+                  "a": {"$ref": "#/$defs/name"},
+                  "b": {"$ref": "#/$defs/name"},
+                  "diameter_a": {"type": "number", "exclusiveMinimum": 0},
+                  "diameter_b": {"type": "number", "exclusiveMinimum": 0},
+                  "count": {"type": "integer", "minimum": 1},
+                  "note": {"type": "string"}
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "a", "b", "axis"],
+                "properties": {
+                  "type": {"const": "contact"},
+                  "a": {"$ref": "#/$defs/name"},
+                  "b": {"$ref": "#/$defs/name"},
+                  "axis": {"enum": ["+X", "-X", "+Y", "-Y", "+Z", "-Z"]},
+                  "note": {"type": "string"}
+                }
+              }
+            ]
+          }
+        },
+        "uncertainties": {"$ref": "#/$defs/uncertainties"}
+      }
+    }
+  }
+}

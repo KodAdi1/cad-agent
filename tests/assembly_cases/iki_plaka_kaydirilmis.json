@@ -1,0 +1,18 @@
+{
+  "assembly_version": "1.0",
+  "assembly": {
+    "name": "Iki_Plaka_Kaydirilmis",
+    "description": "Sentetik: iki_plaka_hizali ile aynı, ama üst plaka X'te 1 mm kaymış. Yüzler hâlâ değiyor; delikler eş eksenli değil. Beklenen: yalnızca V_MATE_MISALIGNED."
+  },
+  "parts": [
+    {"id": "Plaka", "build_log": "outputs/sabit_plaka/build_log.json"}
+  ],
+  "placements": [
+    {"id": "Alt_Plaka", "part": "Plaka", "translate": [0, 0, 0]},
+    {"id": "Ust_Plaka", "part": "Plaka", "translate": [1, 2, 0], "rotate": [{"axis": "Y", "deg": 180}]}
+  ],
+  "mates": [
+    {"type": "contact", "a": "Alt_Plaka", "b": "Ust_Plaka", "axis": "+Y"},
+    {"type": "coaxial", "a": "Alt_Plaka", "b": "Ust_Plaka", "diameter_a": 3.2, "count": 4}
+  ]
+}

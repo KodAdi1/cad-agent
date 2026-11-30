@@ -1,0 +1,26 @@
+{
+  "spec_version": "1.4",
+  "part": {"name": "Elips_Kol", "description": "Elips kesitli eğik kol (11-29): {\"superellipse\": 2} kesit loft dışında CAD'in kendi elipsi olur; hacim analitik (pi*W*H/4*L); düzenleme testi kalınlığı genişlikten büyük yapar (eksenler yer değiştirir)"},
+  "variables": [
+    {"name": "Kol_Genislik", "value": 35, "unit": "mm", "source": "verildi"},
+    {"name": "Kol_Kalinlik", "value": 15, "unit": "mm", "source": "verildi"},
+    {"name": "Kol_Boy", "value": 120, "unit": "mm", "source": "verildi"},
+    {"name": "Kol_Aci", "value": 30, "unit": "deg", "source": "verildi"},
+    {"name": "Kol_Merkez_V", "value": 12, "unit": "mm", "source": "verildi"}
+  ],
+  "features": [
+    {
+      "id": "Kol_Sketch", "type": "sketch",
+      "plane": {"ref": "angled", "base": "XZ", "axis": "X", "angle": "Kol_Aci"},
+      "entities": [{"type": "section", "profile": {"superellipse": 2, "points": 24}, "center": ["0", "Kol_Merkez_V"],
+                    "width": "Kol_Genislik", "height": "Kol_Kalinlik"}]
+    },
+    {
+      "id": "Kol", "type": "extrude", "sketch": "Kol_Sketch", "operation": "new_body",
+      "extent": {"type": "distance", "distance": "Kol_Boy", "direction": "normal"}
+    }
+  ],
+  "checks": {
+    "volume": "pi * Kol_Genislik * Kol_Kalinlik / 4 * Kol_Boy"
+  }
+}

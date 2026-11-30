@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="cad-token" content="{{TOKEN}}">
+<title>cad-agent</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div><b>cad-agent</b><small>images + dimensions → parametric part</small></div>
+  </div>
+  <ol id="steps" class="steps">
+    <li data-step="girdi"><i>1</i><span>Inputs</span></li>
+    <li data-step="analiz"><i>2</i><span>Analysis</span></li>
+    <li data-step="onay"><i>3</i><span>Approval</span></li>
+    <li data-step="kurma"><i>4</i><span>Build</span></li>
+    <li data-step="gorsel"><i>5</i><span>Verification</span></li>
+    <li data-step="bitti"><i>6</i><span>Result</span></li>
+  </ol>
+  <div class="status">
+    <div id="chip-bridge" class="dot">Fusion bridge …</div>
+    <div id="chip-sw" class="dot">SolidWorks …</div>
+    <div id="chip-claude" class="dot">Claude Code …</div>
+    <div id="usage" class="usage"></div>
+  </div>
+  <div class="side-actions">
+    <button id="btn-settings" class="ghost" type="button">Connection: …</button>
+    <button id="btn-theme" class="ghost" type="button" title="Switch theme">◐ Theme</button>
+  </div>
+</aside>
+
+<main>
+  <section id="settings" class="card hidden">
+    <h2>Connection</h2>
+    <div class="grid2">
+      <div>
+        <label class="radio"><input type="radio" name="mode" value="subscription"> Subscription — your own Claude Code login (recommended)</label>
+        <label class="radio"><input type="radio" name="mode" value="api_key"> API key — Anthropic Console, billed per use</label>
+        <div id="key-row" class="hidden">
+          <input id="api-key" type="password" autocomplete="off" placeholder="sk-ant-… (kept in memory for this session only)">
+          <p class="hint">Never written to disk. Empty: the ANTHROPIC_API_KEY environment variable is used.</p>
+        </div>
+      </div>
+      <div>
+        <label for="model">Model for the agents</label>
+        <select id="model">
+          <option value="opus">Opus — best at reading images (recommended)</option>
+          <option value="sonnet">Sonnet — faster, uses less of your plan</option>
+          <option value="fable">Fable — may need usage credits</option>
+        </select>
+        <label for="cad">Default CAD for the build (each run can choose at Start analysis)</label>
+        <select id="cad">
+          <option value="fusion">Fusion — all part types (needs the CadAgentBridge add-in)</option>
+          <option value="solidworks">SolidWorks — all part types (must already be open)</option>
+        </select>
+        <p class="hint">SolidWorks must already be open; it is never started from here.</p>
+      </div>
+    </div>
+    <div class="row"><button id="btn-save-settings" class="primary" type="button">Save</button></div>
+    <h3>Skills</h3>
+    <p class="hint">Modelling recipes the agent follows when you attach them to a run. Project skills (skills/) can only be left unselected; your own .md files go to skills_local/ and are moved to skills_local/_kaldirilan/ when removed (never deleted).</p>
+    <ul id="skill-manage" class="small"></ul>
+    <div class="row"><label class="link">Upload a skill (.md)<input id="skill-file" type="file" accept=".md"></label></div>
+    <pre id="skill-preview" class="log hidden"></pre>
+  </section>
+
+  <section id="panel-new" class="card">
+    <div class="card-head"><h2>Part and inputs</h2><span class="hint">Nothing is built before you approve.</span></div>
+    <div class="row">
+      <input id="parca" class="grow" placeholder="part name, e.g. motor_bracket" pattern="[a-z][a-z0-9_]*">
+      <button id="btn-new" class="primary" type="button">New run</button>
+    </div>
+    <div id="upload-area" class="hidden">
+      <div id="drop" class="drop">
+        <b>Drop images and dimension files here</b>
+        <span>png, jpg, pdf, md, txt, dxf, dat — or <label class="link">choose files<input id="files" type="file" multiple accept=".png,.jpg,.jpeg,.pdf,.md,.txt,.dxf,.dat"></label></span>
+        <span class="hint">Images are optional when the part is described in the text below.</span>
+      </div>
+      <div id="inputs" class="tiles"></div>
+      <div id="removed-box" class="removed hidden"><span class="hint">Removed (kept aside, not deleted):</span> <span id="removed"></span></div>
+      <label for="olculer">Description and dimensions (mm) — describe the part in words (no image needed), or add only what a drawing does not show; anything missing is asked at the approval gate</label>
+      <textarea id="olculer" rows="5" placeholder="- A rectangular base plate 120 × 80 mm, 10 mm thick, centred on the origin&#10;- On top, in the middle: a round boss Ø40, 25 mm high, with a Ø20 through hole&#10;- 4 × M8 clearance holes (Ø9) in the plate corners, 15 mm in from the edges; all outer edges R2"></textarea>
+      <div class="row"><button id="btn-olculer" type="button">Save text</button><span class="hint">Unsaved text is saved when the analysis starts.</span></div>
+    </div>
+    <div id="out-area" class="out hidden">
+      <label for="model-dir">Folder for the model (.f3d / .SLDPRT) and .step files <span class="hint">(empty: outputs/&lt;part&gt;/; reports and views always stay there)</span></label>
+      <div class="row">
+        <input id="model-dir" class="grow" placeholder="C:\Users\…\CAD">
+        <button id="btn-pick" type="button">Choose…</button>
+        <button id="btn-dir" type="button">Set</button>
+      </div>
+      <p id="model-dir-now" class="hint"></p>
+    </div>
+    <div id="skills-area" class="hidden">
+      <label>Skills for this run <span class="hint">(recipes for the chosen CAD; none = the agent's general rules only)</span></label>
+      <div id="skill-list" class="row"></div>
+      <p id="skill-warn" class="small warn"></p>
+    </div>
+    <div id="start-row" class="row hidden">
+      <label for="run-cad">Build in</label>
+      <select id="run-cad">
+        <option value="fusion">Fusion</option>
+        <option value="solidworks">SolidWorks</option>
+      </select>
+      <label for="run-model">Agent model</label>
+      <select id="run-model">
+        <option value="opus">Opus — best at reading drawings</option>
+        <option value="sonnet">Sonnet — faster, misses details on drawings</option>
+        <option value="fable">Fable</option>
+      </select>
+      <label for="run-effort">Thinking depth</label>
+      <select id="run-effort" title="Lower is faster but may miss details on the drawing">
+        <option value="medium" selected>Medium — fast (recommended)</option>
+        <option value="high">High — for complex drawings</option>
+        <option value="">CLI default — slowest</option>
+        <option value="low">Low — fastest, may miss details</option>
+      </select>
+      <button id="btn-start" class="primary big" type="button">Start analysis →</button>
+    </div>
+  </section>
+
+  <section id="panel-progress" class="card hidden">
+    <div class="progress-head"><div class="spinner"></div><div><h2 id="progress-title">Working</h2><p id="progress-msg"></p></div></div>
+  </section>
+
+  <section id="panel-gate" class="card hidden">
+    <div class="card-head"><h2>Approval gate</h2><span class="hint">Edit any value in the table; your edits and confirmed assumptions become given values.</span></div>
+    <div id="gate-summary" class="summary"></div>
+    <div id="gate-changes"></div>
+    <div id="gate-questions"></div>
+    <div class="preview-head">
+      <h3>Sketch preview</h3>
+      <span class="hint">The part as the CAD will build it. Hover a value in the table to see what it measures (orange); click to pin it (Esc releases); edits redraw it.</span>
+      <span class="grow"></span>
+      <label class="radio"><input type="checkbox" id="gate-preview-on"> Show</label>
+    </div>
+    <div id="gate-preview" class="previews"></div>
+    <ul id="gate-preview-problems" class="small warn"></ul>
+    <div class="table-wrap">
+      <table id="gate-vars"><thead><tr><th>Name</th><th>Value</th><th>Unit</th><th>Source</th><th>Note</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div id="gate-plan-box" class="hidden"><h3>Modelling plan</h3><ol id="gate-plan" class="small"></ol>
+      <p id="gate-material" class="small"></p></div>
+    <details><summary>Features and warnings</summary><ul id="gate-features" class="small"></ul><ul id="gate-warnings" class="small warn"></ul></details>
+    <p id="gate-edit" class="small"></p>
+    <label for="gate-note">Correction note (for structural changes the table cannot express)</label>
+    <textarea id="gate-note" rows="2"></textarea>
+    <div class="row">
+      <button id="btn-approve" class="primary big" type="button">Approve and build</button>
+      <button id="btn-fix" type="button">Request a correction</button>
+      <span class="grow"></span>
+      <button id="btn-cancel" class="danger" type="button">Cancel run</button>
+    </div>
+  </section>
+
+  <section id="panel-result" class="card hidden">
+    <div class="card-head"><h2 id="result-title">Result</h2><span id="verdict" class="badge hidden"></span></div>
+    <p id="result-msg"></p>
+    <div id="visual"></div>
+    <figure id="preview" class="preview hidden"><img id="preview-img" alt="preview"><figcaption id="preview-cap"></figcaption></figure>
+    <div id="views" class="thumbs"></div>
+    <ul id="result-files" class="files small"></ul>
+    <div id="undecided" class="row hidden">
+      <input id="visual-note" class="grow" placeholder="What should be fixed?">
+      <button id="btn-visual-fix" type="button">Fix</button>
+      <button id="btn-visual-done" class="primary" type="button">Accept and finish</button>
+    </div>
+  </section>
+
+  <details id="log-box" class="card log-card">
+    <summary>Log</summary>
+    <pre id="log" class="log"></pre>
+  </details>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

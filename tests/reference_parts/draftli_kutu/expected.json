@@ -1,0 +1,31 @@
+{
+  "part": "draftli_kutu",
+  "volume_mm3": {
+    "formula": "Kutu_Yukseklik / 6 * (Kutu_En * Kutu_Boy + 4 * (Kutu_En - Kutu_Yukseklik * tan(Egim)) * (Kutu_Boy - Kutu_Yukseklik * tan(Egim)) + (Kutu_En - 2 * Kutu_Yukseklik * tan(Egim)) * (Kutu_Boy - 2 * Kutu_Yukseklik * tan(Egim)))",
+    "value": 64401.573868,
+    "tol_rel": 0.0001
+  },
+  "bbox_mm": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      60,
+      40,
+      30
+    ],
+    "tol": 0.01
+  },
+  "edit_test": {
+    "variable": "Kutu_Yukseklik",
+    "value": 40,
+    "why": "draftlı duvarlar yüksekliği izler"
+  },
+  "features_in_order": [
+    "Kutu_Sketch",
+    "Kutu",
+    "Yan_Egim"
+  ]
+}

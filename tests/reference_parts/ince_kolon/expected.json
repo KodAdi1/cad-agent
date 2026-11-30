@@ -1,0 +1,46 @@
+{
+  "part": "ince_kolon",
+  "volume_mm3": {
+    "formula": "Taban_En * Taban_Boy * Taban_Kalinlik + ((Kolon_En + 2 * Cidar) * (Kolon_Boy + 2 * Cidar) - (4 - pi) * (Kose_R + Cidar) * (Kose_R + Cidar) - (Kolon_En * Kolon_Boy - (4 - pi) * Kose_R * Kose_R)) * Kolon_Yukseklik + pi * (Boru_Cap * Boru_Cap / 4 - (Boru_Cap / 2 - Cidar) * (Boru_Cap / 2 - Cidar)) * Boru_Yukseklik + Cidar * (2 * Duvar_Y + Duvar_Kol) * Duvar_Yukseklik",
+    "value": 44715.043805,
+    "tol_rel": 0.0001
+  },
+  "bbox_mm": {
+    "min": [
+      -50,
+      -30,
+      0
+    ],
+    "max": [
+      50,
+      30,
+      45
+    ],
+    "tol": 0.01
+  },
+  "holes": [
+    {
+      "axis": "Z",
+      "at": {
+        "x": 34,
+        "y": 0
+      },
+      "diameter": 12
+    }
+  ],
+  "edit_test": {
+    "variable": "Kolon_Yukseklik",
+    "value": 50,
+    "why": "ince cidarlı kolon yüksekliği izler"
+  },
+  "features_in_order": [
+    "Taban_Sketch",
+    "Taban",
+    "Kolon_Sketch",
+    "Kolon",
+    "Boru_Sketch",
+    "Boru",
+    "Duvar_Sketch",
+    "Duvar"
+  ]
+}

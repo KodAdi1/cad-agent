@@ -1,0 +1,52 @@
+{
+  "spec_version": "1.0",
+  "part": {"name": "L_Braket", "description": "L braket: yatay kol 60, dikey kol 50, kalınlık 8, genişlik 40; her kolda 2x M6 delik; iç köşe R4"},
+  "inputs": [],
+  "variables": [
+    {"name": "Yatay_Kol", "value": 60, "unit": "mm", "source": "verildi", "note": "X yönü, dış ölçü"},
+    {"name": "Dikey_Kol", "value": 50, "unit": "mm", "source": "verildi", "note": "Y yönü, dış ölçü"},
+    {"name": "Kalinlik", "value": 8, "unit": "mm", "source": "verildi"},
+    {"name": "Genislik", "value": 40, "unit": "mm", "source": "verildi", "note": "Z yönü, XY düzlemine simetrik"},
+    {"name": "Delik_Cap", "value": 6.6, "unit": "mm", "source": "verildi", "note": "M6 normal açıklık (ISO 273)"},
+    {"name": "Delik_Z", "value": 10, "unit": "mm", "source": "verildi", "note": "deliklerin orta düzleme uzaklığı"},
+    {"name": "Yatay_Delik_X", "expr": "(Kalinlik + Yatay_Kol) / 2", "unit": "mm", "source": "turetildi", "note": "yatay kolun serbest bölümünün ortası"},
+    {"name": "Dikey_Delik_Y", "expr": "(Kalinlik + Dikey_Kol) / 2", "unit": "mm", "source": "turetildi", "note": "dikey kolun serbest bölümünün ortası"},
+    {"name": "Ic_Radius", "value": 4, "unit": "mm", "source": "VARSAYIM", "note": "iç köşe radyüsü görselde okunamıyor"}
+  ],
+  "features": [
+    {
+      "id": "L_Profil_Sketch", "type": "sketch",
+      "plane": {"ref": "XY"},
+      "entities": [{"type": "polyline_closed", "points": [
+        ["0", "0"], ["Yatay_Kol", "0"], ["Yatay_Kol", "Kalinlik"],
+        ["Kalinlik", "Kalinlik"], ["Kalinlik", "Dikey_Kol"], ["0", "Dikey_Kol"]
+      ]}]
+    },
+    {
+      "id": "L_Govde", "type": "extrude", "sketch": "L_Profil_Sketch", "operation": "new_body",
+      "extent": {"type": "symmetric", "distance": "Genislik"}
+    },
+    {
+      "id": "Yatay_Delik", "type": "hole", "description": "yatay kol, z=+10 (v=-z)",
+      "plane": {"ref": "face", "point": ["Yatay_Delik_X", "Kalinlik", "0"], "normal": "+Y"},
+      "positions": [["Yatay_Delik_X", "-Delik_Z"]],
+      "diameter": "Delik_Cap", "direction": "reverse", "depth": {"type": "through_all"},
+      "standard": {"designation": "M6", "fit": "clearance_normal"}
+    },
+    {
+      "id": "Dikey_Delik", "type": "hole", "description": "dikey kol, dış yüz YZ düzleminde, z=+10 (u=-z)",
+      "plane": {"ref": "YZ"},
+      "positions": [["-Delik_Z", "Dikey_Delik_Y"]],
+      "diameter": "Delik_Cap", "direction": "normal", "depth": {"type": "through_all"},
+      "standard": {"designation": "M6", "fit": "clearance_normal"}
+    },
+    {
+      "id": "Delik_Ayna", "type": "mirror", "features": ["Yatay_Delik", "Dikey_Delik"], "plane": "XY"
+    },
+    {
+      "id": "Ic_Kose_Yuvarlatma", "type": "fillet", "radius": "Ic_Radius",
+      "edges": {"by": "points", "expect_count": 1, "points": [["Kalinlik", "Kalinlik", "0"]]}
+    }
+  ],
+  "uncertainties": [{"about": "Ic_Radius", "question": "İç köşe radyüsü 4 mm mi, yoksa keskin köşe mi?"}]
+}

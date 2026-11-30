@@ -1,0 +1,43 @@
+{
+  "spec_version": "1.5",
+  "part": {"name": "Ince_Kolon", "description": "Referans parça (Faz 10 C.2a): taban plakası üstünde köşe yarıçaplı ince kolon (dışa), ince boru (içe) ve açık L profilli ortalı ince duvar."},
+  "variables": [
+    {"name": "Taban_En", "value": 100, "unit": "mm", "source": "verildi"},
+    {"name": "Taban_Boy", "value": 60, "unit": "mm", "source": "verildi"},
+    {"name": "Taban_Kalinlik", "value": 5, "unit": "mm", "source": "verildi"},
+    {"name": "Kolon_En", "value": 40, "unit": "mm", "source": "verildi"},
+    {"name": "Kolon_Boy", "value": 30, "unit": "mm", "source": "verildi"},
+    {"name": "Kolon_Yukseklik", "value": 40, "unit": "mm", "source": "verildi"},
+    {"name": "Kose_R", "value": 5, "unit": "mm", "source": "verildi"},
+    {"name": "Cidar", "value": 2, "unit": "mm", "source": "verildi"},
+    {"name": "Boru_X", "value": 34, "unit": "mm", "source": "verildi"},
+    {"name": "Boru_Cap", "value": 16, "unit": "mm", "source": "verildi"},
+    {"name": "Boru_Yukseklik", "value": 25, "unit": "mm", "source": "verildi"},
+    {"name": "Duvar_X", "value": 40, "unit": "mm", "source": "verildi"},
+    {"name": "Duvar_Y", "value": 20, "unit": "mm", "source": "verildi"},
+    {"name": "Duvar_Kol", "value": 10, "unit": "mm", "source": "verildi"},
+    {"name": "Duvar_Yukseklik", "value": 15, "unit": "mm", "source": "verildi"}
+  ],
+  "features": [
+    {"id": "Taban_Sketch", "type": "sketch", "plane": {"ref": "XY"},
+     "entities": [{"type": "rectangle_center", "center": ["0", "0"], "width": "Taban_En", "height": "Taban_Boy"}]},
+    {"id": "Taban", "type": "extrude", "sketch": "Taban_Sketch", "operation": "new_body",
+     "extent": {"type": "distance", "distance": "Taban_Kalinlik", "direction": "normal"}},
+    {"id": "Kolon_Sketch", "type": "sketch", "plane": {"ref": "face", "point": ["0", "0", "Taban_Kalinlik"], "normal": "+Z"},
+     "entities": [{"type": "rectangle_center", "center": ["0", "0"], "width": "Kolon_En", "height": "Kolon_Boy", "corner_radius": "Kose_R"}]},
+    {"id": "Kolon", "type": "extrude", "sketch": "Kolon_Sketch", "operation": "join",
+     "extent": {"type": "distance", "distance": "Kolon_Yukseklik", "direction": "normal"},
+     "thin": {"thickness": "Cidar", "side": "outside"}},
+    {"id": "Boru_Sketch", "type": "sketch", "plane": {"ref": "face", "point": ["0", "0", "Taban_Kalinlik"], "normal": "+Z"},
+     "entities": [{"type": "circle", "center": ["Boru_X", "0"], "diameter": "Boru_Cap"}]},
+    {"id": "Boru", "type": "extrude", "sketch": "Boru_Sketch", "operation": "join",
+     "extent": {"type": "distance", "distance": "Boru_Yukseklik", "direction": "normal"},
+     "thin": {"thickness": "Cidar", "side": "inside"}},
+    {"id": "Duvar_Sketch", "type": "sketch", "plane": {"ref": "face", "point": ["0", "0", "Taban_Kalinlik"], "normal": "+Z"},
+     "entities": [{"type": "profile", "closed": false, "start": ["-Duvar_X", "-Duvar_Y"], "segments": [
+       ["line", "-Duvar_X", "Duvar_Y"], ["line", "-Duvar_X + Duvar_Kol", "Duvar_Y"]]}]},
+    {"id": "Duvar", "type": "extrude", "sketch": "Duvar_Sketch", "operation": "join",
+     "extent": {"type": "distance", "distance": "Duvar_Yukseklik", "direction": "normal"},
+     "thin": {"thickness": "Cidar", "side": "mid"}}
+  ]
+}

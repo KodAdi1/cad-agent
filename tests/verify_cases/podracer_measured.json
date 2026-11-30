@@ -1,0 +1,2627 @@
+{
+ "_note": "Raw measurements (build_log result.measured) of our own builds of the PodRacer plates, 2026-11-12. Used by tests/test_step_compare.py together with podracer_step.measure.json.",
+ "podracer_ust_plaka": {
+  "bodies": 1,
+  "timeline_healthy": true,
+  "volume_mm3": 1643.719333,
+  "bbox": {
+   "min": [
+    -27.0,
+    0.0,
+    -27.0
+   ],
+   "max": [
+    27.0,
+    1.5,
+    27.0
+   ]
+  },
+  "cylinders": [
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 0.0,
+     "z": 0.0
+    },
+    "diameter": 15.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 18.485281,
+     "z": 18.485281
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 10.0,
+     "z": 10.0
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -10.0,
+     "z": 10.0
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -18.485281,
+     "z": 18.485281
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -18.485281,
+     "z": -18.485281
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -10.0,
+     "z": -10.0
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 10.0,
+     "z": -10.0
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 18.485281,
+     "z": -18.485281
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 0.0,
+     "z": -24.0
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 0.0,
+     "z": -13.25
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -13.25,
+     "z": 0.0
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 18.25,
+     "z": 0.0
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 0.0,
+     "z": 24.0
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -24.0,
+     "z": 0.0
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -18.25,
+     "z": 0.0
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 0.0,
+     "z": 18.25
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 24.0,
+     "z": 0.0
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 0.0,
+     "z": 13.25
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 0.0,
+     "z": -18.25
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 13.25,
+     "z": 0.0
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -7.184946,
+     "z": -19.903462
+    },
+    "diameter": 10.0,
+    "concave": true,
+    "coverage": 0.0082,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -5.0,
+     "z": -14.044334
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.3636,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 0.0,
+     "z": -24.0
+    },
+    "diameter": 6.0,
+    "concave": false,
+    "coverage": 0.5,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 5.0,
+     "z": -14.044334
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.3636,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 7.184946,
+     "z": -19.903462
+    },
+    "diameter": 10.0,
+    "concave": true,
+    "coverage": 0.0082,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 18.528755,
+     "z": -22.474193
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2298,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 2.045049,
+     "z": -2.045049
+    },
+    "diameter": 54.5,
+    "concave": false,
+    "coverage": 0.0339,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 22.474193,
+     "z": -18.528755
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2298,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 19.903462,
+     "z": -7.184946
+    },
+    "diameter": 10.0,
+    "concave": true,
+    "coverage": 0.0082,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 14.044334,
+     "z": -5.0
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.3636,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 24.0,
+     "z": 0.0
+    },
+    "diameter": 6.0,
+    "concave": false,
+    "coverage": 0.5,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 14.044334,
+     "z": 5.0
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.3636,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 19.903462,
+     "z": 7.184946
+    },
+    "diameter": 10.0,
+    "concave": true,
+    "coverage": 0.0082,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 22.474193,
+     "z": 18.528755
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2298,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 2.045049,
+     "z": 2.045049
+    },
+    "diameter": 54.5,
+    "concave": false,
+    "coverage": 0.0339,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 18.528755,
+     "z": 22.474193
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2298,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 7.184946,
+     "z": 19.903462
+    },
+    "diameter": 10.0,
+    "concave": true,
+    "coverage": 0.0082,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 5.0,
+     "z": 14.044334
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.3636,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 0.0,
+     "z": 24.0
+    },
+    "diameter": 6.0,
+    "concave": false,
+    "coverage": 0.5,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -5.0,
+     "z": 14.044334
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.3636,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -7.184946,
+     "z": 19.903462
+    },
+    "diameter": 10.0,
+    "concave": true,
+    "coverage": 0.0082,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -18.528755,
+     "z": 22.474193
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2298,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -2.045049,
+     "z": 2.045049
+    },
+    "diameter": 54.5,
+    "concave": false,
+    "coverage": 0.0339,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -22.474193,
+     "z": 18.528755
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2298,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -19.903462,
+     "z": 7.184946
+    },
+    "diameter": 10.0,
+    "concave": true,
+    "coverage": 0.0082,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -14.044334,
+     "z": 5.0
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.3636,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -24.0,
+     "z": 0.0
+    },
+    "diameter": 6.0,
+    "concave": false,
+    "coverage": 0.5,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -14.044334,
+     "z": -5.0
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.3636,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -19.903462,
+     "z": -7.184946
+    },
+    "diameter": 10.0,
+    "concave": true,
+    "coverage": 0.0082,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -22.474193,
+     "z": -18.528755
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2298,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -2.045049,
+     "z": -2.045049
+    },
+    "diameter": 54.5,
+    "concave": false,
+    "coverage": 0.0339,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -18.528755,
+     "z": -22.474193
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2298,
+    "length_mm": 1.5,
+    "faces": 1
+   }
+  ]
+ },
+ "podracer_kol_5inc": {
+  "bodies": 1,
+  "timeline_healthy": true,
+  "volume_mm3": 4253.946204,
+  "bbox": {
+   "min": [
+    -42.085405,
+    0.0,
+    -42.085405
+   ],
+   "max": [
+    42.085405,
+    5.0,
+    42.085405
+   ]
+  },
+  "cylinders": [
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -28.625273,
+     "z": 28.625273
+    },
+    "diameter": 5.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 23.600124,
+     "z": -23.600124
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 32.085405,
+     "z": -32.085405
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -22.625273,
+     "z": 28.625273
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -24.125273,
+     "z": 28.625273
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -28.625273,
+     "z": 34.625273
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -28.625273,
+     "z": 33.125273
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -34.625273,
+     "z": 28.625273
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -33.125273,
+     "z": 28.625273
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -38.254485,
+     "z": 38.254485
+    },
+    "diameter": 1.5,
+    "concave": true,
+    "coverage": 0.4404,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -34.115743,
+     "z": 32.625273
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 0.1548,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -32.625273,
+     "z": 32.625273
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 0.25,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -32.625273,
+     "z": 34.115743
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 0.1548,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -28.625273,
+     "z": 22.625273
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -28.625273,
+     "z": 24.125273
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -27.958314,
+     "z": 9.642393
+    },
+    "diameter": 20.0,
+    "concave": true,
+    "coverage": 0.1356,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 18.485575,
+     "z": -38.269934
+    },
+    "diameter": 20.0,
+    "concave": true,
+    "coverage": 0.0082,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 25.046523,
+     "z": -39.737717
+    },
+    "diameter": 12.0,
+    "concave": true,
+    "coverage": 0.1136,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 42.085405,
+     "z": -42.085405
+    },
+    "diameter": 10.0,
+    "concave": true,
+    "coverage": 0.25,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 39.737717,
+     "z": -25.046523
+    },
+    "diameter": 12.0,
+    "concave": true,
+    "coverage": 0.1136,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 38.269934,
+     "z": -18.485575
+    },
+    "diameter": 20.0,
+    "concave": true,
+    "coverage": 0.0082,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -9.642393,
+     "z": 27.958314
+    },
+    "diameter": 20.0,
+    "concave": true,
+    "coverage": 0.1356,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -22.625273,
+     "z": 28.625273
+    },
+    "diameter": 6.0,
+    "concave": false,
+    "coverage": 0.2221,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -20.829441,
+     "z": 36.421104
+    },
+    "diameter": 10.0,
+    "concave": true,
+    "coverage": 0.1779,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -28.625273,
+     "z": 34.625273
+    },
+    "diameter": 6.0,
+    "concave": false,
+    "coverage": 0.2731,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -30.441945,
+     "z": 39.283567
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.1544,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -38.72149,
+     "z": 40.085405
+    },
+    "diameter": 4.0,
+    "concave": false,
+    "coverage": 0.2202,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -40.085405,
+     "z": 38.72149
+    },
+    "diameter": 4.0,
+    "concave": false,
+    "coverage": 0.2202,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -39.283567,
+     "z": 30.441945
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.1544,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -34.625273,
+     "z": 28.625273
+    },
+    "diameter": 6.0,
+    "concave": false,
+    "coverage": 0.2731,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -36.421104,
+     "z": 20.829441
+    },
+    "diameter": 10.0,
+    "concave": true,
+    "coverage": 0.1779,
+    "length_mm": 5.0,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -28.625273,
+     "z": 22.625273
+    },
+    "diameter": 6.0,
+    "concave": false,
+    "coverage": 0.2221,
+    "length_mm": 5.0,
+    "faces": 1
+   }
+  ]
+ },
+ "podracer_alt_plaka": {
+  "bodies": 1,
+  "timeline_healthy": true,
+  "volume_mm3": 1448.420316,
+  "bbox": {
+   "min": [
+    -23.484482,
+    0.0,
+    -23.484482
+   ],
+   "max": [
+    23.484482,
+    1.5,
+    23.484482
+   ]
+  },
+  "cylinders": [
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 0.0,
+     "z": 0.0
+    },
+    "diameter": 15.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 10.0,
+     "z": -10.0
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -10.0,
+     "z": -10.0
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -18.485281,
+     "z": -18.485281
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 18.485281,
+     "z": 18.485281
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -18.485281,
+     "z": 18.485281
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -10.0,
+     "z": 10.0
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 10.0,
+     "z": 10.0
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 18.485281,
+     "z": -18.485281
+    },
+    "diameter": 2.0,
+    "concave": true,
+    "coverage": 1.0,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 2.436699,
+     "z": 15.0
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.1509,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 0.0,
+     "z": 13.25
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.4149,
+    "length_mm": 1.5,
+    "faces": 2
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -2.436699,
+     "z": 15.0
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.1509,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -6.75,
+     "z": 12.75
+    },
+    "diameter": 2.5,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -1.391941,
+     "z": 9.5
+    },
+    "diameter": 4.0,
+    "concave": false,
+    "coverage": 0.0566,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 1.391941,
+     "z": 9.5
+    },
+    "diameter": 4.0,
+    "concave": false,
+    "coverage": 0.0566,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 6.75,
+     "z": 12.75
+    },
+    "diameter": 2.5,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -2.436699,
+     "z": -15.0
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.1509,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 0.0,
+     "z": -13.25
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.4149,
+    "length_mm": 1.5,
+    "faces": 2
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 2.436699,
+     "z": -15.0
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.1509,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 6.75,
+     "z": -12.75
+    },
+    "diameter": 2.5,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 1.391941,
+     "z": -9.5
+    },
+    "diameter": 4.0,
+    "concave": false,
+    "coverage": 0.0566,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -1.391941,
+     "z": -9.5
+    },
+    "diameter": 4.0,
+    "concave": false,
+    "coverage": 0.0566,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -6.75,
+     "z": -12.75
+    },
+    "diameter": 2.5,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 15.0,
+     "z": -2.436699
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.1509,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 13.25,
+     "z": 0.0
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.4149,
+    "length_mm": 1.5,
+    "faces": 2
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 15.0,
+     "z": 2.436699
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.1509,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 12.75,
+     "z": 6.75
+    },
+    "diameter": 2.5,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 9.5,
+     "z": 1.391941
+    },
+    "diameter": 4.0,
+    "concave": false,
+    "coverage": 0.0566,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 9.5,
+     "z": -1.391941
+    },
+    "diameter": 4.0,
+    "concave": false,
+    "coverage": 0.0566,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 12.75,
+     "z": -6.75
+    },
+    "diameter": 2.5,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -15.0,
+     "z": 2.436699
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.1509,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -13.25,
+     "z": 0.0
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.4149,
+    "length_mm": 1.5,
+    "faces": 2
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -15.0,
+     "z": -2.436699
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.1509,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -12.75,
+     "z": -6.75
+    },
+    "diameter": 2.5,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -9.5,
+     "z": -1.391941
+    },
+    "diameter": 4.0,
+    "concave": false,
+    "coverage": 0.0566,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -9.5,
+     "z": 1.391941
+    },
+    "diameter": 4.0,
+    "concave": false,
+    "coverage": 0.0566,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -12.75,
+     "z": 6.75
+    },
+    "diameter": 2.5,
+    "concave": true,
+    "coverage": 0.5,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -18.0,
+     "z": -3.66572
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.1046,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -20.0,
+     "z": -8.729732
+    },
+    "diameter": 8.0,
+    "concave": true,
+    "coverage": 0.1217,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -22.484482,
+     "z": -18.539475
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2315,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 0.0,
+     "z": 0.0
+    },
+    "diameter": 60.284271,
+    "concave": false,
+    "coverage": 0.1221,
+    "length_mm": 1.5,
+    "faces": 4
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -18.539475,
+     "z": -22.484482
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2315,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -8.729732,
+     "z": -20.0
+    },
+    "diameter": 8.0,
+    "concave": true,
+    "coverage": 0.1217,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -3.66572,
+     "z": -18.0
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.1046,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 0.0,
+     "z": -13.25
+    },
+    "diameter": 8.0,
+    "concave": false,
+    "coverage": 0.2092,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 3.66572,
+     "z": -18.0
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.1046,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 8.729732,
+     "z": -20.0
+    },
+    "diameter": 8.0,
+    "concave": true,
+    "coverage": 0.1217,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 18.539475,
+     "z": -22.484482
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2315,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 22.484482,
+     "z": -18.539475
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2315,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 20.0,
+     "z": -8.729732
+    },
+    "diameter": 8.0,
+    "concave": true,
+    "coverage": 0.1217,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 18.0,
+     "z": -3.66572
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.1046,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 13.25,
+     "z": 0.0
+    },
+    "diameter": 8.0,
+    "concave": false,
+    "coverage": 0.2092,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 18.0,
+     "z": 3.66572
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.1046,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 20.0,
+     "z": 8.729732
+    },
+    "diameter": 8.0,
+    "concave": true,
+    "coverage": 0.1217,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 22.484482,
+     "z": 18.539475
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2315,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 18.539475,
+     "z": 22.484482
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2315,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 8.729732,
+     "z": 20.0
+    },
+    "diameter": 8.0,
+    "concave": true,
+    "coverage": 0.1217,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 3.66572,
+     "z": 18.0
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.1046,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": 0.0,
+     "z": 13.25
+    },
+    "diameter": 8.0,
+    "concave": false,
+    "coverage": 0.2092,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -3.66572,
+     "z": 18.0
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.1046,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -8.729732,
+     "z": 20.0
+    },
+    "diameter": 8.0,
+    "concave": true,
+    "coverage": 0.1217,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -18.539475,
+     "z": 22.484482
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2315,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -22.484482,
+     "z": 18.539475
+    },
+    "diameter": 2.0,
+    "concave": false,
+    "coverage": 0.2315,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -20.0,
+     "z": 8.729732
+    },
+    "diameter": 8.0,
+    "concave": true,
+    "coverage": 0.1217,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -18.0,
+     "z": 3.66572
+    },
+    "diameter": 4.0,
+    "concave": true,
+    "coverage": 0.1046,
+    "length_mm": 1.5,
+    "faces": 1
+   },
+   {
+    "axis": "Y",
+    "axis_vector": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "at": {
+     "x": -13.25,
+     "z": 0.0
+    },
+    "diameter": 8.0,
+    "concave": false,
+    "coverage": 0.2092,
+    "length_mm": 1.5,
+    "faces": 1
+   }
+  ]
+ }
+}

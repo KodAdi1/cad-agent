@@ -1,0 +1,31 @@
+{
+  "part": "boru_dirsek",
+  "volume_mm3": {
+    "formula": "pi * Boru_Cap * Boru_Cap / 4 * (Duz_Boy + pi / 2 * Dirsek_R)",
+    "value": 7628.092467,
+    "tol_rel": 0.0001
+  },
+  "bbox_mm": {
+    "min": [
+      0,
+      -5,
+      -5
+    ],
+    "max": [
+      85,
+      30,
+      5
+    ],
+    "tol": 0.01
+  },
+  "edit_test": {
+    "variable": "Dirsek_R",
+    "value": 40,
+    "why": "sweep yolu yay yarıçapını izler"
+  },
+  "features_in_order": [
+    "Kesit_Sketch",
+    "Yol_Sketch",
+    "Boru"
+  ]
+}

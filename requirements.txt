@@ -1,0 +1,11 @@
+# Python 3.13.5 (proje venv'i). Sürümler kurulu olanlara sabit (Faz 9.5, 2026-11-16); kurulumu kullanıcı yapar:
+#   .venv/Scripts/python.exe -m pip install -r requirements.txt
+pywin32==312
+jsonschema==4.26.0
+# jsonschema bağımlılıkları
+attrs==26.1.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.9.1
+# görünüşten ölçü (scripts/measure_views.py, Faz 10 C.1, 2026-11-23)
+pillow==13.0.0

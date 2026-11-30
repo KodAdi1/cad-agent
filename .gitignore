@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Claude Code kişisel ayarları
+.claude/settings.local.json
+
+# SolidWorks geçici / kilit dosyaları
+~$*
+
+# Girdi ve çıktılar (kaynak gerçek: spec + build scriptleri)
+inputs/*
+!inputs/.gitkeep
+outputs/*
+!outputs/.gitkeep
+
+# Faz 6: PyInstaller ile üretilen CadAgent.exe ve ara dosyaları
+dist/
+build/
+*.spec
+
+# Editör ayarları
+.vscode/
+
+# Yerel doğrulama çıktıları (takip edilen *.result.json'lar test verisidir; yalnızca bunlar dışarıda)
+tests/verify_cases/kanat_naca.result.json
+tests/verify_cases/montaj_hizali.result.json
+tests/verify_cases/montaj_kaydirilmis.result.json
+
+# Kullanıcının eğitim materyali (videolar, f3d; 4.4 GB) ve arayüzden yüklenen skill'ler (Faz E)
+Egitim/
+skills_local/

@@ -1,0 +1,861 @@
+{
+ "spec": "tests/reference_parts/taban_plaka/spec.json",
+ "expected": "tests/reference_parts/taban_plaka/expected.json",
+ "edit": "Plaka_En=140",
+ "result": {
+  "cad": {
+   "name": "Fusion",
+   "version": "2706.1.17"
+  },
+  "part": "Taban_Plaka",
+  "build": {
+   "ok": true,
+   "steps": [
+    {
+     "step": "document",
+     "documents_open": 7
+    },
+    {
+     "step": "parameters",
+     "count": 10
+    },
+    {
+     "step": "Taban_Plaka_Sketch",
+     "sketch": "Taban_Plaka_Sketch",
+     "plane": {
+      "kind": "origin",
+      "frame": "XZ",
+      "offset_mm": 0.0,
+      "spec_normal": [
+       0,
+       1,
+       0
+      ],
+      "entity": "XZ"
+     },
+     "axes": {
+      "x": "u",
+      "y": "v",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 1,
+     "dimensions": 2,
+     "alignments": 2,
+     "hv_constraints": 4,
+     "midpoints": 1
+    },
+    {
+     "step": "Taban_Plaka",
+     "name": "Taban_Plaka",
+     "bodies": 1
+    },
+    {
+     "step": "M8_Delik",
+     "name": "M8_Delik",
+     "bodies": 1,
+     "sketch": "M8_Delik_Sketch",
+     "plane": {
+      "kind": "face",
+      "frame": "XZ",
+      "offset_mm": 10.0,
+      "spec_normal": [
+       0,
+       1,
+       0
+      ],
+      "entity": "adsk::fusion::BRepFace"
+     },
+     "axes": {
+      "x": "v",
+      "y": "u",
+      "normal_sign": 1
+     },
+     "fully_constrained": true,
+     "profiles": 0,
+     "dimensions": 2,
+     "alignments": 0,
+     "hv_constraints": 0,
+     "midpoints": 0,
+     "face_method": "contains_point"
+    },
+    {
+     "step": "M8_Delik_Desen",
+     "name": "M8_Delik_Desen",
+     "bodies": 1
+    },
+    {
+     "step": "Kose_Yuvarlatma",
+     "name": "Kose_Yuvarlatma",
+     "bodies": 1,
+     "edges": [
+      {
+       "point_mm": [
+        60.0,
+        5.0,
+        40.0
+       ],
+       "curve": "Line3D",
+       "length_mm": 10.0
+      },
+      {
+       "point_mm": [
+        -60.0,
+        5.0,
+        40.0
+       ],
+       "curve": "Line3D",
+       "length_mm": 10.0
+      },
+      {
+       "point_mm": [
+        60.0,
+        5.0,
+        -40.0
+       ],
+       "curve": "Line3D",
+       "length_mm": 10.0
+      },
+      {
+       "point_mm": [
+        -60.0,
+        5.0,
+        -40.0
+       ],
+       "curve": "Line3D",
+       "length_mm": 10.0
+      }
+     ]
+    },
+    {
+     "step": "final_compute",
+     "timeline": [
+      "Taban_Plaka_Sketch",
+      "Taban_Plaka",
+      "M8_Delik_Sketch",
+      "M8_Delik",
+      "M8_Delik_Desen",
+      "Kose_Yuvarlatma"
+     ]
+    }
+   ],
+   "last_ok": "final_compute"
+  },
+  "measured": {
+   "bodies": 1,
+   "timeline_healthy": true,
+   "volume_mm3": 93240.708114,
+   "bbox": {
+    "min": [
+     -60.0,
+     0.0,
+     -40.0
+    ],
+    "max": [
+     60.0,
+     10.0,
+     40.0
+    ]
+   },
+   "cylinders": [
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "at": {
+      "x": -55.0,
+      "z": -35.0
+     },
+     "diameter": 10.0,
+     "concave": false,
+     "coverage": 0.25,
+     "length_mm": 10.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "at": {
+      "x": 55.0,
+      "z": -35.0
+     },
+     "diameter": 10.0,
+     "concave": false,
+     "coverage": 0.25,
+     "length_mm": 10.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      1.0,
+      -0.0
+     ],
+     "at": {
+      "x": -55.0,
+      "z": 35.0
+     },
+     "diameter": 10.0,
+     "concave": false,
+     "coverage": 0.25,
+     "length_mm": 10.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      1.0,
+      -0.0
+     ],
+     "at": {
+      "x": 55.0,
+      "z": 35.0
+     },
+     "diameter": 10.0,
+     "concave": false,
+     "coverage": 0.25,
+     "length_mm": 10.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": 45.0,
+      "z": 25.0
+     },
+     "diameter": 9.0,
+     "concave": true,
+     "coverage": 1.0,
+     "length_mm": 10.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": -45.0,
+      "z": 25.0
+     },
+     "diameter": 9.0,
+     "concave": true,
+     "coverage": 1.0,
+     "length_mm": 10.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": 45.0,
+      "z": -25.0
+     },
+     "diameter": 9.0,
+     "concave": true,
+     "coverage": 1.0,
+     "length_mm": 10.0,
+     "faces": 1
+    },
+    {
+     "axis": "Y",
+     "axis_vector": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "at": {
+      "x": -45.0,
+      "z": -25.0
+     },
+     "diameter": 9.0,
+     "concave": true,
+     "coverage": 1.0,
+     "length_mm": 10.0,
+     "faces": 1
+    }
+   ]
+  },
+  "edit": {
+   "variable": "Plaka_En",
+   "expression": "140 mm",
+   "restored_expression": "120 mm",
+   "edited": {
+    "bodies": 1,
+    "timeline_healthy": true,
+    "volume_mm3": 109240.708114,
+    "bbox": {
+     "min": [
+      -70.0,
+      0.0,
+      -40.0
+     ],
+     "max": [
+      70.0,
+      10.0,
+      40.0
+     ]
+    },
+    "cylinders": [
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": -65.0,
+       "z": -35.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": 65.0,
+       "z": -35.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       -0.0
+      ],
+      "at": {
+       "x": -65.0,
+       "z": 35.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       -0.0
+      ],
+      "at": {
+       "x": 65.0,
+       "z": 35.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 55.0,
+       "z": 25.0
+      },
+      "diameter": 9.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": -55.0,
+       "z": 25.0
+      },
+      "diameter": 9.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 55.0,
+       "z": -25.0
+      },
+      "diameter": 9.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": -55.0,
+       "z": -25.0
+      },
+      "diameter": 9.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 10.0,
+      "faces": 1
+     }
+    ]
+   },
+   "restored": {
+    "bodies": 1,
+    "timeline_healthy": true,
+    "volume_mm3": 93240.708114,
+    "bbox": {
+     "min": [
+      -60.0,
+      0.0,
+      -40.0
+     ],
+     "max": [
+      60.0,
+      10.0,
+      40.0
+     ]
+    },
+    "cylinders": [
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": -55.0,
+       "z": -35.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": 55.0,
+       "z": -35.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       1.0,
+       -0.0
+      ],
+      "at": {
+       "x": -55.0,
+       "z": 35.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       -0.0,
+       1.0,
+       0.0
+      ],
+      "at": {
+       "x": 55.0,
+       "z": 35.0
+      },
+      "diameter": 10.0,
+      "concave": false,
+      "coverage": 0.25,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 45.0,
+       "z": 25.0
+      },
+      "diameter": 9.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": -45.0,
+       "z": 25.0
+      },
+      "diameter": 9.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": 45.0,
+       "z": -25.0
+      },
+      "diameter": 9.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 10.0,
+      "faces": 1
+     },
+     {
+      "axis": "Y",
+      "axis_vector": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "at": {
+       "x": -45.0,
+       "z": -25.0
+      },
+      "diameter": 9.0,
+      "concave": true,
+      "coverage": 1.0,
+      "length_mm": 10.0,
+      "faces": 1
+     }
+    ]
+   },
+   "value": 140
+  },
+  "parameters": [
+   {
+    "name": "Plaka_En",
+    "expression": "120 mm",
+    "unit": "mm",
+    "value": 120.0,
+    "spec_value": 120.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Plaka_Boy",
+    "expression": "80 mm",
+    "unit": "mm",
+    "value": 80.0,
+    "spec_value": 80.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Plaka_Kalinlik",
+    "expression": "10 mm",
+    "unit": "mm",
+    "value": 10.0,
+    "spec_value": 10.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Delik_Cap",
+    "expression": "9 mm",
+    "unit": "mm",
+    "value": 9.0,
+    "spec_value": 9.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Delik_Kenar",
+    "expression": "15 mm",
+    "unit": "mm",
+    "value": 15.0,
+    "spec_value": 15.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Delik_Sayisi_X",
+    "expression": "2",
+    "unit": "adet",
+    "value": 2.0,
+    "spec_value": 2.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Delik_Sayisi_Z",
+    "expression": "2",
+    "unit": "adet",
+    "value": 2.0,
+    "spec_value": 2.0,
+    "ok": true,
+    "source": "verildi"
+   },
+   {
+    "name": "Kose_Radius",
+    "expression": "5 mm",
+    "unit": "mm",
+    "value": 5.0,
+    "spec_value": 5.0,
+    "ok": true,
+    "source": "VARSAYIM"
+   },
+   {
+    "name": "Delik_Aralik_X",
+    "expression": "Plaka_En - 2 * Delik_Kenar",
+    "unit": "mm",
+    "value": 90.0,
+    "spec_value": 90.0,
+    "ok": true,
+    "source": "turetildi"
+   },
+   {
+    "name": "Delik_Aralik_Z",
+    "expression": "Plaka_Boy - 2 * Delik_Kenar",
+    "unit": "mm",
+    "value": 50.0,
+    "spec_value": 50.0,
+    "ok": true,
+    "source": "turetildi"
+   }
+  ],
+  "model_parameters": [
+   {
+    "name": "d11",
+    "expression": "Plaka_En",
+    "role": "Linear Dimension-2",
+    "value": 12.0,
+    "created_by": "Taban_Plaka_Sketch"
+   },
+   {
+    "name": "d12",
+    "expression": "Plaka_Boy",
+    "role": "Linear Dimension-3",
+    "value": 8.0,
+    "created_by": "Taban_Plaka_Sketch"
+   },
+   {
+    "name": "d13",
+    "expression": "Plaka_Kalinlik",
+    "role": "AlongDistance",
+    "value": 1.0,
+    "created_by": "Taban_Plaka"
+   },
+   {
+    "name": "d14",
+    "expression": "0.0 deg",
+    "role": "TaperAngle",
+    "value": 0.0,
+    "created_by": "Taban_Plaka"
+   },
+   {
+    "name": "d15",
+    "expression": "Delik_Aralik_X / 2",
+    "role": "Linear Dimension-2",
+    "value": 4.5,
+    "created_by": "M8_Delik_Sketch"
+   },
+   {
+    "name": "d16",
+    "expression": "Delik_Aralik_Z / 2",
+    "role": "Linear Dimension-3",
+    "value": 2.5,
+    "created_by": "M8_Delik_Sketch"
+   },
+   {
+    "name": "d17",
+    "expression": "Delik_Cap",
+    "role": "HoleDiameter",
+    "value": 0.9,
+    "created_by": "M8_Delik"
+   },
+   {
+    "name": "d18",
+    "expression": "118.0 deg",
+    "role": "TipAngle",
+    "value": 2.059488517353309,
+    "created_by": "M8_Delik"
+   },
+   {
+    "name": "d19",
+    "expression": "Delik_Sayisi_X",
+    "role": "countU",
+    "value": 2.0,
+    "created_by": "M8_Delik_Desen"
+   },
+   {
+    "name": "d20",
+    "expression": "Delik_Sayisi_Z",
+    "role": "CountV",
+    "value": 2.0,
+    "created_by": "M8_Delik_Desen"
+   },
+   {
+    "name": "d21",
+    "expression": "Delik_Aralik_X",
+    "role": "uSpaceDistance",
+    "value": 9.0,
+    "created_by": "M8_Delik_Desen"
+   },
+   {
+    "name": "d22",
+    "expression": "Delik_Aralik_Z",
+    "role": "vSpaceDistance",
+    "value": 5.0,
+    "created_by": "M8_Delik_Desen"
+   },
+   {
+    "name": "d23",
+    "expression": "1",
+    "role": "TangencyWeight",
+    "value": 1.0,
+    "created_by": "Kose_Yuvarlatma"
+   },
+   {
+    "name": "d24",
+    "expression": "Kose_Radius",
+    "role": "Radius",
+    "value": 0.5,
+    "created_by": "Kose_Yuvarlatma"
+   }
+  ],
+  "unbound_parameters": [],
+  "cad_defaults": [
+   {
+    "name": "d18",
+    "expression": "118.0 deg",
+    "role": "TipAngle",
+    "value": 2.059488517353309,
+    "created_by": "M8_Delik"
+   },
+   {
+    "name": "d23",
+    "expression": "1",
+    "role": "TangencyWeight",
+    "value": 1.0,
+    "created_by": "Kose_Yuvarlatma"
+   }
+  ],
+  "timeline": [
+   {
+    "name": "Taban_Plaka_Sketch",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Taban_Plaka",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "M8_Delik_Sketch",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "M8_Delik",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "M8_Delik_Desen",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   },
+   {
+    "name": "Kose_Yuvarlatma",
+    "health": "HealthyFeatureHealthState",
+    "message": ""
+   }
+  ],
+  "sketches_fully_constrained": {
+   "Taban_Plaka_Sketch": true,
+   "M8_Delik_Sketch": true
+  }
+ }
+}

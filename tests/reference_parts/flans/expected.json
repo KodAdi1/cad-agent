@@ -1,0 +1,20 @@
+{
+  "part": "flans",
+  "volume_mm3": {
+    "formula": "pi * (Flans_Cap / 2) * (Flans_Cap / 2) * Flans_Kalinlik - pi * (Merkez_Delik_Cap / 2) * (Merkez_Delik_Cap / 2) * Flans_Kalinlik - Delik_Sayisi * pi * (Civata_Delik_Cap / 2) * (Civata_Delik_Cap / 2) * Flans_Kalinlik - 2 * pi * (Flans_Cap / 2 - Pah / 3) * (Pah * Pah / 2)",
+    "value": 141497.856716,
+    "tol_rel": 1e-4
+  },
+  "bbox_mm": {"min": [-60, 0, -60], "max": [60, 15, 60], "tol": 0.01},
+  "holes": [
+    {"axis": "Y", "at": {"x": 0, "z": 0}, "diameter": 40},
+    {"axis": "Y", "at": {"x": 45, "z": 0}, "diameter": 11},
+    {"axis": "Y", "at": {"x": 22.5, "z": 38.971143}, "diameter": 11},
+    {"axis": "Y", "at": {"x": -22.5, "z": 38.971143}, "diameter": 11},
+    {"axis": "Y", "at": {"x": -45, "z": 0}, "diameter": 11},
+    {"axis": "Y", "at": {"x": -22.5, "z": -38.971143}, "diameter": 11},
+    {"axis": "Y", "at": {"x": 22.5, "z": -38.971143}, "diameter": 11}
+  ],
+  "edit_test": {"variable": "Delik_Sayisi", "value": 8, "why": "birimsiz desen adedi"},
+  "features_in_order": ["Flans_Sketch", "Flans_Govde", "Merkez_Delik", "Civata_Delik", "Civata_Delik_Desen", "Dis_Pah"]
+}

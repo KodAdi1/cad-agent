@@ -1,0 +1,50 @@
+{
+  "spec_version": "1.0",
+  "part": {"name": "Taban_Plaka", "description": "120x80x10 taban plakası, 4x M8 açıklık deliği, dikey köşeler R5", "material": "S235"},
+  "inputs": [],
+  "variables": [
+    {"name": "Plaka_En", "value": 120, "unit": "mm", "source": "verildi", "note": "X yönü"},
+    {"name": "Plaka_Boy", "value": 80, "unit": "mm", "source": "verildi", "note": "Z yönü"},
+    {"name": "Plaka_Kalinlik", "value": 10, "unit": "mm", "source": "verildi", "note": "Y yönü"},
+    {"name": "Delik_Cap", "value": 9, "unit": "mm", "source": "verildi", "note": "M8 normal açıklık (ISO 273)"},
+    {"name": "Delik_Kenar", "value": 15, "unit": "mm", "source": "verildi", "note": "delik merkezinin plaka kenarına uzaklığı"},
+    {"name": "Delik_Sayisi_X", "value": 2, "unit": "adet", "source": "verildi"},
+    {"name": "Delik_Sayisi_Z", "value": 2, "unit": "adet", "source": "verildi"},
+    {"name": "Delik_Aralik_X", "expr": "Plaka_En - 2 * Delik_Kenar", "unit": "mm", "source": "turetildi"},
+    {"name": "Delik_Aralik_Z", "expr": "Plaka_Boy - 2 * Delik_Kenar", "unit": "mm", "source": "turetildi"},
+    {"name": "Kose_Radius", "value": 5, "unit": "mm", "source": "VARSAYIM", "note": "görselde köşe ölçüsü yok"}
+  ],
+  "features": [
+    {
+      "id": "Taban_Plaka_Sketch", "type": "sketch",
+      "plane": {"ref": "XZ"},
+      "entities": [{"type": "rectangle_center", "center": ["0", "0"], "width": "Plaka_En", "height": "Plaka_Boy"}]
+    },
+    {
+      "id": "Taban_Plaka", "type": "extrude", "sketch": "Taban_Plaka_Sketch", "operation": "new_body",
+      "extent": {"type": "distance", "distance": "Plaka_Kalinlik", "direction": "normal"}
+    },
+    {
+      "id": "M8_Delik", "type": "hole", "description": "Desenin tohum deliği: x=-45, z=-25",
+      "plane": {"ref": "face", "point": ["0", "Plaka_Kalinlik", "0"], "normal": "+Y"},
+      "positions": [["-Delik_Aralik_X / 2", "Delik_Aralik_Z / 2"]],
+      "diameter": "Delik_Cap", "direction": "reverse", "depth": {"type": "through_all"},
+      "standard": {"designation": "M8", "fit": "clearance_normal"}
+    },
+    {
+      "id": "M8_Delik_Desen", "type": "pattern_rectangular", "features": ["M8_Delik"],
+      "dir1": {"axis": "+X", "count": "Delik_Sayisi_X", "spacing": "Delik_Aralik_X"},
+      "dir2": {"axis": "+Z", "count": "Delik_Sayisi_Z", "spacing": "Delik_Aralik_Z"}
+    },
+    {
+      "id": "Kose_Yuvarlatma", "type": "fillet", "radius": "Kose_Radius",
+      "edges": {"by": "points", "expect_count": 4, "points": [
+        ["Plaka_En / 2", "Plaka_Kalinlik / 2", "Plaka_Boy / 2"],
+        ["-Plaka_En / 2", "Plaka_Kalinlik / 2", "Plaka_Boy / 2"],
+        ["Plaka_En / 2", "Plaka_Kalinlik / 2", "-Plaka_Boy / 2"],
+        ["-Plaka_En / 2", "Plaka_Kalinlik / 2", "-Plaka_Boy / 2"]
+      ]}
+    }
+  ],
+  "uncertainties": [{"about": "Kose_Radius", "question": "Köşe radyüsü 5 mm mi?"}]
+}
